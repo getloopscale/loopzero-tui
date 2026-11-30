@@ -1,5 +1,5 @@
 /**
- * `@getloopscale/loopzero-tui/keys` — deciding what a keypress means when several things are on screen.
+ * `loopzero-tui/keys` — deciding what a keypress means when several things are on screen.
  *
  * A terminal agent has a help panel, a running turn, a confirmation gate, a login flow and a
  * composer, often at once. Ctrl-C and Escape mean something different in each, and the code that

@@ -1,8 +1,7 @@
 import { Box, Text } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
 import { ExpandableOutput } from "../../src/tools/expandable-output.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // M25 T3.1 — ExpandableOutput over the itl-adapter. A capped view + a ctrl+r /
 // Space / Enter toggle (per-component state, no global registry) revealing the

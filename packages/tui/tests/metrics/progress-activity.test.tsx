@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { ProgressActivity } from "../../src/metrics/progress-activity.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("ProgressActivity (compaction-style progress)", () => {
   it("reproduces_the_two_line_compaction_look", async () => {

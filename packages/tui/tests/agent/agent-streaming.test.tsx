@@ -3,10 +3,10 @@ import { render } from "ink-testing-library";
 import type { ReactElement } from "react";
 import { act } from "react";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { renderFrame } from "../../tests/fixtures/helpers.js";
+import { AgentStreaming } from "../../src/agent/agent-streaming.js";
 import { formatElapsed } from "../../src/format/format.js";
 import { LoopZeroTUIProvider } from "../../src/theme/theme.js";
-import { AgentStreaming } from "../../src/agent/agent-streaming.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 /** The sparkle's static frame — motion is off in a non-TTY test env. */
 const SPARKLE_FRAME_0 = "✳";

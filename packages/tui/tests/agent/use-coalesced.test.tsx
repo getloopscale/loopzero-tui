@@ -1,9 +1,8 @@
 import { Text } from "ink";
 import { cleanup, render } from "ink-testing-library";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
-
 import { useCoalesced } from "../../src/agent/use-coalesced.js";
+import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
 
 afterEach(cleanup);
 

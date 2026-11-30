@@ -1,10 +1,9 @@
 import { createElement, useState } from "react";
 import { describe, expect, it } from "vitest";
-
-import { type ItlInstance, render } from "../../../tests/renderer/itl-adapter.js";
-import { useInput } from "../../../src/renderer/input/use-input.js";
 import { useFocus } from "../../../src/renderer/hooks/use-focus.js";
 import { OverlayProvider, useOverlay } from "../../../src/renderer/hooks/use-overlay.js";
+import { useInput } from "../../../src/renderer/input/use-input.js";
+import { type ItlInstance, render } from "../../../tests/renderer/itl-adapter.js";
 
 // M22 T2.1 — the overlay layer, driven through the itl-adapter (OUR renderer +
 // InputSource + FocusProvider). Asserts focus capture, Esc-dismiss + restore,

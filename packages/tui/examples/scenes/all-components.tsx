@@ -18,6 +18,7 @@ import {
   DiffViewer,
   ExpandableOutput,
   FreeTextInput,
+  LoopZeroTUIProvider,
   MarkdownText,
   MultiStepProgress,
   PlanApproval,
@@ -25,7 +26,6 @@ import {
   SelectList,
   type SelectListItem,
   setTerminalTitle,
-  LoopZeroTUIProvider,
   ThinkingBlock,
   Toast,
   type TodoItem,
@@ -41,7 +41,7 @@ import { FocusProvider } from "../../src/renderer/hooks/use-focus.js";
 import { createInputSource } from "../../src/renderer/input/input-source.js";
 import { InputContext, useInput } from "../../src/renderer/input/use-input.js";
 
-// GALLERY — every @getloopscale/loopzero-tui component in a paginated demo (n/→ next, p/←
+// GALLERY — every loopzero-tui component in a paginated demo (n/→ next, p/←
 // prev, q quit). Interactive components render with autoFocus={false} so the
 // page-nav keys always reach the top handler (this is a visual gallery, not a
 // driving harness). Run: `pnpm tsx examples/scenes/all-components.tsx`.
@@ -119,7 +119,11 @@ const PAGES: { title: string; body: ReactNode }[] = [
     title: "1/7 · Chat & agent",
     body: (
       <Box flexDirection="column" gap={1}>
-        <WelcomeBanner name="LoopZero TUI" version={VERSION} tagline="every component, one gallery" />
+        <WelcomeBanner
+          name="LoopZero TUI"
+          version={VERSION}
+          tagline="every component, one gallery"
+        />
         <Text dimColor>Banner (ASCII-art logo + framed status — M27):</Text>
         <Banner
           name="LoopZero TUI"
@@ -326,7 +330,7 @@ function Gallery() {
         <Page title={current.title}>{current.body}</Page>
         <Box marginTop={1}>
           <Text dimColor>
-            [{page + 1}/{total}] n/→ next · p/← prev · q quit — @getloopscale/loopzero-tui v{VERSION}
+            [{page + 1}/{total}] n/→ next · p/← prev · q quit — loopzero-tui v{VERSION}
           </Text>
         </Box>
       </Box>

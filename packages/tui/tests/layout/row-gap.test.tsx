@@ -1,11 +1,10 @@
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { MultiStepProgress } from "../../src/metrics/multi-step-progress.js";
 import { ChoiceRow } from "../../src/prompts/choice-row.js";
 import { QuestionPrompt } from "../../src/prompts/question-prompt.js";
 import { SelectList } from "../../src/prompts/select-list.js";
 import { TodoList } from "../../src/status/todo-list.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 // Issue #50 — the list/menu components expose an opt-in `gap` (default 0),
 // mirroring Stack, so a consumer can add vertical breathing room BETWEEN items

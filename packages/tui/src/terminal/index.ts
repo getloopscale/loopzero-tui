@@ -1,5 +1,5 @@
 /**
- * `@getloopscale/loopzero-tui/terminal` — the loop the components run inside.
+ * `loopzero-tui/terminal` — the loop the components run inside.
  *
  * This package ships the widgets. What it did not ship is what every terminal agent has to build
  * before a widget can be drawn safely: a guard so a stray warning cannot corrupt the frame, writes
@@ -11,7 +11,7 @@
  * React components. Putting them in `.` would drag Node built-ins into every bundle that imports a
  * button.
  *
- * **The keypress router lives next door, at `@getloopscale/loopzero-tui/keys`.** It was deliberately absent here
+ * **The keypress router lives next door, at `loopzero-tui/keys`.** It was deliberately absent here
  * while its contract was the consumer's vocabulary — which overlays are open, whether a turn is
  * streaming, what "escape" means at each layer. Publishing that would have given the second consumer
  * an interface to route around. What ships instead is the ORDERING RULE alone, with the states, keys

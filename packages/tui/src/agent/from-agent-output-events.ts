@@ -1,8 +1,8 @@
-import type { AgentOutputEvent } from "@getloopscale/loopzero-presenter";
+import type { AgentOutputEvent } from "loopzero-presenter";
 
 import type { AgentStreamEvent } from "./agent-stream-event.js";
 
-// Type-only: `@getloopscale/loopzero-presenter` is never loaded at runtime, so a consumer that does not use the
+// Type-only: `loopzero-presenter` is never loaded at runtime, so a consumer that does not use the
 // presenter pays nothing and does not need it installed to run (only to type-check the adapter).
 
 /** What {@link fromAgentOutputEvents} accepts: a sync or async sequence of canonical events. */

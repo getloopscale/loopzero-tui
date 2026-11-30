@@ -230,7 +230,10 @@ function mergeToolStatus(
   };
 }
 
-function mergeTheme(base: LoopZeroTheme, override: LoopZeroThemeOverride | undefined): LoopZeroTheme {
+function mergeTheme(
+  base: LoopZeroTheme,
+  override: LoopZeroThemeOverride | undefined,
+): LoopZeroTheme {
   // Empty object ≡ no override — the theme identity stays the base's
   // (form-based `name` semantics: "custom" only for a NON-EMPTY override).
   if (override === undefined || Object.keys(override).length === 0) {
@@ -276,7 +279,9 @@ function assertBuiltinName(name: string): void {
   if (!isBuiltinName(name)) {
     reportGuardFailure(
       "LoopZeroTUIProvider",
-      new TypeError(`LoopZeroTUIProvider: unknown theme "${name}" — expected ${BUILTIN_UNION_MESSAGE}`),
+      new TypeError(
+        `LoopZeroTUIProvider: unknown theme "${name}" — expected ${BUILTIN_UNION_MESSAGE}`,
+      ),
     );
   }
 }
@@ -285,7 +290,10 @@ function isPlainObject(value: unknown): boolean {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function assertPairForm(pair: { base?: LoopZeroBuiltinThemeName; override?: LoopZeroThemeOverride }): void {
+function assertPairForm(pair: {
+  base?: LoopZeroBuiltinThemeName;
+  override?: LoopZeroThemeOverride;
+}): void {
   for (const key of Object.keys(pair)) {
     if (key !== "base" && key !== "override") {
       reportGuardFailure(

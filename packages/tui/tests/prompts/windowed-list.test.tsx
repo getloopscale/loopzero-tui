@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { WindowedList } from "../../src/prompts/windowed-list.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 const rows = (n: number): string[] => Array.from({ length: n }, (_, i) => `turn ${String(i)}`);
 

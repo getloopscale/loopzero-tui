@@ -1,4 +1,4 @@
-import type { AgentOutputEvent } from "@getloopscale/loopzero-presenter";
+import type { AgentOutputEvent } from "loopzero-presenter";
 import { describe, expect, it } from "vitest";
 import type { AgentStreamEvent } from "../../src/agent/agent-stream-event.js";
 import {

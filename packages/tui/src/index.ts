@@ -1,4 +1,4 @@
-// Public entry point for @getloopscale/loopzero-tui.
+// Public entry point for loopzero-tui.
 //
 // ADR 0001 organises src/ by product domain; ADR 0002 makes each domain own its
 // public surface through a barrel. This file re-exports those barrels and does

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { DEFAULT_COMPOSER_SHORTCUTS, KeyboardHelp } from "../../src/shortcuts/keyboard-help.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("KeyboardHelp", () => {
   it("renders_each_shortcut_key_and_description", async () => {

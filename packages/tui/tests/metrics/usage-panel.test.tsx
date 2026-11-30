@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import type { TurnUsage } from "../../src/agent/messages-to-events.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { UsagePanel } from "../../src/metrics/usage-panel.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 /** The minimum a turn always reports. Optional fields are added per test, never by default —
  *  the whole point of D2 is that absent stays absent. */

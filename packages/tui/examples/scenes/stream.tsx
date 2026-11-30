@@ -21,7 +21,7 @@ import {
 // gated on the terminal state, never a timer race.
 //
 // Real-SDK variant (devDep-gated, NOT executed in CI): replace demoTurn with
-//   const run = agent.run(prompt);            // @getloopscale/loopzero-sdk
+//   const run = agent.run(prompt);            // loopzero-sdk
 //   useAgentStream(() => run.stream());       // total-replay per (re)call
 const paced = process.stdout.isTTY === true;
 

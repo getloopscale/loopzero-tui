@@ -2,12 +2,11 @@ import { Text } from "ink";
 import { cleanup, render } from "ink-testing-library";
 import { createElement, type ReactNode, useState } from "react";
 import { afterEach, describe, expect, it } from "vitest";
-import { WAIT_BUDGET_MS, waitFor as waitForCondition } from "../../../tests/fixtures/wait-for.js";
-
-import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
+import { FocusProvider, useFocus, useFocusManager } from "../../../src/renderer/hooks/use-focus.js";
 import { createInputSource } from "../../../src/renderer/input/input-source.js";
 import { InputContext, useInput } from "../../../src/renderer/input/use-input.js";
-import { FocusProvider, useFocus, useFocusManager } from "../../../src/renderer/hooks/use-focus.js";
+import { WAIT_BUDGET_MS, waitFor as waitForCondition } from "../../../tests/fixtures/wait-for.js";
+import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 
 afterEach(cleanup); // unmount each tree so leftover focus arbiters don't cross-talk
 

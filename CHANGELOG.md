@@ -7,7 +7,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ### Fixed
 
-- tui: `@getloopscale/loopzero-presenter`, whose types `fromAgentOutputEvents` exports, is declared as an optional peer dependency; it was only a devDependency, so a consumer type-checking the adapter could not resolve it, and the release gates refused v0.83.7 (#267)
+- tui: `loopzero-presenter`, whose types `fromAgentOutputEvents` exports, is declared as an optional peer dependency; it was only a devDependency, so a consumer type-checking the adapter could not resolve it, and the release gates refused v0.83.7 (#267)
 
 ### Added
 
@@ -16,12 +16,12 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - tui: `fromAgentOutputEvents` adapts the presenter's `AgentOutputEvent` to `AgentStreamEvent` (type-only presenter dependency), and `useAgentTimeline(agent, { prefix, windowMs, formatToolHeader })` returns the coalesced timeline events and last usage of a `useAgent()` client (#267)
 - tui: `createThemeController({ initial, persist? })` (`get`/`set`/`subscribe`) accepted by `<LoopZeroTUIProvider controller>` to switch and remember a theme at runtime, and `resolveThemeFromEnv(env)` for the `NO_COLOR` / `TERM=dumb` precedence (#271)
 - tui: `SessionPicker` ({sessions: {id, title, lastActivity}[], onSelect(id)}), a windowed list with type-to-filter for resuming a session without typing its id (#269)
-- tui: `agentKeyLayers({ isStreaming, interrupt, exit, overlays? })` from `@getloopscale/loopzero-tui/keys`, a ready layer set for `routeThroughLayers`: Esc interrupts a running turn, Ctrl-C interrupts and arms exit, a second Ctrl-C within 2 s quits (#270)
+- tui: `agentKeyLayers({ isStreaming, interrupt, exit, overlays? })` from `loopzero-tui/keys`, a ready layer set for `routeThroughLayers`: Esc interrupts a running turn, Ctrl-C interrupts and arms exit, a second Ctrl-C within 2 s quits (#270)
 - tui: stream events `interrupted` (unfinished tools render as `cancelled`, an "Interrupted by user" notice follows the partial text; status `interrupted`) and `notice` (`{variant, text}`, rendered in place inside the turn); **BREAKING:** `useAgentStream().cancel()` now ends in status `interrupted` (it was `done`) and appends an "Interrupted by user" notice event; code that checks `status === "done"` after `cancel()` must also handle `interrupted` (#266)
 
 ### Changed
 
-- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- The package in this repository is published without an npm scope as `loopzero-tui`, starting again at `0.1.0`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - tui: `createThemeController({ initial })` and `ThemeController.set(theme)` accept every form of the provider's `theme` prop (name, `{ base, override }`, plain override), validated like the prop; **BREAKING (types):** `ThemeController.get()` now returns `LoopZeroThemeProp` instead of `LoopZeroBuiltinThemeName`, so callers that used it as a name must narrow. Only names are persisted; a theme object is not written (#294)
 - tui: explored grouping now matches the tool's original name, so `formatToolHeader` (incl. `defaultToolHeader`) relabels calls inside an explored block instead of splitting it; a formatter opts a call out with `explore: false` rather than by renaming (#268)
 
@@ -48,7 +48,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
   ladder: `prime` arms and sets the previews in one transition, `older` / `newer` step, `reset`
   closes (#195)
 - `copyToClipboard`, `DEFAULT_CLIPBOARD_COMMANDS`, `NoClipboardError` and `ClipboardWriteError` in
-  `@getloopscale/loopzero-tui/terminal`: a bounded (5 s) probe over `wl-copy`, `xclip`, `xsel`, `pbcopy` and
+  `loopzero-tui/terminal`: a bounded (5 s) probe over `wl-copy`, `xclip`, `xsel`, `pbcopy` and
   `clip.exe`, an opt-in OSC 52 fallback on a TTY sink, and typed errors that name every binary tried
   (#193)
 
@@ -77,7 +77,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `ContextWindowBar` accepts `pressure` (`ok` | `warn` | `critical`, exported as `ContextPressureLevel`)
   to color the fill from a caller-computed level such as `contextPressure`, and `estimated` to mark a
   guessed window with `(estimated)` (or a trailing `~` when only the label fits) (#200)
-- `@getloopscale/loopzero-tui/keys` exports `chordOf`, `defaultKeymap`, `resolveAction` and the `Chord`, `Action`
+- `loopzero-tui/keys` exports `chordOf`, `defaultKeymap`, `resolveAction` and the `Chord`, `Action`
   and `Keymap` types, plus `parseKeybindings`, which applies a keybindings document onto a keymap and
   returns a `notApplied` report (reserved, claimed, unknown action, invalid chord, malformed
   document). `null` unbinds (#201)
@@ -143,7 +143,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - **ci:** per-commit package previews via pkg.pr.new. A fix here is unverifiable from a sibling
   repository until it is on a registry, and this ecosystem has nine interdependent publishable
-  repositories — measured 2026-08-31, `@getloopscale/loopzero-http` reached 2.0.0 in one while three packages in
+  repositories — measured 2026-08-31, `loopzero-http` reached 2.0.0 in one while three packages in
   another declared a range excluding it, and nothing found out until a release gate ran. Previews
   cost nothing and burn no npm version, so they are the first thing to reach for; the snapshot path
   is for when the answer has to come from registry.npmjs.org specifically.
@@ -258,7 +258,7 @@ of ambiguity that costs an afternoon to diagnose.
   (`columns - artWidth - 6`), asking for a cross-axis `flexGrow` so the rule reached the bottom
   border, and drawing the rule on your own Box because the gutter is a margin. All three go away;
   banners that do not pass the flag are unchanged (#157)
-- `Release`, a tag-driven publish for `@getloopscale/loopzero-tui`. There was no release workflow: publishing
+- `Release`, a tag-driven publish for `loopzero-tui`. There was no release workflow: publishing
   happened by hand, which is why the tree carries 0.77.0 while the registry serves 0.76.1, and why
   no published version carries a provenance attestation (#153)
 - `Workflow Lint`, a CI gate running actionlint and zizmor over `.github/workflows/` (#153)
@@ -527,7 +527,7 @@ of ambiguity that costs an afternoon to diagnose.
   If you passed `-1` meaning "no throttling", pass `0`. It is the documented spelling and it is
   unchanged.
 
-  Reaches you through `@getloopscale/loopzero-tui/renderer` and, indirectly, through `useCoalesced`'s `windowMs`
+  Reaches you through `loopzero-tui/renderer` and, indirectly, through `useCoalesced`'s `windowMs`
   on the root entry.
 
 ### Fixed
@@ -1055,7 +1055,7 @@ of ambiguity that costs an afternoon to diagnose.
   non-zero:
 
   ```tsx
-  import { ComponentBoundary } from "@getloopscale/loopzero-tui";
+  import { ComponentBoundary } from "loopzero-tui";
 
   <ComponentBoundary component="SelectList">
     <SelectList items={items} window={window} onSubmit={onSubmit} />
@@ -1182,7 +1182,7 @@ of ambiguity that costs an afternoon to diagnose.
 
 ### Added
 
-- **`reportGuardFailure` and `GuardSink` in `@getloopscale/loopzero-tui` (B-025).** A boundary guard that fires
+- **`reportGuardFailure` and `GuardSink` in `loopzero-tui` (B-025).** A boundary guard that fires
   now leaves one **durable** record — `[loopzero/tui] <ISO-8601> <Component>: <message>` — on a sink
   that defaults to `process.stderr` and is injectable. It buys **persistence, not visibility**, and
   the distinction is the whole point: ink's own `ErrorBoundary` already prints an `ERROR` panel with
@@ -1285,7 +1285,7 @@ of ambiguity that costs an afternoon to diagnose.
 
 ### Added
 
-- **`CLEAR_SCREEN_AND_SCROLLBACK` em `@getloopscale/loopzero-tui/terminal` (B-013).** O item foi registrado
+- **`CLEAR_SCREEN_AND_SCROLLBACK` em `loopzero-tui/terminal` (B-013).** O item foi registrado
   **esperando ser morto** — uma linha de ANSI e exatamente onde o degrau 5 da parcimonia morde — e
   sobreviveu pela clausula escrita antes de medir. `\\x1b[2J\\x1b[H`, a variante sem apagar o
   scrollback, deixa a tela em branco e o cursor no topo: e exatamente o que um reset correto
@@ -1344,7 +1344,7 @@ of ambiguity that costs an afternoon to diagnose.
   porque observar quem vence exige MONTAR, e montar arrasta `@loopcode/agent/config`, `/ask`,
   `/auth` e `node:os`. Aqui a selecao e pura: `selected.layer` e uma string que um teste afirma sem
   montar nada, e `render` e um thunk para que a superficie vencedora so seja construida quando
-  alguem de fato for desenha-la. Nao mora em `@getloopscale/loopzero-tui/keys` de proposito — aquele subpath
+  alguem de fato for desenha-la. Nao mora em `loopzero-tui/keys` de proposito — aquele subpath
   promete ser livre de React. (b007-surface-layers-2026-08-18)
 
 ## [0.56.0] - 2026-08-18
@@ -1486,7 +1486,7 @@ of ambiguity that costs an afternoon to diagnose.
   string que o modelo errou.
 
   Nota de acoplamento, registrada e nao resolvida: a lista de nomes e conhecimento duplicado. Este
-  pacote **nao** importa `@getloopscale/loopzero-agents` e nao deve — a dependencia corre no sentido contrario —
+  pacote **nao** importa `loopzero-agents` e nao deve — a dependencia corre no sentido contrario —
   entao `KNOWN_TOOL_NAMES` e literal e pode divergir. O custo da divergencia e um header generico em
   uma tool; o custo da alternativa e uma aresta de dependencia invertida para sempre.
 
@@ -1497,7 +1497,7 @@ of ambiguity that costs an afternoon to diagnose.
   (`.`, `./renderer`, `./terminal`, `./keys`) exportam exatamente os mesmos simbolos de antes, o que
   `tests/contract/export-surface.test.ts` e `tests/contract/public-api.integration.test.tsx`
   verificam a cada commit. O que muda e o caminho de arquivo de cada modulo dentro do pacote — quem
-  fazia deep import (`@getloopscale/loopzero-tui/dist/chat-composer.js`, nunca suportado) precisa passar pelo
+  fazia deep import (`loopzero-tui/dist/chat-composer.js`, nunca suportado) precisa passar pelo
   barrel. `src/` tinha 147 arquivos em um unico diretorio: 71 modulos, 61 testes co-locados e 15
   snapshots. Agora sao 14 pastas de dominio (`agent/`, `chat/`, `tools/`, `diff/`, `markdown/`,
   `prompts/`, `metrics/`, `branding/`, `layout/`, `status/`, `theme/`, `shortcuts/`, `search/`,
@@ -1622,7 +1622,7 @@ copyright owner]`), sem titular declarado. O `NOTICE`, por sua vez, atribuía a 
 
 ### Added
 
-- **`@getloopscale/loopzero-tui/keys` — modal keypress routing (B-104 slice 2).** Layers are tried in declared
+- **`loopzero-tui/keys` — modal keypress routing (B-104 slice 2).** Layers are tried in declared
   order, the first whose `when` holds claims the key exclusively, and the result names WHICH layer
   claimed it. That last part is why it is worth extracting: precedence that cannot be observed cannot
   be tested. `./terminal` deferred this with a real objection — an interface shaped by one product's
@@ -1634,7 +1634,7 @@ copyright owner]`), sem titular declarado. O `NOTICE`, por sua vez, atribuía a 
 
 ### Added
 
-- **`@getloopscale/loopzero-tui/terminal` — the loop the components run inside (#B-104).** This package shipped ~60 widgets and none of what a terminal agent must build before a widget can be drawn safely. `installStderrGuard(logPath, { label })` redirects `process.stderr.write` for the session so a stray warning cannot corrupt the frame, and COUNTS what it could not write, reporting the loss once at teardown — falling back to the real stream would corrupt the frame, which is the thing being prevented, and staying silent produces a session where every diagnostic is dead and nothing says so. `createWriteQueue()` serialises writes per key, as a factory rather than module state so two consumers in one process do not serialise against each other, and a rejected operation rejects its own caller without poisoning the key. `rotateLog(path, { capBytes, keep })` caps a log by size, throwing on a nonsense argument and staying quiet on a full disk. A separate subpath because these reach `node:fs` and `process` while the root entry is React components. The keypress router is deliberately NOT included: its mechanism generalises, its contract is the consumer's vocabulary, and a public API shaped by one application gives the second consumer something to route around
+- **`loopzero-tui/terminal` — the loop the components run inside (#B-104).** This package shipped ~60 widgets and none of what a terminal agent must build before a widget can be drawn safely. `installStderrGuard(logPath, { label })` redirects `process.stderr.write` for the session so a stray warning cannot corrupt the frame, and COUNTS what it could not write, reporting the loss once at teardown — falling back to the real stream would corrupt the frame, which is the thing being prevented, and staying silent produces a session where every diagnostic is dead and nothing says so. `createWriteQueue()` serialises writes per key, as a factory rather than module state so two consumers in one process do not serialise against each other, and a rejected operation rejects its own caller without poisoning the key. `rotateLog(path, { capBytes, keep })` caps a log by size, throwing on a nonsense argument and staying quiet on a full disk. A separate subpath because these reach `node:fs` and `process` while the root entry is React components. The keypress router is deliberately NOT included: its mechanism generalises, its contract is the consumer's vocabulary, and a public API shaped by one application gives the second consumer something to route around
 
 ## [0.50.4] - 2026-08-10
 

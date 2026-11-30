@@ -1,10 +1,9 @@
 import { Box } from "ink";
 import { describe, expect, it, vi } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
-import { defaultTheme, LoopZeroTUIProvider } from "../../src/theme/theme.js";
 import { CodeBlock, ensureHighlighter, highlightLine } from "../../src/markdown/code-block.js";
+import { defaultTheme, LoopZeroTUIProvider } from "../../src/theme/theme.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 /** Compound-SGR-safe strip (M2 idiom). */
 

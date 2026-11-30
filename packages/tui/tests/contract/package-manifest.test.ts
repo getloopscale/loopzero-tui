@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Packaging contract for @getloopscale/loopzero-tui (plan T0.1, ADR D8).
+// Packaging contract for loopzero-tui (plan T0.1, ADR D8).
 // The manifest IS the M0 deliverable: these invariants protect consumers
 // from silent packaging regressions (a stray CJS field, a widened peer set).
 interface PackageManifest {
@@ -42,7 +42,7 @@ describe("package manifest contract (T0.1)", () => {
     // states, keys and actions as type parameters. Separate from `./terminal` because it is pure:
     // routing a key in a test should not pull in file handles to do it.
     // `./package.json` is last and is a plain string, not a conditions object: it is
-    // metadata, not an entry point. Without it `require('@getloopscale/loopzero-tui/package.json')`
+    // metadata, not an entry point. Without it `require('loopzero-tui/package.json')`
     // throws ERR_PACKAGE_PATH_NOT_EXPORTED, which bundlers, test-runner resolvers and
     // version telemetry all hit — reproduced against a packed tarball before it was added.
     expect(Object.keys(pkg.exports)).toEqual([
@@ -106,17 +106,17 @@ describe("package manifest contract (T0.1)", () => {
     // projections are structural (`UIMessageLike`), no `ai` types anywhere.
     // react stays the only REQUIRED peer.
     expect(Object.keys(pkg.peerDependencies).sort()).toEqual([
-      "@getloopscale/loopzero-presenter",
       "figlet",
+      "loopzero-presenter",
       "lowlight",
       "react",
     ]);
     expect(pkg.peerDependencies).not.toHaveProperty("ai");
     expect(pkg.peerDependenciesMeta).not.toHaveProperty("ai");
     expect(pkg.peerDependenciesMeta.figlet?.optional).toBe(true);
-    // `@getloopscale/loopzero-presenter` is an OPTIONAL peer too: only types cross from it (the timeline adapter),
+    // `loopzero-presenter` is an OPTIONAL peer too: only types cross from it (the timeline adapter),
     // so a consumer that never uses the adapter does not install it.
-    expect(pkg.peerDependenciesMeta["@getloopscale/loopzero-presenter"]?.optional).toBe(true);
+    expect(pkg.peerDependenciesMeta["loopzero-presenter"]?.optional).toBe(true);
     // ^19.2.0 — mirrors ink7's exact floor (react >=19.2.0, blueprint M10
     // Corner 2); the 0.10.x line remains the ink5/react18 track.
     expect(pkg.peerDependencies.react).toBe("^19.2.0");
@@ -124,7 +124,7 @@ describe("package manifest contract (T0.1)", () => {
   });
 
   it("package_manifest_declares_apache2_license_and_node22_floor", () => {
-    expect(pkg.name).toBe("@getloopscale/loopzero-tui");
+    expect(pkg.name).toBe("loopzero-tui");
     expect(pkg.license).toBe("Apache-2.0");
     // 22.12.0, not a bare 22. ink7's floor is the major; this is the org-wide floor,
     // and it is the version CI actually exercises — a bare `>=22` let a consumer on

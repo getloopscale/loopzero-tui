@@ -12,7 +12,7 @@ import {
 } from "../../src/index.js";
 
 // Live agent demo (plan m8-ga-publish T2.1, ADR D2 — ROADMAP M8 DoD-1): a
-// REAL LLM turn streamed through the M7 adapter using ONLY @getloopscale/loopzero-tui
+// REAL LLM turn streamed through the M7 adapter using ONLY loopzero-tui
 // primitives. Transport lives HERE (caller-side, M7 zero-coupling contract):
 // OpenRouter SSE via global fetch — zero dependencies.
 //

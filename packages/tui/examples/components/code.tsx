@@ -1,6 +1,6 @@
 import { Box, render } from "ink";
 
-import { CodeBlock, DiffViewer, preloadHighlighter, LoopZeroTUIProvider } from "../../src/index.js";
+import { CodeBlock, DiffViewer, LoopZeroTUIProvider, preloadHighlighter } from "../../src/index.js";
 
 // Code-surface demo (plan T3.2 — TTFATT caller): a unified diff + a
 // highlighted code block. Non-TTY-safe by design: the scene is static, so

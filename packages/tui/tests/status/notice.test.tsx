@@ -1,9 +1,8 @@
 import { Box } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { NOTICE_VARIANTS, Notice } from "../../src/status/notice.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("Notice (#3 — inline banner)", () => {
   it("warning_uses_the_bang_marker", async () => {

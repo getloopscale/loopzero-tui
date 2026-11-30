@@ -1,5 +1,5 @@
 // Structural stream-event union (plan m7-stream-adapter ADR D1): designed
-// FRESH from the real @getloopscale/loopzero-sdk tables — NOT copied from the loopzero-ui
+// FRESH from the real loopzero-sdk tables — NOT copied from the loopzero-ui
 // mirror, whose type drifts today (tsc-proven: SDKStatusMessage.message is a
 // string; the mirror's "text_delta" never arrives from any public surface —
 // the real fine event is "text-delta" inside the onDelta wrapper).

@@ -1,8 +1,7 @@
 import { Box } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { ToolResult, truncateLines } from "../../src/tools/tool-result.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 const numbered = (n: number): string[] => Array.from({ length: n }, (_, i) => `line-${i}`);
 

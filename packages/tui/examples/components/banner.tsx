@@ -2,8 +2,8 @@ import { Box, render, Text } from "ink";
 
 import {
   Banner,
-  renderFigletArt,
   LoopZeroTUIProvider,
+  renderFigletArt,
   VERSION,
   WelcomeBanner,
 } from "../../src/index.js";

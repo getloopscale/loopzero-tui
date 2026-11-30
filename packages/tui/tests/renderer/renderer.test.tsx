@@ -2,9 +2,8 @@ import { Box, Text } from "ink";
 import { render as inkRender } from "ink-testing-library";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
-
-import { VirtualTerminal } from "../../tests/renderer/virtual-terminal.js";
 import { createRenderer } from "../../src/renderer/renderer.js";
+import { VirtualTerminal } from "../../tests/renderer/virtual-terminal.js";
 
 // M17 T2.1 (plan m17-renderer-skeleton, ADR D1 / 0003): the react-reconciler
 // host mounting a React <Text> tree THROUGH the engine, proven against the

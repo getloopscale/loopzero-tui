@@ -1,7 +1,6 @@
 import { render } from "ink-testing-library";
 import { createElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 import { actionForKey } from "../../../src/chat/chat-composer.js";
 import {
   initialTextBuffer,
@@ -10,6 +9,7 @@ import {
 } from "../../../src/chat/text-buffer.js";
 import { createInputSource, type InputSource } from "../../../src/renderer/input/input-source.js";
 import { InputContext, useInput } from "../../../src/renderer/input/use-input.js";
+import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 
 // M19 T3.1: the composer-compat proof. It drives the ChatComposer's OWN
 // `actionForKey` mapping (imported, not hand-copied — review M2) and the REAL

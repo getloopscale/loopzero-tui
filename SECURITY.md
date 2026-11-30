@@ -21,7 +21,7 @@ itself, and a maintainer will open the private thread.
 
 The same things any bug report needs, plus the reach of the problem:
 
-- Affected version (`@getloopscale/loopzero-tui@0.76.1`) and which entry point (`.`, `./renderer`,
+- Affected version (`loopzero-tui@0.76.1`) and which entry point (`.`, `./renderer`,
   `./terminal`, `./keys`).
 - What an attacker can do, stated concretely — write outside the log path, inject a
   terminal control sequence a host application did not intend, recover a credential
@@ -61,8 +61,8 @@ report — that changes the timeline and we will treat it accordingly.
 
 | Version                                       | Supported           |
 | --------------------------------------------- | ------------------- |
-| `@getloopscale/loopzero-tui` 0.76.x                         | Yes                 |
-| `@getloopscale/loopzero-tui` 0.10.x (react 18 / ink 5 line) | Critical fixes only |
+| `loopzero-tui` 0.76.x                         | Yes                 |
+| `loopzero-tui` 0.10.x (react 18 / ink 5 line) | Critical fixes only |
 | Anything earlier                              | No                  |
 
 The API is pre-1.0 and follows semver: under `0.x` a breaking change is a **minor**.
@@ -71,7 +71,7 @@ Fixes land on the latest minor; we do not backport to earlier ones.
 ## What is in scope
 
 This package writes bytes to a terminal, parses input from it, and — through
-`@getloopscale/loopzero-tui/terminal` — writes diagnostic records to a file on disk. Findings in any
+`loopzero-tui/terminal` — writes diagnostic records to a file on disk. Findings in any
 of that are in scope, in particular:
 
 - **Terminal control-sequence injection.** Caller-supplied or model-supplied content

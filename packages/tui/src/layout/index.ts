@@ -26,7 +26,7 @@ export type { StackProps } from "./stack.js";
 export { Stack } from "./stack.js";
 export type { SelectedSurface, SurfaceLayer } from "./surface-layers.js";
 // B-007 — which surface owns a region, decided without drawing anything. The render twin of
-// `routeThroughLayers` (`@getloopscale/loopzero-tui/keys`), which it deliberately does not live beside: that
+// `routeThroughLayers` (`loopzero-tui/keys`), which it deliberately does not live beside: that
 // subpath promises to be React-free so a consumer routing keys in a test does not pull in file
 // handles, and this one returns nodes.
 export { narrowingLayer, selectSurface } from "./surface-layers.js";
