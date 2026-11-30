@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { WAIT_BUDGET_MS } from "../../tests/fixtures/wait-for.js";
-import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 import type { QuestionAnswer } from "../../src/agent/agent-decision.js";
 import { QuestionPrompt } from "../../src/prompts/question-prompt.js";
 import type { SelectListItem } from "../../src/prompts/select-list-model.js";
+import { WAIT_BUDGET_MS } from "../../tests/fixtures/wait-for.js";
+import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 
 /**
  * Poll the frame for `substring` (deterministic, not a fixed sleep — testing.md

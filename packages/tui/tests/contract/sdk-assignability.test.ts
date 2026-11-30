@@ -6,7 +6,7 @@ import type {
   SDKStatusMessage,
   SDKThinkingMessage,
   SDKToolUseMessage,
-} from "@getloopscale/loopzero-sdk";
+} from "loopzero-sdk";
 import { describe, expect, it } from "vitest";
 
 import type { AgentStreamEvent } from "../../src/agent/agent-stream-event.js";
@@ -15,7 +15,7 @@ import {
   initialAgentStreamState,
 } from "../../src/agent/agent-stream-reducer.js";
 
-// T3.1 (plan m7-stream-adapter, ADR D3): the drift tripwire. @getloopscale/loopzero-sdk is
+// T3.1 (plan m7-stream-adapter, ADR D3): the drift tripwire. loopzero-sdk is
 // an import-type-only devDependency — runtime-erased, consumed ONLY here.
 // The tripwire contract: when a new sdk minor renames/retypes a stream field,
 // `pnpm typecheck` FAILS on the assignment below NAMING the drifted member —
@@ -116,7 +116,7 @@ describe("sdk drift tripwire (D3)", () => {
       "wrap-ansi",
       "yoga-layout",
     ]);
-    expect(pkg.peerDependencies).not.toHaveProperty("@getloopscale/loopzero-sdk");
-    expect(pkg.devDependencies["@getloopscale/loopzero-sdk"]).toMatch(/^\^0\.1\./);
+    expect(pkg.peerDependencies).not.toHaveProperty("loopzero-sdk");
+    expect(pkg.devDependencies["loopzero-sdk"]).toMatch(/^\^0\.1\./);
   });
 });

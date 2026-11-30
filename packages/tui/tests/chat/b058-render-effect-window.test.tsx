@@ -16,8 +16,8 @@
 
 import { render } from "ink-testing-library";
 import { describe, expect, it } from "vitest";
-import { LoopZeroTUIProvider } from "../../src/theme/theme.js";
 import { ChatComposer } from "../../src/chat/chat-composer.js";
+import { LoopZeroTUIProvider } from "../../src/theme/theme.js";
 
 const CURSOR = "\u001B[7m";
 const hasCursor = (f: string) => f.includes(CURSOR) || f.includes("▏");

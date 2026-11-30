@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/getloopscale/loopzero-tui/main/assets/banner.svg" alt="LoopZero TUI — AI-agent primitives for the terminal" width="100%">
 </p>
 
-# @getloopscale/loopzero-tui
+# loopzero-tui
 
 **Ship an AI-agent terminal UI in minutes, not weeks.** Streaming chat,
 tool-call cards, diffs, agent timeline, token/cost metrics and a welcome
@@ -29,7 +29,7 @@ Target: under 10 minutes. Measured record:
 ## Install
 
 ```sh
-npm i @getloopscale/loopzero-tui react@19
+npm i loopzero-tui react@19
 ```
 
 Node ≥ 22, **ESM-only** (set `"type": "module"`). `ink` (v7) ships as a
@@ -47,8 +47,8 @@ import {
   AgentTimeline,
   AgentStreaming,
   useAgentStream,
-} from "@getloopscale/loopzero-tui";
-import type { AgentStreamEvent } from "@getloopscale/loopzero-tui";
+} from "loopzero-tui";
+import type { AgentStreamEvent } from "loopzero-tui";
 
 async function* demoTurn(): AsyncGenerator<AgentStreamEvent> {
   yield { type: "thinking", text: "inspecting the failing test" };
@@ -117,7 +117,7 @@ const { events, streaming } = useAgentStream(source, {
 });
 ```
 
-A stored session (`readSessionMessages()` from `@getloopscale/loopzero-sdk`) keeps tool calls as
+A stored session (`readSessionMessages()` from `loopzero-sdk`) keeps tool calls as
 separate `tool_use` / `tool_result` parts. `sessionMessagesToThread` pairs them into
 the shape the renderers read, so the commands show up too:
 
@@ -147,7 +147,7 @@ Two entry points bridge the framework's agent output to the timeline:
 - `fromAgentOutputEvents(events)` turns the presenter's canonical `AgentOutputEvent`s (sync or
   async iterable) into an `AsyncIterable<AgentStreamEvent>` for `useAgentStream`. `status` events,
   `finish.usage` and a tool result's `refusal` have no stream counterpart and are dropped.
-  `@getloopscale/loopzero-presenter` is a type-only dependency.
+  `loopzero-presenter` is a type-only dependency.
 
 ## Primitives
 
@@ -196,7 +196,7 @@ refused call is never folded into a collapsed `Ran N …` line when `verbose` is
 - **Data-props contract:** components render caller-provided data; no hidden
   fetching, no model registries, no timers inside dumb indicators.
 - **Stream adapter (zero coupling):** `agentStreamReducer` is a pure fold
-  from a structural event union onto the timeline — `@getloopscale/loopzero-sdk` is a
+  from a structural event union onto the timeline — `loopzero-sdk` is a
   type-only devDependency with a compile-time drift tripwire; any producer
   that emits the same shapes works.
 - **Theming as data:** one `LoopZeroTheme` object; `NO_COLOR` resolves a
@@ -251,7 +251,7 @@ the input context and the focus manager:
 
 ```tsx
 import { render } from "ink";
-import { InkInputProvider, ChoiceRow } from "@getloopscale/loopzero-tui";
+import { InkInputProvider, ChoiceRow } from "loopzero-tui";
 
 render(
   <InkInputProvider>
@@ -290,7 +290,7 @@ ships `installStderrGuard` for exactly that: it sends stderr — these records, 
 your process that writes there — to a rotating log file instead of into the middle of a frame.
 
 ```ts
-import { installStderrGuard } from "@getloopscale/loopzero-tui/terminal";
+import { installStderrGuard } from "loopzero-tui/terminal";
 
 const dispose = installStderrGuard("~/.your-cli/session.log", {
   label: "your-cli",
@@ -308,7 +308,7 @@ process exits **0**. So the record is what survives for you to read afterwards, 
 session that continues. An earlier version of this paragraph offered "a corrupted frame is
 repainted" as the consolation, which this package's own measurement contradicts.
 
-**Copying to the clipboard.** `copyToClipboard` from `@getloopscale/loopzero-tui/terminal` tries `wl-copy`, `xclip`,
+**Copying to the clipboard.** `copyToClipboard` from `loopzero-tui/terminal` tries `wl-copy`, `xclip`,
 `xsel`, `pbcopy` and `clip.exe` in turn, each with a bounded timeout (`timeoutMs`, default 5000) so a
 hung compositor cannot block the loop. A missing binary moves on to the next; any other failure throws
 `ClipboardWriteError` (`bin`, `detail`) without trying more. With no binary at all it throws
@@ -316,7 +316,7 @@ hung compositor cannot block the loop. A missing binary moves on to the next; an
 when the sink is a TTY (useful over ssh). It returns `{ via }`: the binary name, or `"osc52"`.
 
 ```ts
-import { copyToClipboard } from "@getloopscale/loopzero-tui/terminal";
+import { copyToClipboard } from "loopzero-tui/terminal";
 
 const { via } = copyToClipboard(lastAnswer, { osc52: process.stdout });
 ```
@@ -326,7 +326,7 @@ than swallowed**, and `lostGuardRecords()` returns how many this process lost. N
 number for you: this package owns no lifecycle to hook, so read it where your session already ends.
 
 ```ts
-import { lostGuardRecords } from "@getloopscale/loopzero-tui";
+import { lostGuardRecords } from "loopzero-tui";
 
 const lost = lostGuardRecords();
 if (lost > 0)
@@ -344,11 +344,11 @@ Two limits worth knowing:
 
 ## Rebinding keys from a file
 
-`@getloopscale/loopzero-tui/keys` exports `chordOf`, `defaultKeymap`, `resolveAction` and
+`loopzero-tui/keys` exports `chordOf`, `defaultKeymap`, `resolveAction` and
 `parseKeybindings`, which is pure (no `node:fs`). Reading the file stays with your app:
 
 ```ts
-import { parseKeybindings, defaultKeymap } from "@getloopscale/loopzero-tui/keys";
+import { parseKeybindings, defaultKeymap } from "loopzero-tui/keys";
 
 const { keymap, notApplied } = parseKeybindings(JSON.parse(readFileSync(path, "utf8")), {
   actions: ["toggle-verbose"], // the action names your app understands
@@ -370,12 +370,12 @@ is malformed. Show it to the user (a `/status` line, say). `parseKeybindings` ne
 
 ## Collapsing goal-continuation turns
 
-`runGoalLoop` in `@getloopscale/loopzero-sdk` sends a long continuation prompt as a user turn on every iteration.
+`runGoalLoop` in `loopzero-sdk` sends a long continuation prompt as a user turn on every iteration.
 Pass the marker to `messagesToAgentEvents` and each such turn becomes one short message event
 (same id, so ids stay stable):
 
 ```ts
-import { GOAL_CONTINUATION_MARKER } from "@getloopscale/loopzero-sdk";
+import { GOAL_CONTINUATION_MARKER } from "loopzero-sdk";
 
 const events = messagesToAgentEvents(messages, {
   collapseUserTurns: { marker: GOAL_CONTINUATION_MARKER, label: "continuing the goal" },
@@ -389,11 +389,11 @@ throws a `TypeError`.
 
 `useWorkspaceConsent` holds the state of the two gates an agent passes when it opens a repository it
 did not write; `WorkspaceTrustPrompt` and `HookReviewPrompt` render them. This package does not
-import `@getloopscale/loopzero-agents`: the stores come in as plain functions.
+import `loopzero-agents`: the stores come in as plain functions.
 
 ```tsx
-import { TrustStore } from "@getloopscale/loopzero-agents/config";
-import { HookReviewPrompt, WorkspaceTrustPrompt, useWorkspaceConsent } from "@getloopscale/loopzero-tui";
+import { TrustStore } from "loopzero-agents/config";
+import { HookReviewPrompt, WorkspaceTrustPrompt, useWorkspaceConsent } from "loopzero-tui";
 
 const trustStore = new TrustStore();
 
@@ -446,7 +446,7 @@ in your app. First Esc primes the ladder, each next Esc goes one message older, 
 ```tsx
 const [bt, dispatch] = useReducer(backtrackReducer, CLOSED_BACKTRACK);
 
-// Esc (routed with routeThroughLayers from @getloopscale/loopzero-tui/keys)
+// Esc (routed with routeThroughLayers from loopzero-tui/keys)
 if (!bt.armed) dispatch({ type: "prime", previews: turns.map((t) => t.text) }); // listUserTurns
 else dispatch({ type: "older" });
 
@@ -516,7 +516,7 @@ Apache-2.0
 ### ContextWindowBar fed by `contextPressure`
 
 ```tsx
-import { contextPressure } from "@getloopscale/loopzero-agents/config";
+import { contextPressure } from "loopzero-agents/config";
 
 <ContextWindowBar
   usedTokens={used}

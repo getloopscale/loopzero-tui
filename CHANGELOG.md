@@ -1,13 +1,13 @@
 # Changelog
 
-Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
-versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
+Format: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/);
+versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
 ### Fixed
 
-- tui: `@getloopscale/loopzero-presenter`, whose types `fromAgentOutputEvents` exports, is declared as an optional peer dependency; it was only a devDependency, so a consumer type-checking the adapter could not resolve it, and the release gates refused v0.83.7 (#267)
+- tui: `loopzero-presenter`, whose types `fromAgentOutputEvents` exports, is declared as an optional peer dependency; it was only a devDependency, so a consumer type-checking the adapter could not resolve it, and the release gates refused v0.83.7 (#267)
 
 ### Added
 
@@ -16,12 +16,12 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - tui: `fromAgentOutputEvents` adapts the presenter's `AgentOutputEvent` to `AgentStreamEvent` (type-only presenter dependency), and `useAgentTimeline(agent, { prefix, windowMs, formatToolHeader })` returns the coalesced timeline events and last usage of a `useAgent()` client (#267)
 - tui: `createThemeController({ initial, persist? })` (`get`/`set`/`subscribe`) accepted by `<LoopZeroTUIProvider controller>` to switch and remember a theme at runtime, and `resolveThemeFromEnv(env)` for the `NO_COLOR` / `TERM=dumb` precedence (#271)
 - tui: `SessionPicker` ({sessions: {id, title, lastActivity}[], onSelect(id)}), a windowed list with type-to-filter for resuming a session without typing its id (#269)
-- tui: `agentKeyLayers({ isStreaming, interrupt, exit, overlays? })` from `@getloopscale/loopzero-tui/keys`, a ready layer set for `routeThroughLayers`: Esc interrupts a running turn, Ctrl-C interrupts and arms exit, a second Ctrl-C within 2 s quits (#270)
+- tui: `agentKeyLayers({ isStreaming, interrupt, exit, overlays? })` from `loopzero-tui/keys`, a ready layer set for `routeThroughLayers`: Esc interrupts a running turn, Ctrl-C interrupts and arms exit, a second Ctrl-C within 2 s quits (#270)
 - tui: stream events `interrupted` (unfinished tools render as `cancelled`, an "Interrupted by user" notice follows the partial text; status `interrupted`) and `notice` (`{variant, text}`, rendered in place inside the turn); **BREAKING:** `useAgentStream().cancel()` now ends in status `interrupted` (it was `done`) and appends an "Interrupted by user" notice event; code that checks `status === "done"` after `cancel()` must also handle `interrupted` (#266)
 
 ### Changed
 
-- The packages in this repository are published under the `@getloopscale` scope as `@getloopscale/loopzero-<name>`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
+- The package in this repository is published without an npm scope as `loopzero-tui`, starting again at `0.1.0`, following the framework's new name, LoopZero. Imports, `LOOPZERO_*` environment variables, the `.loopzero/` directory and exported symbols carry the new name, and nothing answers to the previous one. Update every import and script when upgrading.
 - tui: `createThemeController({ initial })` and `ThemeController.set(theme)` accept every form of the provider's `theme` prop (name, `{ base, override }`, plain override), validated like the prop; **BREAKING (types):** `ThemeController.get()` now returns `LoopZeroThemeProp` instead of `LoopZeroBuiltinThemeName`, so callers that used it as a name must narrow. Only names are persisted; a theme object is not written (#294)
 - tui: explored grouping now matches the tool's original name, so `formatToolHeader` (incl. `defaultToolHeader`) relabels calls inside an explored block instead of splitting it; a formatter opts a call out with `explore: false` rather than by renaming (#268)
 
@@ -48,7 +48,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
   ladder: `prime` arms and sets the previews in one transition, `older` / `newer` step, `reset`
   closes (#195)
 - `copyToClipboard`, `DEFAULT_CLIPBOARD_COMMANDS`, `NoClipboardError` and `ClipboardWriteError` in
-  `@getloopscale/loopzero-tui/terminal`: a bounded (5 s) probe over `wl-copy`, `xclip`, `xsel`, `pbcopy` and
+  `loopzero-tui/terminal`: a bounded (5 s) probe over `wl-copy`, `xclip`, `xsel`, `pbcopy` and
   `clip.exe`, an opt-in OSC 52 fallback on a TTY sink, and typed errors that name every binary tried
   (#193)
 
@@ -77,7 +77,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - `ContextWindowBar` accepts `pressure` (`ok` | `warn` | `critical`, exported as `ContextPressureLevel`)
   to color the fill from a caller-computed level such as `contextPressure`, and `estimated` to mark a
   guessed window with `(estimated)` (or a trailing `~` when only the label fits) (#200)
-- `@getloopscale/loopzero-tui/keys` exports `chordOf`, `defaultKeymap`, `resolveAction` and the `Chord`, `Action`
+- `loopzero-tui/keys` exports `chordOf`, `defaultKeymap`, `resolveAction` and the `Chord`, `Action`
   and `Keymap` types, plus `parseKeybindings`, which applies a keybindings document onto a keymap and
   returns a `notApplied` report (reserved, claimed, unknown action, invalid chord, malformed
   document). `null` unbinds (#201)
@@ -143,7 +143,7 @@ versionamento: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 - **ci:** per-commit package previews via pkg.pr.new. A fix here is unverifiable from a sibling
   repository until it is on a registry, and this ecosystem has nine interdependent publishable
-  repositories — measured 2026-08-31, `@getloopscale/loopzero-http` reached 2.0.0 in one while three packages in
+  repositories — measured 2026-08-31, `loopzero-http` reached 2.0.0 in one while three packages in
   another declared a range excluding it, and nothing found out until a release gate ran. Previews
   cost nothing and burn no npm version, so they are the first thing to reach for; the snapshot path
   is for when the answer has to come from registry.npmjs.org specifically.
@@ -258,7 +258,7 @@ of ambiguity that costs an afternoon to diagnose.
   (`columns - artWidth - 6`), asking for a cross-axis `flexGrow` so the rule reached the bottom
   border, and drawing the rule on your own Box because the gutter is a margin. All three go away;
   banners that do not pass the flag are unchanged (#157)
-- `Release`, a tag-driven publish for `@getloopscale/loopzero-tui`. There was no release workflow: publishing
+- `Release`, a tag-driven publish for `loopzero-tui`. There was no release workflow: publishing
   happened by hand, which is why the tree carries 0.77.0 while the registry serves 0.76.1, and why
   no published version carries a provenance attestation (#153)
 - `Workflow Lint`, a CI gate running actionlint and zizmor over `.github/workflows/` (#153)
@@ -527,7 +527,7 @@ of ambiguity that costs an afternoon to diagnose.
   If you passed `-1` meaning "no throttling", pass `0`. It is the documented spelling and it is
   unchanged.
 
-  Reaches you through `@getloopscale/loopzero-tui/renderer` and, indirectly, through `useCoalesced`'s `windowMs`
+  Reaches you through `loopzero-tui/renderer` and, indirectly, through `useCoalesced`'s `windowMs`
   on the root entry.
 
 ### Fixed
@@ -1055,7 +1055,7 @@ of ambiguity that costs an afternoon to diagnose.
   non-zero:
 
   ```tsx
-  import { ComponentBoundary } from "@getloopscale/loopzero-tui";
+  import { ComponentBoundary } from "loopzero-tui";
 
   <ComponentBoundary component="SelectList">
     <SelectList items={items} window={window} onSubmit={onSubmit} />
@@ -1182,7 +1182,7 @@ of ambiguity that costs an afternoon to diagnose.
 
 ### Added
 
-- **`reportGuardFailure` and `GuardSink` in `@getloopscale/loopzero-tui` (B-025).** A boundary guard that fires
+- **`reportGuardFailure` and `GuardSink` in `loopzero-tui` (B-025).** A boundary guard that fires
   now leaves one **durable** record — `[loopzero/tui] <ISO-8601> <Component>: <message>` — on a sink
   that defaults to `process.stderr` and is injectable. It buys **persistence, not visibility**, and
   the distinction is the whole point: ink's own `ErrorBoundary` already prints an `ERROR` panel with
@@ -1285,132 +1285,132 @@ of ambiguity that costs an afternoon to diagnose.
 
 ### Added
 
-- **`CLEAR_SCREEN_AND_SCROLLBACK` em `@getloopscale/loopzero-tui/terminal` (B-013).** O item foi registrado
-  **esperando ser morto** — uma linha de ANSI e exatamente onde o degrau 5 da parcimonia morde — e
-  sobreviveu pela clausula escrita antes de medir. `\\x1b[2J\\x1b[H`, a variante sem apagar o
-  scrollback, deixa a tela em branco e o cursor no topo: e exatamente o que um reset correto
-  aparenta. A diferenca so aparece quando alguem rola para cima e encontra a conversa que lhe
-  disseram estar apagada — e o atraso e ilimitado. Nenhum teste deste pacote enxerga isso: todas as
-  assercoes sao sobre o frame renderizado, e scrollback e o que o terminal guarda fora dele. Entao
-  o que e publicado e o NOME, nao os bytes: o pacote ja tinha a sequencia oposta, privada no output
-  engine, correta la porque um redraw completo e dono da tela e nao pode destruir saida que nao
-  escreveu. As duas diferem por tres caracteres e significam coisas opostas. (b013-clear-screen-2026-08-18)
+- **`CLEAR_SCREEN_AND_SCROLLBACK` in `loopzero-tui/terminal` (B-013).** The item was filed
+  **expecting to be killed** (one line of ANSI is exactly where step 5 of parsimony bites) and
+  survived on the clause written before measuring. `\\x1b[2J\\x1b[H`, the variant that does not clear the
+  scrollback, leaves the screen blank and the cursor at the top: exactly what a correct reset
+  looks like. The difference only shows when someone scrolls up and finds the conversation they
+  were told was cleared, and the delay is unbounded. No test in this package sees it: every
+  assertion is about the rendered frame, and scrollback is what the terminal keeps outside it. So
+  what is published is the NAME, not the bytes: the package already had the opposite sequence, private in the output
+  engine, correct there because a full redraw owns the screen and must not destroy output it did not
+  write. The two differ by three characters and mean opposite things. (b013-clear-screen-2026-08-18)
 
 ## [0.59.0] - 2026-08-18
 
 ### Added
 
-- **`useRisingEdge` — dizer quando piora, e so entao (B-011).** O pacote ja publicava os CANAIS
-  para avisar o usuario — `Toast`, `Notice`, `notify` — e nenhum deles impunha QUANDO: `notify`
-  escreve um bell a cada chamada, e o `Toast` disciplina a dispensa, nao o disparo. Entao a regra
-  era reescrita a mao em cada consumidor, e a medicao mostrou que duas das oito linhas falham em
-  SILENCIO: ler o nivel anterior depois de sobrescreve-lo faz os dois serem sempre iguais e o aviso
-  nunca dispara; e o booleano de escalada precisa de uma clausula por par ascendente — esquecer uma
-  faz o aviso URGENTE nunca chegar enquanto o primeiro ainda chega, ou seja, o usuario foi avisado
-  uma vez e acredita que esta sendo avisado. Ambas produzem "o aviso nao aparece", que e invisivel
-  porque ausencia de aviso parece ausencia de problema. O hook nao carrega limiar, classificador
-  nem texto: decidir em QUE nivel voce esta e politica de quem chama. Nivel fora da ordem lanca
-  erro tipado, validado no corpo do render — porque um throw dentro de efeito o React nao entrega
-  como rejeicao, e o teste passaria vazio. (b011-rising-edge-2026-08-18)
+- **`useRisingEdge`: say when it gets worse, and only then (B-011).** The package already published the CHANNELS
+  to warn the user (`Toast`, `Notice`, `notify`) and none of them enforced WHEN: `notify`
+  writes a bell on every call, and `Toast` governs dismissal, not triggering. So the rule
+  was rewritten by hand in each consumer, and measurement showed that two of the eight lines fail
+  SILENTLY: reading the previous level after overwriting it makes the two always equal and the warning
+  never fires; and the escalation boolean needs one clause per ascending pair. Forgetting one
+  makes the URGENT warning never arrive while the first one still does, meaning the user was warned
+  once and believes they are being warned. Both produce "the warning does not appear", which is invisible
+  because absence of a warning looks like absence of a problem. The hook carries no threshold, classifier
+  or text: deciding WHICH level you are at is the caller's policy. An out-of-order level throws a
+  typed error, validated in the render body, because React does not deliver a throw inside an effect
+  as a rejection, and the test would pass empty. (b011-rising-edge-2026-08-18)
 
 ## [0.58.0] - 2026-08-18
 
 ### Added
 
-- **`useCoalesced` e o `createFrameBudget` que ninguem alcancava (B-009).** A premissa do item
-  estava errada, e a verdade e um achado melhor: o orcamento de frame nao faltava.
-  `src/renderer/frame-budget.ts` estava completo, coberto por nove testes, e tratava um salto de
-  relogio para tras **melhor** que a copia do consumidor — considera a ancora obsoleta em vez de
-  clampar, porque clampar perpetua o congelamento pelo tamanho do salto em vez de limita-lo a um
-  frame. Ele so era **inalcancavel**: fora de todo barrel, importado por nada alem do proprio
-  teste. E `npx knip` sem config — como o `/code-quality` o roda — dizia que a arvore estava limpa,
-  porque um import de teste parece uso. O codigo morto nao passou por desatencao: o gate foi
-  perguntado e respondeu que estava tudo bem. Agora ele e exportado, e o hook novo e construido
-  **sobre** ele. O update final e obrigatorio, nao otimizacao: sem ele a ultima mudanca da janela
-  nunca renderiza — o token final de um stream — e tudo parece certo ate o stream parar. Modo
-  leitor de tela zera a janela: coalescer descarta estados intermediarios, que e exatamente o que
-  um leitor de tela precisa anunciar. (b009-frame-budget-hook-2026-08-18)
+- **`useCoalesced` and the `createFrameBudget` nobody could reach (B-009).** The item's premise
+  was wrong, and the truth is a better finding: the frame budget was not missing.
+  `src/renderer/frame-budget.ts` was complete, covered by nine tests, and handled a backwards clock
+  jump **better** than the consumer's copy: it treats the anchor as stale instead of
+  clamping, because clamping prolongs the freeze by the size of the jump instead of limiting it to one
+  frame. It was only **unreachable**: outside every barrel, imported by nothing but its own
+  test. And `npx knip` with no config (the way `/code-quality` runs it) said the tree was clean,
+  because a test import looks like use. The dead code did not slip through inattention: the gate was
+  asked and answered that everything was fine. It is now exported, and the new hook is built
+  **on top of** it. The final update is mandatory, not an optimization: without it the last change in the window
+  never renders (the final token of a stream) and everything looks right until the stream stops. Screen
+  reader mode sets the window to zero: coalescing discards intermediate states, which is exactly what
+  a screen reader needs to announce. (b009-frame-budget-hook-2026-08-18)
 
 ## [0.57.0] - 2026-08-18
 
 ### Added
 
-- **`selectSurface` — decidir qual superficie e dona da regiao sem desenhar nada (B-007).** Todo
-  agente de terminal tem gate de confirmacao, login, pergunta e composer disputando uma linha, e a
-  resposta e sempre um ternario aninhado dentro do JSX. A ordem E o contrato ali, e nao fica
-  registrada em lugar nenhum: no consumidor medido ela atravessa **sete superficies em dois
-  arquivos**. A justificativa nao e legibilidade — e o que da para testar. No mesmo repo, a
-  precedencia de TECLAS e testada (o pacote ja publicou `routeThroughLayers`) e a de RENDER nao,
-  porque observar quem vence exige MONTAR, e montar arrasta `@loopcode/agent/config`, `/ask`,
-  `/auth` e `node:os`. Aqui a selecao e pura: `selected.layer` e uma string que um teste afirma sem
-  montar nada, e `render` e um thunk para que a superficie vencedora so seja construida quando
-  alguem de fato for desenha-la. Nao mora em `@getloopscale/loopzero-tui/keys` de proposito — aquele subpath
-  promete ser livre de React. (b007-surface-layers-2026-08-18)
+- **`selectSurface`: decide which surface owns the region without drawing anything (B-007).** Every
+  terminal agent has a confirmation gate, login, question and composer competing for one row, and the
+  answer is always a ternary nested inside the JSX. The order IS the contract there, and it is not
+  recorded anywhere: in the measured consumer it spans **seven surfaces across two
+  files**. The justification is not readability, it is what can be tested. In the same repo, KEY
+  precedence is tested (the package already published `routeThroughLayers`) and RENDER precedence is not,
+  because observing who wins requires MOUNTING, and mounting drags in `@loopcode/agent/config`, `/ask`,
+  `/auth` and `node:os`. Here the selection is pure: `selected.layer` is a string a test asserts without
+  mounting anything, and `render` is a thunk so the winning surface is only built when
+  someone actually draws it. It does not live in `loopzero-tui/keys` on purpose: that subpath
+  promises to be React-free. (b007-surface-layers-2026-08-18)
 
 ## [0.56.0] - 2026-08-18
 
 ### Added
 
-- **`composerShortcutsFor` e `footerHintFor` — anunciar so o que o app realmente ligou (B-005).**
-  Medido: cinco das quinze entradas de `DEFAULT_COMPOSER_SHORTCUTS` descrevem um recurso que o
-  `ChatComposer` condiciona a um prop opcional, e uma delas — `Ctrl+C` — nao tem handler nenhum no
-  composer. O rodape era pior do que o item dizia: o prop `hint` so e consultado na linha desenhada
-  quando NAO ha modo ativo; a linha de modo acrescentava `· ← for agents` sem consultar prop algum,
-  entao um app com modo de permissao e sem painel de agentes anunciava um e nao tinha como calar.
-  Um prop que funciona em um ramo de dois e pior que prop nenhum, porque quem chama acredita ter
-  desligado. Os defaults atuais ficam **intactos** — mudar default e a mudanca silenciosa, que e
-  exatamente o defeito deste item. `Ctrl+C` mantem a linha e perde a atribuicao falsa: o defeito
-  era de quem e o atalho, nao se ele existe. (b005-capability-affordances-2026-08-18)
+- **`composerShortcutsFor` and `footerHintFor`: advertise only what the app actually wired (B-005).**
+  Measured: five of the fifteen entries in `DEFAULT_COMPOSER_SHORTCUTS` describe a feature that
+  `ChatComposer` makes conditional on an optional prop, and one of them (`Ctrl+C`) has no handler at all in the
+  composer. The footer was worse than the item said: the `hint` prop is only consulted on the drawn row
+  when there is NO active mode; the mode row appended `· ← for agents` without consulting any prop,
+  so an app with a permission mode and no agents panel advertised one and had no way to silence it.
+  A prop that works in one branch of two is worse than no prop, because the caller believes they
+  turned it off. The current defaults stay **intact**: changing a default is the silent change, which is
+  exactly this item's defect. `Ctrl+C` keeps its row and loses the false attribution: the defect
+  was about whose shortcut it is, not whether it exists. (b005-capability-affordances-2026-08-18)
 
 ## [0.55.0] - 2026-08-18
 
 ### Added
 
-- **`WindowedList` — mostrar onde voce esta numa lista sem tomar o teclado (B-003).** A ancora
-  centrada e as contagens `hiddenBefore`/`hiddenAfter` foram acrescentadas ao `windowFor` para um
-  scrubber de historico, e a view que as justificou nunca foi entregue — entao o consumidor medido
-  reconstruiu o clamp a mao, em 91 linhas cujo proprio docstring nomeia essas duas lacunas como
-  motivo. `SelectList` nao servia, e nao pelo motivo esperado: o input dele **e** condicionado ao
-  foco. O que o desqualifica e ser um MENU — chrome `filter:` obrigatorio, `onSubmit` requerido, e
-  um `▲` pelado que descarta a contagem que ele mesmo calculou. O novo componente e presentacional
-  (provado estruturalmente, nao prometido em docstring), o cabecalho e um SLOT porque e ali que um
-  produto nomeia o proprio gesto, e as linhas ocultas aparecem como numero com glifo de direcao —
-  sem palavra alguma para traduzir. Recusa `window` nao-positivo com erro tipado: medido, `window`
-  igual a 0 devolve um `windowStart` DEPOIS da selecao, e -1 devolve contagens que somam mais que a
-  lista inteira. (b003-history-overlay-2026-08-18)
+- **`WindowedList`: show where you are in a list without taking the keyboard (B-003).** The centered
+  anchor and the `hiddenBefore`/`hiddenAfter` counts were added to `windowFor` for a
+  history scrubber, and the view that justified them was never delivered, so the measured consumer
+  rebuilt the clamp by hand, in 91 lines whose own docstring names those two gaps as the
+  reason. `SelectList` did not fit, and not for the expected reason: its input **is** conditioned on
+  focus. What disqualifies it is being a MENU: mandatory `filter:` chrome, required `onSubmit`, and
+  a bare `▲` that discards the count it computed itself. The new component is presentational
+  (proven structurally, not promised in a docstring), the header is a SLOT because that is where a
+  product names its own gesture, and hidden rows appear as a number with a direction glyph,
+  with no word to translate. It rejects a non-positive `window` with a typed error: measured, `window`
+  equal to 0 returns a `windowStart` AFTER the selection, and -1 returns counts that add up to more than the
+  whole list. (b003-history-overlay-2026-08-18)
 
 ## [0.54.0] - 2026-08-18
 
 ### Added
 
-- **`UsagePanel` — os tres medidores de uso em um bloco (B-001).** `ContextWindowBar`,
-  `TokenUsageChart` e `CostMeter` ja existiam separados e nada os compunha, entao todo consumidor de
-  `readTurnUsage` escrevia a mesma projecao de `TurnUsage` para `TokenCategory` na mao — 13 linhas
-  medidas em um consumidor real. As duas pontas dessa projecao sao deste pacote, entao uma mudanca
-  em qualquer uma quebrava cada copia em silencio. A ordem vertical e um prop com default, nao um
-  layout fixo: a medicao apontou a ordenacao como a UNICA parte da composicao que e decisao de
-  produto. `contextWindow` e opcional porque `TurnUsage` nao carrega o tamanho da janela — sem ele a
-  barra mostra a contagem absoluta em vez de inventar uma porcentagem; um numero nao-positivo
-  explicito continua sendo erro de programacao e falha alto, nomeando o proprio componente.
+- **`UsagePanel`: the three usage meters in one block (B-001).** `ContextWindowBar`,
+  `TokenUsageChart` and `CostMeter` already existed separately and nothing composed them, so every consumer of
+  `readTurnUsage` wrote the same projection from `TurnUsage` to `TokenCategory` by hand: 13 lines
+  measured in a real consumer. Both ends of that projection belong to this package, so a change
+  to either one silently broke every copy. The vertical order is a prop with a default, not a
+  fixed layout: measurement pointed to the ordering as the ONLY part of the composition that is a
+  product decision. `contextWindow` is optional because `TurnUsage` does not carry the window size: without it the
+  bar shows the absolute count instead of inventing a percentage; an explicit non-positive number
+  is still a programming error and fails loudly, naming the component itself.
   (b001-usage-panel-2026-08-18)
 
-- **Varredura de review sobre o LoopCode — 3 achados registrados (B-015..B-017).** Primeira medicao
-  sob o dominio `loopcode-app` alargado. Os quatro gates do repo passam a mao em HEAD (typecheck,
-  534 testes, knip, depcruise) e o achado esta no que ninguem roda: **`.github` nao existe e nunca
-  existiu em 383 commits**, entao todo gate depende de alguem lembrar. Isso e o mecanismo por tras
-  dos outros dois — `crossval` reporta 31 de 114 itens fechados sem `fixed_in` (contiguos B-096 a
-  B-127, disciplina abandonada em data conhecida) e nenhum pipeline o invoca; e 15 arquivos alterados
-  desde 2026-08-09 nao tem teste algum que os importe, incluindo uma recusa de delecao e um veto de
-  seguranca. Um candidato foi rastreado ate o consumidor e **recusado** — `all-sessions.ts:132`
-  parece engolir erro no caminho do GC e o chamador e fail-closed. Registrar o que foi checado e
-  limpo e o que distingue uma varredura de uma que parou de olhar. (loopcode-review-sweep-2026-08-18)
+- **Review sweep over LoopCode: 3 findings filed (B-015..B-017).** First measurement
+  under the widened `loopcode-app` domain. The repo's four gates pass by hand at HEAD (typecheck,
+  534 tests, knip, depcruise) and the finding is in what nobody runs: **`.github` does not exist and never
+  existed across 383 commits**, so every gate depends on someone remembering. That is the mechanism behind
+  the other two: `crossval` reports 31 of 114 items closed without `fixed_in` (contiguous B-096 to
+  B-127, a discipline abandoned on a known date) and no pipeline invokes it; and 15 files changed
+  since 2026-08-09 have no test at all that imports them, including a deletion refusal and a security
+  veto. One candidate was traced to the consumer and **rejected**: `all-sessions.ts:132`
+  seems to swallow an error on the GC path and the caller is fail-closed. Recording what was checked and
+  clean is what distinguishes a sweep from one that stopped looking. (loopcode-review-sweep-2026-08-18)
 
-- **14 itens de backlog registrados — sete pares extracao/adocao.** Cada par e um componente: a
-  extracao em `tui-library` e a adocao em `loopcode-app` que a prova. A metade de adocao esta
-  bloqueada na extracao e diz isso — e o que impede uma extracao de ser dada como pronta enquanto a
-  duplicata que a justificou continua em disco. As extracoes entram `triaged` com ponteiro verificado
-  (a medicao ja aconteceu); as adocoes entram `raw` com `evidence: none-yet`, porque o export que
-  elas adotariam ainda nao existe e apontar para o arquivo a deletar nao e evidencia de defeito.
+- **14 backlog items filed: seven extraction/adoption pairs.** Each pair is one component: the
+  extraction in `tui-library` and the adoption in `loopcode-app` that proves it. The adoption half is
+  blocked on the extraction and says so; that is what keeps an extraction from being called done while the
+  duplicate that justified it is still on disk. The extractions go in as `triaged` with a verified pointer
+  (the measurement already happened); the adoptions go in as `raw` with `evidence: none-yet`, because the export
+  they would adopt does not exist yet and pointing to the file to delete is not evidence of a defect.
   - **loopzero-tui:** backlog B-001 — `UsagePanel` — the three usage meters have no composed form, so every consumer assembles them (backlog-init-2026-08-18)
   - **LoopCode:** backlog B-002 — Delete the local usage panel once the library ships one (backlog-init-2026-08-18)
   - **loopzero-tui:** backlog B-003 — No overlay for walking backwards through history, though both halves it needs already shipped (backlog-init-2026-08-18)
@@ -1426,183 +1426,183 @@ of ambiguity that costs an afternoon to diagnose.
   - **loopzero-tui:** backlog B-013 — The clear-screen sequence is not published, and the half people omit is the scrollback (backlog-init-2026-08-18)
   - **LoopCode:** backlog B-014 — Delete the local ANSI constant, or kill this item with its pair (backlog-init-2026-08-18)
 
-- **`BACKLOG.md` — o registro de manutencao que faltava, e a tabela de roteamento corrigida.** O
-  install trazia `rules/cycle-backlog.md` nomeando o ecossistema `loopzero-platform` (`loopzero`,
-  `loopscale-cloud`, `loopzero-lens`, …), nenhum deles com checkout nesta arvore. Como `scripts/route_domain.py`
-  parseia justamente essa tabela, todo repo daqui roteava para lugar nenhum e o gate G1 recusava
-  qualquer item — uma tabela herdada que descrevia outro workspace nao e um default, e um defeito
-  silencioso. Passa a declarar os dois dominios que existem em disco: `tui-library` (`loopzero-tui`) e
-  `loopcode-app` (`LoopCode`, em `modelo/LoopCode/`), cada um com o especialista escrito
-  (`.claude/agents/`), porque `route_domain.py` sai com codigo 3 quando a tabela nomeia um dono que
-  nao esta no disco. O par e o ponto: a biblioteca publica as primitivas, o app e obrigado a escrever
-  a mao o que ela nao entregou — e isso e a medicao. O gate 0.2 do `/backlog-init` (raiz
-  guarda-chuva) foi dispensado deliberadamente e o motivo esta escrito no proprio arquivo, com o
-  custo nomeado. Registro nasce vazio: item sem `why_now`, sem DoD e sem dono e herdado como se fosse
-  decisao. (backlog-init-2026-08-18)
+- **`BACKLOG.md`: the missing maintenance record, and the routing table fixed.** The
+  install shipped `rules/cycle-backlog.md` naming the `loopzero-platform` ecosystem (`loopzero`,
+  `loopscale-cloud`, `loopzero-lens`, …), none of them checked out in this tree. Since `scripts/route_domain.py`
+  parses exactly that table, every repo here routed to nowhere and gate G1 rejected
+  every item: an inherited table describing another workspace is not a default, it is a silent
+  defect. It now declares the two domains that exist on disk: `tui-library` (`loopzero-tui`) and
+  `loopcode-app` (`LoopCode`, in `modelo/LoopCode/`), each with its specialist written
+  (`.claude/agents/`), because `route_domain.py` exits with code 3 when the table names an owner that
+  is not on disk. The pair is the point: the library publishes the primitives, the app is forced to write
+  by hand what the library did not deliver, and that is the measurement. Gate 0.2 of `/backlog-init` (umbrella
+  root) was deliberately waived and the reason is written in the file itself, with the
+  cost named. The record starts empty: an item with no `why_now`, no DoD and no owner is inherited as if it were
+  a decision. (backlog-init-2026-08-18)
 
-- **Gate de estrutura em CI — ADR 0003.** `tests/lint/structure.test.ts` reprova o PR que devolve um
-  arquivo solto para a raiz de `src/`, cria pasta sem barrel, passa de 25 arquivos por pasta, exporta
-  dois componentes do mesmo modulo, deixa componente inline com mais de 40 linhas, usa qualificador
-  de teste fora do registro (`integration`, `e2e`), prefixa arquivo com id de milestone ou usa
-  `-model` sem view ao lado. Segue o precedente de `tests/lint/no-ptbr.test.ts` — politica como
-  teste, sem ferramenta nova — e roda dentro de `pnpm gates`. A deriva que motivou tudo isso passou
-  por code review por 147 arquivos sem ser barrada: regra que so vive na cabeca do revisor erode.
+- **Structure gate in CI: ADR 0003.** `tests/lint/structure.test.ts` fails the PR that puts a
+  loose file back at the root of `src/`, creates a folder without a barrel, exceeds 25 files per folder, exports
+  two components from the same module, leaves an inline component longer than 40 lines, uses a test
+  qualifier outside the registry (`integration`, `e2e`), prefixes a file with a milestone id or uses
+  `-model` without a view next to it. It follows the precedent of `tests/lint/no-ptbr.test.ts` (policy as a
+  test, no new tool) and runs inside `pnpm gates`. The drift that motivated all this got
+  through code review across 147 files without being stopped: a rule that only lives in the reviewer's head erodes.
   (architecture-review-2026-08)
 
-- Secret scanning em duas camadas: um hook `pre-commit` que varre com o TruffleHog o conteúdo que
-  está staged e recusa o commit, e `.github/workflows/secret-scan.yml`, que revarre no CI o intervalo
-  empurrado. O hook é o que impede a credencial de entrar no histórico; o workflow é o que
-  `git commit --no-verify` não consegue pular. Falsos positivos confirmados são silenciados linha a
-  linha com um comentário `trufflehog:ignore`, nunca excluindo o caminho — excluir o caminho
-  esconderia também um segredo real acrescentado depois àquele mesmo fixture. (secret-scanning-2026-08)
+- Two-layer secret scanning: a `pre-commit` hook that scans the staged content with TruffleHog
+  and rejects the commit, and `.github/workflows/secret-scan.yml`, which rescans the pushed range
+  in CI. The hook is what keeps the credential out of history; the workflow is what
+  `git commit --no-verify` cannot skip. Confirmed false positives are silenced line by
+  line with a `trufflehog:ignore` comment, never by excluding the path: excluding the path
+  would also hide a real secret added later to that same fixture. (secret-scanning-2026-08)
 
-- **`windowFor` ganha ancora centrada, e a ajuda de teclado passa a derivar das capacidades — T3.4.**
-  Duas metades que sobraram no consumidor. A janela ja reportava `hiddenBefore`/`hiddenAfter` como
-  contagem desde a 0.53.0 (U-10); o que faltava era a **ancora** — a janela trailing prende a selecao
-  na ultima linha, e um overlay que anda para tras no historico precisa dela no meio, com as linhas
-  dos dois lados visiveis. Entrou como **opcao** com o comportamento atual no default: qualquer outra
-  coisa re-ancora silenciosamente toda lista de todo consumidor no upgrade. Desvio deliberado do
-  pseudo-codigo do plano, que propunha um `windowAround` novo: ja existia exatamente uma
-  implementacao desse clamp, exportada e consumida, e uma irma ao lado seriam duas implementacoes de
-  uma regra so, discordando na primeira vez que alguem tocar em qualquer uma (G12).
+- **`windowFor` gains a centered anchor, and keyboard help is now derived from capabilities (T3.4).**
+  Two halves that were left in the consumer. The window has reported `hiddenBefore`/`hiddenAfter` as
+  counts since 0.53.0 (U-10); what was missing was the **anchor**: the trailing window pins the selection
+  to the last row, and an overlay that walks backwards through history needs it in the middle, with rows
+  visible on both sides. It came in as an **option** with the current behavior as the default: anything else
+  would silently re-anchor every list of every consumer on upgrade. Deliberate deviation from the
+  plan's pseudo-code, which proposed a new `windowAround`: there was already exactly one
+  implementation of that clamp, exported and consumed, and a sibling next to it would be two implementations of
+  a single rule, disagreeing the first time someone touches either one (G12).
 
-  `keyboardHelpFor` deriva o rodape de atalhos das mesmas capacidades que a superficie liga. O
-  literal escrito a mao mora ao lado do handler que ele descreve sem nada segurando os dois juntos, e
-  a falha e silenciosa e de mao unica: reamarra-se uma tecla e a ajuda continua anunciando a antiga,
-  o usuario aperta e nada acontece, e nenhum teste quebra porque a string continua sendo a string.
-  Capacidade sem tecla, com tecla em branco, ou desabilitada nao entra — anunciar um atalho que nao
-  responde e pior do que nao mencionar.
+  `keyboardHelpFor` derives the shortcut footer from the same capabilities the surface wires. The
+  hand-written literal lives next to the handler it describes with nothing holding the two together, and
+  the failure is silent and one-way: a key gets rebound and the help keeps advertising the old one,
+  the user presses it and nothing happens, and no test breaks because the string is still the string.
+  A capability with no key, with a blank key, or disabled is left out: advertising a shortcut that does not
+  respond is worse than not mentioning it.
 
-- **Os mapas de apresentacao de tool chegam ao pacote — T3.1.** `ToolCallCard`, `ToolResult`,
-  `ShellEnvelope` e os medidores ja vinham daqui; o que faltava era a metade que diz **qual nome le
-  como**. Sem ela, todo produto escreve a sua: o consumidor medido carrega 292 linhas de
-  `HEADERS_BY_TOOL` / `BODY_BY_TOOL` / `APPROVAL_LABELS`, mais um `tool_name_mismatch` escrito a mao
-  no registry para segurar o contrato de chaves por disciplina. As duas metades sao nossas — as
-  factories donas dos nomes, este pacote dono do render — entao este e o unico lugar onde elas podem
-  ficar juntas. `DEFAULT_TOOL_PRESENTATION` traz 20 nomes medidos das factories; `toolPresentation()`
-  aceita override parcial (trocar um header nao obriga a repetir os outros dezenove) e responde por
-  qualquer nome, inclusive um que o produto inventou. Todo leitor trata a entrada como hostil: input e
-  output de tool vem de um modelo e de subprocessos, e um render que estoura derruba a sessao por uma
-  string que o modelo errou.
+- **The tool presentation maps arrive in the package (T3.1).** `ToolCallCard`, `ToolResult`,
+  `ShellEnvelope` and the meters already came from here; what was missing was the half that says **how each name
+  reads**. Without it, every product writes its own: the measured consumer carries 292 lines of
+  `HEADERS_BY_TOOL` / `BODY_BY_TOOL` / `APPROVAL_LABELS`, plus a hand-written `tool_name_mismatch`
+  in the registry to hold the key contract together by discipline. Both halves are ours (the
+  factories own the names, this package owns the render), so this is the only place where they can
+  live together. `DEFAULT_TOOL_PRESENTATION` ships 20 names measured from the factories; `toolPresentation()`
+  accepts a partial override (changing one header does not force repeating the other nineteen) and answers for
+  any name, including one the product invented. Every reader treats its input as hostile: tool input and
+  output come from a model and from subprocesses, and a render that throws takes down the session over a
+  string the model got wrong.
 
-  Nota de acoplamento, registrada e nao resolvida: a lista de nomes e conhecimento duplicado. Este
-  pacote **nao** importa `@getloopscale/loopzero-agents` e nao deve — a dependencia corre no sentido contrario —
-  entao `KNOWN_TOOL_NAMES` e literal e pode divergir. O custo da divergencia e um header generico em
-  uma tool; o custo da alternativa e uma aresta de dependencia invertida para sempre.
+  Coupling note, recorded and not resolved: the list of names is duplicated knowledge. This
+  package does **not** import `loopzero-agents` and must not (the dependency runs the other way),
+  so `KNOWN_TOOL_NAMES` is a literal and can drift. The cost of drift is a generic header on
+  one tool; the cost of the alternative is a dependency edge inverted forever.
 
 ### Changed
 
-- **`src/` passa a ser organizado por dominio de produto, e nenhum componente exportado divide
-  arquivo com outro — ADRs 0001/0002.** A superficie publica do pacote nao muda: os quatro subpaths
-  (`.`, `./renderer`, `./terminal`, `./keys`) exportam exatamente os mesmos simbolos de antes, o que
-  `tests/contract/export-surface.test.ts` e `tests/contract/public-api.integration.test.tsx`
-  verificam a cada commit. O que muda e o caminho de arquivo de cada modulo dentro do pacote — quem
-  fazia deep import (`@getloopscale/loopzero-tui/dist/chat-composer.js`, nunca suportado) precisa passar pelo
-  barrel. `src/` tinha 147 arquivos em um unico diretorio: 71 modulos, 61 testes co-locados e 15
-  snapshots. Agora sao 14 pastas de dominio (`agent/`, `chat/`, `tools/`, `diff/`, `markdown/`,
+- **`src/` is now organized by product domain, and no exported component shares a
+  file with another (ADRs 0001/0002).** The package's public surface does not change: the four subpaths
+  (`.`, `./renderer`, `./terminal`, `./keys`) export exactly the same symbols as before, which
+  `tests/contract/export-surface.test.ts` and `tests/contract/public-api.integration.test.tsx`
+  verify on every commit. What changes is the file path of each module inside the package: anyone
+  doing a deep import (`loopzero-tui/dist/chat-composer.js`, never supported) must go through the
+  barrel. `src/` had 147 files in a single directory: 71 modules, 61 co-located tests and 15
+  snapshots. There are now 14 domain folders (`agent/`, `chat/`, `tools/`, `diff/`, `markdown/`,
   `prompts/`, `metrics/`, `branding/`, `layout/`, `status/`, `theme/`, `shortcuts/`, `search/`,
-  `format/`), cada uma com barrel proprio, e `src/index.ts` caiu de 288 para 27 linhas — deixou de
-  ser lista escrita a mao e ponto garantido de conflito de merge. `chat-composer.tsx` caiu de 806
-  para 575 linhas: os sete componentes que dividiam o arquivo viraram modulos em `chat/composer/`.
+  `format/`), each with its own barrel, and `src/index.ts` dropped from 288 to 27 lines; it is no longer
+  a hand-written list and a guaranteed merge conflict point. `chat-composer.tsx` dropped from 806
+  to 575 lines: the seven components that shared the file became modules in `chat/composer/`.
   (architecture-review-2026-08)
 
-- **A politica de export que vivia em comentario agora tem lugar proprio: `docs/adr/`.** O codigo
-  citava ADRs por id (`D7`, `EC-10`, `arch-5`) que nao existiam como arquivo — 47 ids distintos em
-  248 citacoes. `docs/adr/README.md` indexa cada um com todas as linhas que dependem dele, gerado
-  por `docs/adr/build-legacy-index.py`. O indice torna os ids localizaveis; ele nao inventa a
-  justificativa que nunca foi escrita. (architecture-review-2026-08)
+- **The export policy that lived in comments now has its own place: `docs/adr/`.** The code
+  cited ADRs by id (`D7`, `EC-10`, `arch-5`) that did not exist as files: 47 distinct ids across
+  248 citations. `docs/adr/README.md` indexes each one with every line that depends on it, generated
+  by `docs/adr/build-legacy-index.py`. The index makes the ids findable; it does not invent the
+  justification that was never written. (architecture-review-2026-08)
 
-- **`tests/` e `examples/` passam a ser divididos por proposito.** `tests/` ganhou
-  `contract/`, `examples/`, `benchmarks/` e `fixtures/` ao lado do `renderer/` que ja existia;
-  `examples/` ganhou `components/`, `scenes/` e `renderer/`. Os scripts `example:*` continuam
-  valendo, apontando para os novos caminhos. (architecture-review-2026-08)
+- **`tests/` and `examples/` are now split by purpose.** `tests/` gained
+  `contract/`, `examples/`, `benchmarks/` and `fixtures/` next to the existing `renderer/`;
+  `examples/` gained `components/`, `scenes/` and `renderer/`. The `example:*` scripts still
+  work, pointing to the new paths. (architecture-review-2026-08)
 
-- **22 arquivos deixam de comecar por id de milestone.** `m17-skeleton-parity.md` ordenava por
-  cronologia do projeto e nao dizia nada a quem le; o milestone agora fica dentro do arquivo.
-  Vale para `benchmarks/baselines/*`, `tests/*` e `wiki/*`. (architecture-review-2026-08)
+- **22 files no longer start with a milestone id.** `m17-skeleton-parity.md` sorted by
+  project chronology and told the reader nothing; the milestone now lives inside the file.
+  Applies to `benchmarks/baselines/*`, `tests/*` and `wiki/*`. (architecture-review-2026-08)
 
-- **O sufixo `-model` passa a significar algo — ADR 0004.** Ele marcava a metade headless de um
-  componente, mas acertava 3 vezes em 8, e outros 23 modulos headless nao o usavam. Agora so e
-  valido quando existe a view de mesmo nome ao lado; os cinco que nao tinham par perderam o sufixo
-  (`diff-model.ts` -> `diff.ts`, `markdown-model.ts` -> `markdown.ts`, e assim por diante).
+- **The `-model` suffix now means something (ADR 0004).** It marked the headless half of a
+  component, but was right 3 times out of 8, and another 23 headless modules did not use it. It is now only
+  valid when a view with the same name exists next to it; the five that had no pair lost the suffix
+  (`diff-model.ts` -> `diff.ts`, `markdown-model.ts` -> `markdown.ts`, and so on).
   (architecture-review-2026-08)
 
-- **O repositório passou para a organização oficial `getloopscale`.** Clones existentes continuam
-  funcionando: o GitHub redireciona permanentemente o remote antigo `getloopscale/loopzero-tui`. Os
-  campos `repository`, `bugs` e `homepage`, o README, os exemplos que imprimem o link de documentação
-  no terminal e o `NOTICE` agora apontam para `getloopscale`. (getloopscale/loopzero#316)
+- **The repository moved to the official `getloopscale` organization.** Existing clones keep
+  working: GitHub permanently redirects the old remote `getloopscale/loopzero-tui`. The
+  `repository`, `bugs` and `homepage` fields, the README, the examples that print the documentation link
+  in the terminal and `NOTICE` now point to `getloopscale`. (getloopscale/loopzero#316)
 
-- **O texto da licença Apache-2.0 foi completado com o apêndice de copyright.** O LICENSE trazia o
-  corpo oficial, mas com o apêndice ainda no formato de instrução (`Copyright [yyyy] [name of
-copyright owner]`), sem titular declarado. O `NOTICE`, por sua vez, atribuía a "LoopScale ecosystem
-  contributors (getloopscale)" — divergente do titular usado em todos os outros repositórios. Os dois
-  agora declaram `Copyright 2026 getloopscale.com`. (getloopscale/loopzero#316)
+- **The Apache-2.0 license text was completed with the copyright appendix.** LICENSE had the
+  official body, but with the appendix still in instruction form (`Copyright [yyyy] [name of
+copyright owner]`), with no declared owner. `NOTICE`, in turn, attributed it to "LoopScale ecosystem
+  contributors (getloopscale)", which differs from the owner used in every other repository. Both
+  now declare `Copyright 2026 getloopscale.com`. (getloopscale/loopzero#316)
 
-- `sonar-project.properties` passa a declarar `sonar.organization=getloopscale` e
-  `sonar.projectKey=getloopscale_loopzero-tui`, acompanhando a mudança de organização. A organização e o
-  projeto correspondentes precisam existir no SonarCloud — do contrário o step de análise falha.
+- `sonar-project.properties` now declares `sonar.organization=getloopscale` and
+  `sonar.projectKey=getloopscale_loopzero-tui`, following the organization change. The corresponding organization and
+  project must exist in SonarCloud, otherwise the analysis step fails.
   (getloopscale/loopzero#316)
 
 ### Fixed
 
-- **O gate `no-ptbr` parava de varrer na borda de outro repositorio.** `SCAN_ROOTS = ["."]` varre a
-  arvore inteira — de proposito, porque uma lista mantida a mao apodrece assim que alguem adiciona um
-  pacote. So que a arvore passou a conter `modelo/LoopCode`, um checkout proprio (383 commits) de um
-  produto irmao nosso, com politica de idioma propria: 5 ofensas em `BACKLOG.md` e
-  `tools/check-english-only.mjs` que este repositorio nao pode corrigir e nao deve reescrever —
-  editar o historico de outro repo para satisfazer o nosso linter. O corte e estrutural, nao um nome
-  em `SKIP_DIRS`: diretorio que carrega `.git` E outro repositorio, e "contem .git" nao envelhece,
-  enquanto uma lista de exclusao envelhece no dia do segundo checkout. Custo zero de I/O — o
-  `Dirent[]` ja estava em maos. Coberto por teste com poder de deteccao verificado por mutacao:
-  desarmar o guard deixa o teste vermelho. (backlog-init-2026-08-18)
+- **The `no-ptbr` gate now stops scanning at the edge of another repository.** `SCAN_ROOTS = ["."]` scans the
+  whole tree, on purpose, because a hand-maintained list rots as soon as someone adds a
+  package. But the tree came to contain `modelo/LoopCode`, a separate checkout (383 commits) of a
+  sibling product of ours, with its own language policy: 5 offenses in `BACKLOG.md` and
+  `tools/check-english-only.mjs` that this repository cannot fix and must not rewrite
+  (editing another repo's history to satisfy our linter). The cut is structural, not a name
+  in `SKIP_DIRS`: a directory that carries `.git` IS another repository, and "contains .git" does not age,
+  while an exclusion list ages on the day of the second checkout. Zero I/O cost: the
+  `Dirent[]` was already in hand. Covered by a test whose detection power was verified by mutation:
+  disarming the guard turns the test red. (backlog-init-2026-08-18)
 
-- **O guard `it_count_never_decreases` nao enxergava renames e morria com ENOENT.** Ele comparava o
-  caminho do commit base com o disco; qualquer arquivo de teste movido o derrubava antes de contar.
-  Agora indexa os testes atuais por basename (com unicidade verificada, para a premissa falhar alto
-  se deixar de valer), carrega uma tabela explicita de renames deliberados e trata arquivo de teste
-  realmente apagado como contagem zero — um enfraquecimento que a assercao **diz**, em vez de um
-  crash. A deteccao de rename do proprio git foi testada antes e descartada com evidencia: contra um
-  base distante, 120 de 161 movimentacoes puras ainda eram lidas como delete+add.
+- **The `it_count_never_decreases` guard did not see renames and died with ENOENT.** It compared the
+  base commit path with the disk; any moved test file took it down before counting.
+  It now indexes current tests by basename (with uniqueness checked, so the premise fails loudly
+  if it stops holding), loads an explicit table of deliberate renames and treats a test file
+  that was actually deleted as a zero count, a weakening that the assertion **states**, instead of a
+  crash. Git's own rename detection was tried first and discarded with evidence: against a
+  distant base, 120 of 161 pure moves were still read as delete+add.
   (architecture-review-2026-08)
 
 ## [0.53.0] - 2026-08-14
 
 ### Added
 
-- **`FreeTextInput` ganha um modo mascarado (`mask`) — U-9.** Um app de terminal que le uma API key
-  tinha de reconstruir o componente inteiro para nao ecoar o que o usuario digita; o consumidor
-  medido carrega 63 linhas de `SecretInput` proprio por causa disso, e copias reconstruidas sao
-  justamente onde o texto puro vaza. `mask: true` usa `•`; uma string contribui seu primeiro
-  grafema, para que um valor de varios caracteres nao infle o comprimento renderizado — vazar um
-  comprimento errado ainda e vazar um comprimento.
+- **`FreeTextInput` gains a masked mode (`mask`) (U-9).** A terminal app that reads an API key
+  had to rebuild the whole component to avoid echoing what the user types; the measured
+  consumer carries 63 lines of its own `SecretInput` because of that, and rebuilt copies are
+  exactly where plain text leaks. `mask: true` uses `•`; a string contributes its first
+  grapheme, so a multi-character value does not inflate the rendered length: leaking a
+  wrong length is still leaking a length.
 
-  A mascara e uma questao de RENDERIZACAO: `onSubmit` continua recebendo o texto real. Um
-  componente que mascarasse tambem o valor submetido seria silenciosamente inutil, e so no ponto em
-  que a credencial falha — remotamente, depois, com uma mensagem de provider que nao diz nada sobre
-  isso.
+  The mask is a RENDERING concern: `onSubmit` still receives the real text. A
+  component that also masked the submitted value would be silently useless, and only at the point where
+  the credential fails: remotely, later, with a provider message that says nothing about
+  it.
 
-  E a colagem foi tratada porque um campo mascarado e onde se COLA: um valor vindo de gerenciador de
-  senha chega como um pedaco unico que pode carregar quebra de linha. Inseri-la crua poe uma quebra
-  dentro do segredo; deixa-la passar como Enter submete um segredo truncado. Nenhuma das duas falhas
-  aparece ali — as duas surgem depois, como erro opaco de autenticacao.
+  Pasting was handled because a masked field is where people PASTE: a value coming from a password
+  manager arrives as a single chunk that can carry a line break. Inserting it raw puts a break
+  inside the secret; letting it through as Enter submits a truncated secret. Neither failure
+  shows up there; both surface later, as an opaque authentication error.
 
-  **O que este modo NAO promete:** manter o segredo fora da memoria. Ele vive no buffer como
-  qualquer outro texto. Uma versao que o movesse para um `ref` seria o mesmo heap com uma historia
-  mais forte — e a nota original que motivou este item afirmava que o consumidor mantinha o segredo
-  fora do state do React, o que foi verificado e **e falso** (ele usa `useState`). A propriedade que
-  este modo de fato entrega e a que importa num terminal: o texto puro nunca chega a tela, onde
-  cairia no scrollback, num compartilhamento de tela ou numa sessao gravada.
+  **What this mode does NOT promise:** keeping the secret out of memory. It lives in the buffer like
+  any other text. A version that moved it into a `ref` would be the same heap with a stronger
+  story, and the original note that motivated this item claimed the consumer kept the secret
+  out of React state, which was checked and **is false** (it uses `useState`). The property that
+  this mode actually delivers is the one that matters in a terminal: the plain text never reaches the screen, where
+  it would land in scrollback, a screen share or a recorded session.
 
-- **`StatusFooter` passa a encaminhar `modeLabel` para a linha de modo — U-8.** O `ModeIndicator` ja
-  aceitava `label` exatamente para um produto cujo vocabulario de permissao nao e este (um agente
-  estilo Codex usa `suggest | auto-edit | full-auto`). O que faltava e que o rodape composto nunca
-  encaminhava: a saida de emergencia ficava um nivel abaixo e fora de alcance, entao quem usava
-  `StatusFooter` empilhava o modo no `left` e perdia a linha — que e o que o consumidor medido faz.
+- **`StatusFooter` now forwards `modeLabel` to the mode row (U-8).** `ModeIndicator` already
+  accepted `label` precisely for a product whose permission vocabulary is not this one (a
+  Codex-style agent uses `suggest | auto-edit | full-auto`). What was missing is that the composed footer never
+  forwarded it: the escape hatch sat one level down and out of reach, so whoever used
+  `StatusFooter` stacked the mode into `left` and lost the row, which is what the measured consumer does.
 
-  **Encaminhar, nao alargar.** Alargar a uniao de `mode` deixaria `plna` renderizar como um modo;
-  exigir que quem chama DIGA que esta fora do vocabulario mantem o typo sendo um erro e torna a
-  saida explicita. `mode` segue encaminhado mesmo junto de `modeLabel`, para que a checagem de
-  uniao fechada continue rodando — um chamador que passe um label e um modo com typo ouve sobre o
+  **Forward, do not widen.** Widening the `mode` union would let `plna` render as a mode;
+  requiring the caller to SAY it is outside the vocabulary keeps the typo an error and makes the
+  way out explicit. `mode` is still forwarded even alongside `modeLabel`, so the closed-union
+  check keeps running: a caller that passes a label and a mistyped mode hears about the
   typo.
 
 ## [0.52.1] - 2026-08-12
@@ -1622,7 +1622,7 @@ copyright owner]`), sem titular declarado. O `NOTICE`, por sua vez, atribuía a 
 
 ### Added
 
-- **`@getloopscale/loopzero-tui/keys` — modal keypress routing (B-104 slice 2).** Layers are tried in declared
+- **`loopzero-tui/keys` — modal keypress routing (B-104 slice 2).** Layers are tried in declared
   order, the first whose `when` holds claims the key exclusively, and the result names WHICH layer
   claimed it. That last part is why it is worth extracting: precedence that cannot be observed cannot
   be tested. `./terminal` deferred this with a real objection — an interface shaped by one product's
@@ -1634,7 +1634,7 @@ copyright owner]`), sem titular declarado. O `NOTICE`, por sua vez, atribuía a 
 
 ### Added
 
-- **`@getloopscale/loopzero-tui/terminal` — the loop the components run inside (#B-104).** This package shipped ~60 widgets and none of what a terminal agent must build before a widget can be drawn safely. `installStderrGuard(logPath, { label })` redirects `process.stderr.write` for the session so a stray warning cannot corrupt the frame, and COUNTS what it could not write, reporting the loss once at teardown — falling back to the real stream would corrupt the frame, which is the thing being prevented, and staying silent produces a session where every diagnostic is dead and nothing says so. `createWriteQueue()` serialises writes per key, as a factory rather than module state so two consumers in one process do not serialise against each other, and a rejected operation rejects its own caller without poisoning the key. `rotateLog(path, { capBytes, keep })` caps a log by size, throwing on a nonsense argument and staying quiet on a full disk. A separate subpath because these reach `node:fs` and `process` while the root entry is React components. The keypress router is deliberately NOT included: its mechanism generalises, its contract is the consumer's vocabulary, and a public API shaped by one application gives the second consumer something to route around
+- **`loopzero-tui/terminal` — the loop the components run inside (#B-104).** This package shipped ~60 widgets and none of what a terminal agent must build before a widget can be drawn safely. `installStderrGuard(logPath, { label })` redirects `process.stderr.write` for the session so a stray warning cannot corrupt the frame, and COUNTS what it could not write, reporting the loss once at teardown — falling back to the real stream would corrupt the frame, which is the thing being prevented, and staying silent produces a session where every diagnostic is dead and nothing says so. `createWriteQueue()` serialises writes per key, as a factory rather than module state so two consumers in one process do not serialise against each other, and a rejected operation rejects its own caller without poisoning the key. `rotateLog(path, { capBytes, keep })` caps a log by size, throwing on a nonsense argument and staying quiet on a full disk. A separate subpath because these reach `node:fs` and `process` while the root entry is React components. The keypress router is deliberately NOT included: its mechanism generalises, its contract is the consumer's vocabulary, and a public API shaped by one application gives the second consumer something to route around
 
 ## [0.50.4] - 2026-08-10
 
@@ -1673,15 +1673,15 @@ copyright owner]`), sem titular declarado. O `NOTICE`, por sua vez, atribuía a 
 
 ### Changed
 
-- A documentação do repositório passou a viver em `wiki/`, uma base de conhecimento no formato Open Knowledge Format v0.2 (legível por agentes, com procedência e links entre conceitos); a pasta `docs/` foi removida e seus nove relatórios viraram doze conceitos — o registro de TTFATT agora é `wiki/benchmarks/ttfatt.md`
-- Os baselines de benchmark saíram de `docs/benchmarks/` para `benchmarks/baselines/`, ao lado dos benches que os geram; quem regenera um baseline não precisa mais escrever fora da pasta de benchmarks
+- The repository documentation now lives in `wiki/`, a knowledge base in the Open Knowledge Format v0.2 (readable by agents, with provenance and links between concepts); the `docs/` folder was removed and its nine reports became twelve concepts. The TTFATT record is now `wiki/benchmarks/ttfatt.md`
+- The benchmark baselines moved from `docs/benchmarks/` to `benchmarks/baselines/`, next to the benches that generate them; whoever regenerates a baseline no longer needs to write outside the benchmarks folder
 
 ### Fixed
 
-- `ChatComposer` não chama mais `onChange` com o texto inalterado quando o host re-renderiza passando uma arrow function nova — o callback é lido por ref, então não é preciso `useCallback` no consumidor (#59)
-- As linhas do bloco `Explored` mantêm a indentação sob o galho `└` quando o alvo é longo demais para a largura do terminal, em vez de continuarem na coluna 0 (#59)
-- O bloco `explored` da projeção de mensagens voltou a ter identidade estável entre renders quando seu conteúdo não muda — sem isso, a validação incremental da timeline reprocessava o histórico inteiro a cada token em qualquer sessão com um agrupamento de leituras (#66)
-- `ChatMessage` com `markdown` e margem horizontal não estoura mais o terminal por uma célula — a coluna do conteúdo passou a repartir só o espaço que sobra do glifo, em vez de ser dimensionada pelo parágrafo inteiro sem quebra (#64)
-- `AgentTimeline` passou a validar também os eventos `explored` na fronteira: ids duplicados entre as ferramentas agrupadas (e contra os ids de topo), bloco sem nenhuma ferramenta e status/exclusividade/`maxLines` inválidos agora falham com erro tipado, em vez de virarem aviso de `key` duplicada do React ou um cabeçalho "Explored (0)" vazio (#58)
-- `AgentTimeline` passou a limitar o diff inline em 20 linhas por padrão — um resultado grande de `apply_patch` não inunda mais o transcript, e o teto explícito por evento (`maxLines`) continua valendo (#57)
-- `ChatMessage` com margem horizontal (`marginLeft`/`marginRight`/`marginX`/`margin`) não estoura mais a largura do terminal — a margem passou a ser descontada da largura fixada, eliminando a quebra no meio da palavra que voltava a acontecer nessas mensagens (#56)
+- `ChatComposer` no longer calls `onChange` with unchanged text when the host re-renders passing a new arrow function: the callback is read through a ref, so the consumer does not need `useCallback` (#59)
+- The lines of the `Explored` block keep their indentation under the `└` branch when the target is too long for the terminal width, instead of continuing at column 0 (#59)
+- The `explored` block in the message projection again has a stable identity across renders when its content does not change. Without that, the timeline's incremental validation reprocessed the whole history on every token in any session with a grouping of reads (#66)
+- `ChatMessage` with `markdown` and a horizontal margin no longer overflows the terminal by one cell: the content column now splits only the space left over by the glyph, instead of being sized by the whole unwrapped paragraph (#64)
+- `AgentTimeline` now also validates `explored` events at the boundary: duplicate ids among the grouped tools (and against the top-level ids), a block with no tools, and invalid status/exclusivity/`maxLines` now fail with a typed error, instead of becoming a React duplicate `key` warning or an empty "Explored (0)" header (#58)
+- `AgentTimeline` now caps the inline diff at 20 lines by default: a large `apply_patch` result no longer floods the transcript, and the explicit per-event cap (`maxLines`) still applies (#57)
+- `ChatMessage` with a horizontal margin (`marginLeft`/`marginRight`/`marginX`/`margin`) no longer overflows the terminal width: the margin is now subtracted from the fixed width, eliminating the mid-word wrap that kept happening in those messages (#56)

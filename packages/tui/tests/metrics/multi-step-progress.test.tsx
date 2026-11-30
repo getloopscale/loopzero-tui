@@ -1,9 +1,8 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
-import type { TodoItem } from "../../src/status/todo-list.js";
 import { MultiStepProgress } from "../../src/metrics/multi-step-progress.js";
+import type { TodoItem } from "../../src/status/todo-list.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // M24 T2.1 — MultiStepProgress over the itl-adapter. Reuses the TodoList row
 // (DRY) + an n-of-m header; a `current` step gives a "step i of m" counter; a

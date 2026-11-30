@@ -105,6 +105,6 @@ export type {
 export { useAgentTimeline } from "./use-agent-timeline.js";
 export type { UseCoalescedOptions } from "./use-coalesced.js";
 // B-009 — recompute a derivation at most once per window, with a trailing update so the last
-// change is never dropped. Built on `createFrameBudget` (`@getloopscale/loopzero-tui/renderer`), which was
+// change is never dropped. Built on `createFrameBudget` (`loopzero-tui/renderer`), which was
 // complete and tested and reachable by nobody until this slice exported it.
 export { useCoalesced } from "./use-coalesced.js";

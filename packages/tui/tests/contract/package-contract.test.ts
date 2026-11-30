@@ -87,8 +87,8 @@ describe("README public-copy contract (M8 T1.2)", () => {
    */
   it("readme_quickstart_symbols_resolve", { timeout: 30_000 }, async () => {
     const codeBlock = /```tsx?\n([\s\S]*?)```/.exec(md)?.[1] ?? "";
-    const importMatch = /import \{([^}]+)\} from "@getloopscale\/loopzero-tui"/.exec(codeBlock);
-    expect(importMatch, "quickstart must import from @getloopscale/loopzero-tui").not.toBeNull();
+    const importMatch = /import \{([^}]+)\} from "loopzero-tui"/.exec(codeBlock);
+    expect(importMatch, "quickstart must import from loopzero-tui").not.toBeNull();
     const names = (importMatch?.[1] ?? "")
       .split(",")
       .map((n) => n.trim())
@@ -107,8 +107,8 @@ describe("TTFATT record (M8 T2.2)", () => {
       new URL(`${WORKSPACE_ROOT}wiki/benchmarks/ttfatt.md`, import.meta.url),
       "utf8",
     );
-    expect(md).toMatch(/@getloopscale\/loopzero-tui@0\.10\.0/);
-    expect(md).toMatch(/@getloopscale\/loopzero-tui@0\.11\.0/);
+    expect(md).toMatch(/loopzero-tui@0\.10\.0/);
+    expect(md).toMatch(/loopzero-tui@0\.11\.0/);
     expect(md).toMatch(/\d+(\.\d+)?\s?(s|seconds|min)/);
     expect(md).toContain("npm i");
   });

@@ -1,13 +1,12 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
-import { render } from "../renderer/itl-adapter.js";
 import {
   type ReviewableHook,
+  useWorkspaceConsent,
   type WorkspaceConsent,
   type WorkspaceConsentDeps,
-  useWorkspaceConsent,
 } from "../../src/prompts/workspace-consent.js";
+import { render } from "../renderer/itl-adapter.js";
 
 const hook = (fp: string): ReviewableHook => ({
   fingerprint: fp,

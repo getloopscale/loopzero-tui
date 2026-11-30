@@ -2,11 +2,9 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-
-import { installStderrGuard } from "../../src/terminal/stderr-guard.js";
-
 import type { GuardSink } from "../../src/status/guard-sink.js";
 import { lostGuardRecords, reportGuardFailure } from "../../src/status/guard-sink.js";
+import { installStderrGuard } from "../../src/terminal/stderr-guard.js";
 
 // B-025 — the sink that leaves a DURABLE record when a boundary guard fires.
 //

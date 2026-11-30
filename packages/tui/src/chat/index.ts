@@ -2,6 +2,10 @@
 // src/index.ts re-exports this file; anything NOT listed here is
 // module-internal by construction rather than by comment.
 
+export type { BacktrackAction, BacktrackState } from "./backtrack.js";
+export { backtrackReducer, CLOSED_BACKTRACK } from "./backtrack.js";
+export type { BacktrackOverlayProps } from "./backtrack-overlay.js";
+export { BacktrackOverlay } from "./backtrack-overlay.js";
 export type {
   ChatComposerCommand,
   ChatComposerProps,
@@ -20,7 +24,3 @@ export type { InkInputProviderProps } from "./ink-input-provider.js";
 export { InkInputProvider } from "./ink-input-provider.js";
 export type { TextBufferAction, TextBufferState } from "./text-buffer.js";
 export { initialTextBuffer, textBufferReducer } from "./text-buffer.js";
-export type { BacktrackAction, BacktrackState } from "./backtrack.js";
-export { backtrackReducer, CLOSED_BACKTRACK } from "./backtrack.js";
-export type { BacktrackOverlayProps } from "./backtrack-overlay.js";
-export { BacktrackOverlay } from "./backtrack-overlay.js";

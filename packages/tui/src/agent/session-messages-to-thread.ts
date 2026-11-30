@@ -1,10 +1,10 @@
 /**
- * `@getloopscale/loopzero-tui` — render a stored session as `initialMessages` for `useAgentStream`.
+ * `loopzero-tui` — render a stored session as `initialMessages` for `useAgentStream`.
  *
  * The SDK stores tool calls Claude-style: `tool_use` and `tool_result` are separate parts joined by an id,
  * often in different messages. `messagesToAgentEvents` expects one `tool-<name>` part per call, so this
  * pairs them. The input types are STRUCTURAL: they match `SessionMessage` / `SessionMessagePart` from
- * `@getloopscale/loopzero-sdk` (what `readSessionMessages()` returns) without importing it.
+ * `loopzero-sdk` (what `readSessionMessages()` returns) without importing it.
  */
 
 import type { UIMessageLike, UIMessagePartLike } from "./messages-to-events.js";

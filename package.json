@@ -11,12 +11,12 @@
   "scripts": {
     "build": "turbo run build --filter='./packages/*'",
     "test": "turbo run test --filter='./packages/*'",
-    "test:watch": "pnpm --filter=@getloopscale/loopzero-tui run test:watch",
-    "test:coverage": "pnpm --filter=@getloopscale/loopzero-tui run test:coverage",
+    "test:watch": "pnpm --filter=loopzero-tui run test:watch",
+    "test:coverage": "pnpm --filter=loopzero-tui run test:coverage",
     "typecheck": "turbo run typecheck --filter='./packages/*'",
     "lint": "turbo run lint --filter='./packages/*' && test -n \"$(git ls-files -- ':!packages' '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs')\" && git ls-files -z -- ':!packages' '*.ts' '*.tsx' '*.js' '*.jsx' '*.mjs' '*.cjs' | xargs -0 node packages/tui/scripts/gate-scope.mjs lint biome lint --reporter=json --",
     "deadcode": "turbo run deadcode --filter='./packages/*'",
-    "bench": "pnpm --filter=@getloopscale/loopzero-tui run bench",
+    "bench": "pnpm --filter=loopzero-tui run bench",
     "check": "git ls-files -z | xargs -0 biome check --files-ignore-unknown=true --",
     "check:fix": "biome check --write",
     "format": "git ls-files -z | xargs -0 biome format --write --files-ignore-unknown=true --",
@@ -25,7 +25,7 @@
     "depcruise": "turbo run depcruise --filter='./packages/*'",
     "gates": "run-p -c --aggregate-output format:check validate:naming lint typecheck depcruise && pnpm build && pnpm test",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
-    "sync-version": "pnpm --filter=@getloopscale/loopzero-tui run sync-version"
+    "sync-version": "pnpm --filter=loopzero-tui run sync-version"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.9",

@@ -29,7 +29,7 @@ describe("examples/scenes/chat.tsx (T4.2)", () => {
     // the fence CONTENT is present, the ** and ``` markers are not.
     expect(out).not.toContain("**");
     expect(out).not.toContain("```");
-    expect(out).toContain("npm install @getloopscale/loopzero-tui");
+    expect(out).toContain("npm install loopzero-tui");
     expect(out).toContain("M1 highlights");
     // M14: the status bar renders under the thread with >= 2 separators.
     expect(out).toContain("loopzero-demo");

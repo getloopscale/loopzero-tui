@@ -2,8 +2,8 @@ import { homedir } from "node:os";
 import { render } from "ink-testing-library";
 import { describe, expect, it } from "vitest";
 import { stripAnsi } from "../../src/format/ansi.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { AppStatusBar } from "../../src/status/app-status-bar.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 
 // M14 T1.2 (plan m14-status-bar, ADR D1): the slot row oracles — order,
 // separator emission between PRESENT slots only, width priority, degrade.
@@ -120,7 +120,9 @@ describe("AppStatusBar (M14 T1.2)", () => {
   });
 
   it("monochrome_theme_keeps_separators_drops_color", () => {
-    const instance = render(<LoopZeroTUIProvider theme={themes["no-color"]}>{FULL}</LoopZeroTUIProvider>);
+    const instance = render(
+      <LoopZeroTUIProvider theme={themes["no-color"]}>{FULL}</LoopZeroTUIProvider>,
+    );
     const frame = instance.lastFrame() ?? "";
     instance.unmount();
     const colorSgr = frame.match(/\u001B\[(3[0-8]|4[0-8]|9[0-7]|10[0-7])m/g);

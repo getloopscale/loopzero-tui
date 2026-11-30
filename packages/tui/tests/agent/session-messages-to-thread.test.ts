@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { messagesToAgentEvents, sessionMessagesToThread } from "../../src/index.js";
 import type { StoredMessage } from "../../src/index.js";
+import { messagesToAgentEvents, sessionMessagesToThread } from "../../src/index.js";
 
 const call: StoredMessage = {
   role: "assistant",

@@ -5,13 +5,12 @@
  * same verb table. These cases pin the three properties an app depends on when composing with it.
  */
 import { describe, expect, it } from "vitest";
-
+import type { AgentToolEvent } from "../../src/agent/index.js";
 import {
   DEFAULT_TOOL_HEADERS,
   defaultToolHeader,
   messagesToAgentEvents,
 } from "../../src/agent/index.js";
-import type { AgentToolEvent } from "../../src/agent/index.js";
 
 const toolEvent = (name: string): AgentToolEvent => ({
   id: "t1",

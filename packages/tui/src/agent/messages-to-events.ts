@@ -1,5 +1,5 @@
 /**
- * `@getloopscale/loopzero-tui` — project a client message snapshot onto the two shapes this package renders
+ * `loopzero-tui` — project a client message snapshot onto the two shapes this package renders
  * (`AgentEvent[]` for `<AgentTimeline>`, `ChatThreadMessage[]` for `<ChatThread>`), with NO dependency on
  * the `ai` SDK. The input is a STRUCTURAL {@link UIMessageLike} (id + role + parts), which the ai SDK's
  * `UIMessage` satisfies 1:1 — so a consumer of LoopZero's unified agent client passes `useAgent().thread`
@@ -556,7 +556,7 @@ export interface MessagesToEventsOptions {
   formatRefusalHeader?: RefusalHeaderFormatter;
   /**
    * Collapse user turns whose text starts with `marker` into one message event with `label`.
-   * Pass GOAL_CONTINUATION_MARKER from @getloopscale/loopzero-sdk. `label` defaults to "continuing the goal".
+   * Pass GOAL_CONTINUATION_MARKER from loopzero-sdk. `label` defaults to "continuing the goal".
    */
   collapseUserTurns?: { marker: string; label?: string };
 }

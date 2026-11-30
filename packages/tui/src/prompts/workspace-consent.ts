@@ -3,7 +3,7 @@ import { useCallback, useRef, useState } from "react";
 // useWorkspaceConsent — the UI-side state for the two gates an agent opening a repository it did
 // not write must pass: trust the directory, then review each project hook before it runs. The
 // stores (`TrustStore`, `HookApprovalStore`, …) come in as plain functions, so this package
-// imports neither `@getloopscale/loopzero-agents` nor `@getloopscale/loopzero-sdk`.
+// imports neither `loopzero-agents` nor `loopzero-sdk`.
 
 /** A project hook waiting for the user's decision. */
 export interface ReviewableHook {

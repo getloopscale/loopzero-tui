@@ -36,7 +36,7 @@ export interface ContextWindowBarProps extends LayoutMarginProps {
   baselineTokens?: number;
   /** Total column budget (bar + label + detail). Integer >= 0. Default 40. */
   width?: number;
-  /** Supplied by the caller (e.g. contextPressure from @getloopscale/loopzero-agents/config). Overrides the built-in ratio. */
+  /** Supplied by the caller (e.g. contextPressure from loopzero-agents/config). Overrides the built-in ratio. */
   pressure?: ContextPressureLevel;
   /** The limit is a fallback guess, not a measured window. Adds "(estimated)" to the detail. */
   estimated?: boolean;

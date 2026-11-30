@@ -1,8 +1,8 @@
 import { render } from "ink-testing-library";
 import { describe, expect, it } from "vitest";
 import { stripAnsi } from "../../src/format/ansi.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { MarkdownText } from "../../src/markdown/markdown-text.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 
 // M13 T2.1 (plan m13-markdown-renderer, ADR D2): render oracles — nodes →
 // ink tree with THEME tokens (blueprint Corner 1 d/e/f). Snapshot budget

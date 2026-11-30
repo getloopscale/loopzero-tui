@@ -1,8 +1,7 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
 import { MAX_RESULT_CHARS, ToolResult } from "../../src/tools/tool-result.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // M25 T3.1 — ToolResult interactive mode: a line-capped result expands on ctrl+r
 // via ExpandableOutput. The 20k char guard is never bypassed (the expanded body

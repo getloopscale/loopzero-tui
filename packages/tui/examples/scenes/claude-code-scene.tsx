@@ -3,11 +3,11 @@ import type { AgentEvent } from "../../src/index.js";
 import {
   AgentStreaming,
   AgentTimeline,
+  LoopZeroTUIProvider,
   Notice,
   ProgressActivity,
   Stack,
   StatusFooter,
-  LoopZeroTUIProvider,
   WelcomeBanner,
 } from "../../src/index.js";
 

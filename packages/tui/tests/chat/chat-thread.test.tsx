@@ -1,10 +1,9 @@
 import { Text } from "ink";
 import { render } from "ink-testing-library";
 import { describe, expect, it, vi } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
-import { stripAnsi } from "../../src/format/ansi.js";
 import type { ChatThreadMessage } from "../../src/chat/chat-thread.js";
+import { stripAnsi } from "../../src/format/ansi.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 // Row-render spy: wrap the real ChatMessage so repaint-scope assertions can
 // count row renders without polluting the public API (plan T2.1/T2.2, D2).

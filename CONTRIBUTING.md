@@ -1,4 +1,4 @@
-# Contributing to `@getloopscale/loopzero-tui`
+# Contributing to `loopzero-tui`
 
 Thanks for helping build the LoopZero terminal UI primitives. The exported TypeScript types are the
 canonical API contract — the code is the documentation.
@@ -71,7 +71,7 @@ The flow is `workspace → develop → main`.
 The `example:*` scripts live in the package, not at the root, so reach them through the filter:
 
 ```bash
-pnpm --filter=@getloopscale/loopzero-tui run example:chat     # or example:agent, example:banner, …
+pnpm --filter=loopzero-tui run example:chat     # or example:agent, example:banner, …
 ```
 
 Verified after the workspace move — `example:banner` renders. They are deliberately not aliased at

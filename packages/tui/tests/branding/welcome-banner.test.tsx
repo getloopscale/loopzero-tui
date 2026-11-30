@@ -2,10 +2,10 @@ import { readFileSync } from "node:fs";
 import { Box, Text } from "ink";
 import { render } from "ink-testing-library";
 import { describe, expect, it } from "vitest";
-import { stripAnsi } from "../../src/format/ansi.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import type { WelcomeBannerProps } from "../../src/branding/welcome-banner.js";
 import { WelcomeBanner } from "../../src/branding/welcome-banner.js";
+import { stripAnsi } from "../../src/format/ansi.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 
 // T1.1 (plan m9-welcome-banner, ADRs D1-D5): the banner unit suite — house
 // static-component shape (boundary pairs, width sweep, batched snapshots,

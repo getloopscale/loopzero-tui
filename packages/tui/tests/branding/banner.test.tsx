@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { renderFrame } from "../../tests/fixtures/helpers.js";
+import { Banner } from "../../src/branding/banner.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
-import { Banner } from "../../src/branding/banner.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 // M27 T1.1 — <Banner> art path + name degrade over the ink renderFrame harness.
 

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
-import { LoopZeroTUIProvider } from "../../src/theme/theme.js";
 import { TokenUsageChart } from "../../src/metrics/token-usage-chart.js";
+import { LoopZeroTUIProvider } from "../../src/theme/theme.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 const count = (haystack: string, needle: string): number => haystack.split(needle).length - 1;
 

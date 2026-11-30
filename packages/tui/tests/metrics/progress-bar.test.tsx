@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { ProgressBar } from "../../src/metrics/progress-bar.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 const strip = (v: string): string =>
   // Full ANSI strip incl. ESC, so adjacent color runs (filled + empty) join.

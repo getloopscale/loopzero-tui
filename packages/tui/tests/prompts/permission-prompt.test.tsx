@@ -1,9 +1,8 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
 import { PermissionPrompt } from "../../src/prompts/permission-prompt.js";
+import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // The Claude Code tool-approval card: a top-ruled frame with a tool-type header,
 // the command + description, an optional permission-rule note, the "Do you want

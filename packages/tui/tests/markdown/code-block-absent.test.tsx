@@ -11,9 +11,9 @@ vi.mock("lowlight", () => {
   });
 });
 
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { CodeBlock, ensureHighlighter } from "../../src/markdown/code-block.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("CodeBlock — optional peer absent (T2.1, ADR D2)", () => {
   it("absent_module_degrades_plain_warns_once_and_resolves_undefined", async () => {

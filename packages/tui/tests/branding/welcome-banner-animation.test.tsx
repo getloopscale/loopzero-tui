@@ -3,10 +3,9 @@ import { render } from "ink-testing-library";
 import type { ReactElement } from "react";
 import { act } from "react";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import type { WelcomeBannerProps } from "../../src/branding/welcome-banner.js";
 import { WelcomeBanner } from "../../src/branding/welcome-banner.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 
 // M12 T1.1 (plan m12-animated-banner, ADRs D1-D2): the animated-reveal
 // oracle suite. Fake timers (the gemini useSnowfall precedent proves ink +

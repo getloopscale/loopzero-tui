@@ -7,9 +7,9 @@ import React from "react";
 import { describe, expect, it } from "vitest";
 
 import { UsagePanel } from "../../src/metrics/usage-panel.js";
-import { installStderrGuard } from "../../src/terminal/stderr-guard.js";
 import type { GuardSink } from "../../src/status/guard-sink.js";
 import { lostGuardRecords, reportGuardFailure } from "../../src/status/guard-sink.js";
+import { installStderrGuard } from "../../src/terminal/stderr-guard.js";
 
 // B-025 v2 T2.4 and T3.1 — the two things v1 could not know, because it never drove a real render.
 //

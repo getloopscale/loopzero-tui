@@ -1,12 +1,11 @@
 import { render as inkRender } from "ink-testing-library";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
 import { DEFAULT_APPROVAL_CHOICES } from "../../src/agent/agent-decision.js";
-import { type LoopZeroThemeProp, LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { ChoiceRow } from "../../src/prompts/choice-row.js";
+import { type LoopZeroThemeProp, LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
+import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // M23 T1.1 — the ChoiceRow component over the itl-adapter (OUR renderer/input/
 // focus). A horizontal fixed choice bar: ❯ marks the active choice, ←/→ move,

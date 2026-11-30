@@ -1,9 +1,8 @@
 import { Text } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { Stack } from "../../src/layout/stack.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("Stack (vertical rhythm)", () => {
   it("inserts_one_blank_line_between_children_by_default", async () => {

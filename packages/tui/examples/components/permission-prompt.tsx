@@ -1,6 +1,6 @@
 import { render, Text } from "ink";
 
-import { InkInputProvider, PermissionPrompt, LoopZeroTUIProvider } from "../../src/index.js";
+import { InkInputProvider, LoopZeroTUIProvider, PermissionPrompt } from "../../src/index.js";
 
 // The Claude Code tool-approval card, live. Arrow keys (↑/↓) or a digit (1/2)
 // move the selection; Enter commits; Esc is the safe default (No). Mounts

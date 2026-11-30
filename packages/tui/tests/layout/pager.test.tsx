@@ -1,8 +1,7 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
-import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 import { Pager } from "../../src/layout/pager.js";
+import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 
 // M22 T3.1 — the Pager component over the itl-adapter (OUR renderer/input/focus,
 // with useStdout providing the terminal height). Deterministic keyboard oracle.

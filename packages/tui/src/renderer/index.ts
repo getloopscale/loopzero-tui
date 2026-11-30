@@ -1,5 +1,5 @@
 // M17 renderer subpath barrel (plan m17-renderer-skeleton, ADR 0003). The
-// renderer is exported ONLY here — `@getloopscale/loopzero-tui/renderer` — never from the
+// renderer is exported ONLY here — `loopzero-tui/renderer` — never from the
 // root entry (src/index.ts stays Ink-component-only). The package.json export
 // map wiring lands in T3.1; this barrel is the stable public surface.
 

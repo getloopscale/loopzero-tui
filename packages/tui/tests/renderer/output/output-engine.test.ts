@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
-
-import { VirtualTerminal } from "../../../tests/renderer/virtual-terminal.js";
 import { OutputEngine } from "../../../src/renderer/output/output-engine.js";
+import { VirtualTerminal } from "../../../tests/renderer/virtual-terminal.js";
 
 // M17 T1.1 (plan m17-renderer-skeleton, ADR D2): the differential output
 // engine — pi's strategy ladder ported (references/pi/.../src/tui.ts:

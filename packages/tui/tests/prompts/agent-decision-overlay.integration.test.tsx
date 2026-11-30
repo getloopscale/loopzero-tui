@@ -1,11 +1,11 @@
 import { Text } from "ink";
 import { describe, expect, it } from "vitest";
-import { WAIT_BUDGET_MS } from "../../tests/fixtures/wait-for.js";
-import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
+import { ApprovalPrompt } from "../../src/prompts/approval-prompt.js";
 import { useFocus } from "../../src/renderer/hooks/use-focus.js";
 import { OverlayProvider, useOverlay } from "../../src/renderer/hooks/use-overlay.js";
 import { useInput } from "../../src/renderer/input/use-input.js";
-import { ApprovalPrompt } from "../../src/prompts/approval-prompt.js";
+import { WAIT_BUDGET_MS } from "../../tests/fixtures/wait-for.js";
+import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 
 // M23 T4.1 — the overlay-integration edge case (blueprint edge case 5, ADR D7):
 // an ApprovalPrompt pushed as an overlay (the realistic trigger-driven pattern,
