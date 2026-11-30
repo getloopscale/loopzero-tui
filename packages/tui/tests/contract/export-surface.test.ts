@@ -110,7 +110,7 @@ describe("public entry surface (T0.2)", () => {
   it("public_entry_exposes_surface_layer_selection", async () => {
     const mod = await import("../../src/index.js");
     // B-007 — the render twin of `routeThroughLayers`. Pinned here because it deliberately does
-    // NOT ship from `@getloopscale/loopzero-tui/keys`: that subpath promises to stay React-free.
+    // NOT ship from `loopzero-tui/keys`: that subpath promises to stay React-free.
     expect(typeof mod.selectSurface).toBe("function");
     expect(mod.selectSurface([], {}).layer).toBeNull();
   });
@@ -200,17 +200,17 @@ describe("public entry surface (T0.2)", () => {
       peerDependenciesMeta: Record<string, { optional?: boolean }>;
     };
     expect(Object.keys(pkg.peerDependencies).sort()).toEqual([
-      "@getloopscale/loopzero-presenter",
       "figlet",
+      "loopzero-presenter",
       "lowlight",
       "react",
     ]);
     expect(pkg.peerDependenciesMeta.lowlight?.optional).toBe(true);
     // M27: figlet is also an OPTIONAL peer (renderFigletArt degrades to null).
     expect(pkg.peerDependenciesMeta.figlet?.optional).toBe(true);
-    // `@getloopscale/loopzero-presenter` is an OPTIONAL peer too: only types cross from it (the timeline adapter),
+    // `loopzero-presenter` is an OPTIONAL peer too: only types cross from it (the timeline adapter),
     // so a consumer that never uses the adapter does not install it.
-    expect(pkg.peerDependenciesMeta["@getloopscale/loopzero-presenter"]?.optional).toBe(true);
+    expect(pkg.peerDependenciesMeta["loopzero-presenter"]?.optional).toBe(true);
     // The `ai` optional peer left with the `./ai-sdk` shim removal — the
     // root-entry projections are structural (`UIMessageLike`), no `ai` types.
     expect(pkg.peerDependencies).not.toHaveProperty("ai");

@@ -1,11 +1,11 @@
 import { render as inkRender } from "ink-testing-library";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
+import { type TodoItem, TodoList, todoRowStyle } from "../../src/status/todo-list.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
 import { render } from "../../tests/renderer/itl-adapter.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
-import { type TodoItem, TodoList, todoRowStyle } from "../../src/status/todo-list.js";
 
 // M24 T1.2 — TodoList over the itl-adapter. A live checklist keyed by stable id
 // (☐ pending / ◐ active / ☑ done), replace-item in place, duplicate-id throw,

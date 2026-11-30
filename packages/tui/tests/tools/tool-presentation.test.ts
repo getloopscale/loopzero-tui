@@ -12,7 +12,7 @@
  *
  * ## The key set is duplicated knowledge, deliberately
  *
- * This package does NOT depend on `@getloopscale/loopzero-agents`, and must not — that would invert the dependency
+ * This package does NOT depend on `loopzero-agents`, and must not — that would invert the dependency
  * direction (`rules/system-design-guardrails.md` § G1). So the names are a literal list, and the
  * drift risk is real. It is recorded as a test against a measured list rather than solved by adding
  * the dependency, because a wrong key renders a generic header while a wrong dependency edge is

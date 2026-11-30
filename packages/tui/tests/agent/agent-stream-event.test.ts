@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { AgentStreamEvent } from "../../src/agent/agent-stream-event.js";
-import { routeToolResult } from "../../src/agent/tool-result-routing.js";
 import {
   extractAssistantText,
   isShellEnvelope,
   looksLikeUnifiedDiff,
 } from "../../src/agent/agent-stream-event.js";
+import { routeToolResult } from "../../src/agent/tool-result-routing.js";
 
 describe("looksLikeUnifiedDiff", () => {
   it("detects a git-style unified diff (hunk + file header)", () => {

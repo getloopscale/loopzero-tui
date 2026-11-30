@@ -11,7 +11,7 @@
  *
  * ## The key list is duplicated knowledge, and that is the lesser evil
  *
- * This package does NOT import `@getloopscale/loopzero-agents`, and must not: the dependency runs the other way
+ * This package does NOT import `loopzero-agents`, and must not: the dependency runs the other way
  * (`rules/system-design-guardrails.md` § G1). So {@link KNOWN_TOOL_NAMES} is a literal list, measured
  * from the factories rather than transcribed from documentation, and it CAN drift when a tool is
  * added upstream. The cost of drift is a generic header on one tool; the cost of the alternative is
@@ -31,7 +31,7 @@ import type { ToolCardResult } from "./tool-card-result.js";
 import { parseV4APatchFiles } from "./v4a-patch.js";
 
 /**
- * The tool names `@getloopscale/loopzero-agents/tools` produces, measured on 2026-08-16 by constructing every
+ * The tool names `loopzero-agents/tools` produces, measured on 2026-08-16 by constructing every
  * `create*` factory and reading the `name` it assigns. Not transcribed from docs — a name is the
  * key, and a key that is subtly wrong renders a generic header forever without failing anything.
  */

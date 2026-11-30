@@ -2,9 +2,9 @@
 okf_version: "0.2"
 ---
 
-# @getloopscale/loopzero-tui knowledge bundle
+# loopzero-tui knowledge bundle
 
-Agent-readable knowledge for `@getloopscale/loopzero-tui` — the AI-agent terminal UI primitive
+Agent-readable knowledge for `loopzero-tui` — the AI-agent terminal UI primitive
 set built on React. This bundle records what was **measured, audited and decided**
 about the V4 renderer program and the component-parity mandate: the parity gates
 against Ink, the byte-cost evidence behind the own renderer, the peer-parity

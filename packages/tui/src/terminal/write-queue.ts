@@ -12,7 +12,7 @@
  * process would share a queue and serialise against each other for no reason, and a test could not
  * start clean without reaching into another module's internals.
  *
- * `@getloopscale/loopzero-tui` exports functions rather than classes, so the instance is a closure rather than an
+ * `loopzero-tui` exports functions rather than classes, so the instance is a closure rather than an
  * object with methods. That is the same fix — no shared mutable global, one owner per queue — in the
  * idiom the rest of this package already uses.
  *

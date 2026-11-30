@@ -1,4 +1,4 @@
-# @getloopscale/loopzero-tui — Project Guide for Claude Code
+# loopzero-tui — Project Guide for Claude Code
 
 > This project is built with the **Cycle 6+1 pipeline** (installed under `.claude/`).
 > Every feature travels from idea → merge with **evidence, not assumptions**: hard gates,
@@ -7,14 +7,14 @@
 
 ## What this project is
 
-`@getloopscale/loopzero-tui` — a **TUI component library for AI-agent surfaces** (coding agents + chat),
-built on **Ink** (React for the terminal). It is the terminal-native sibling of `@getloopscale/loopzero-ui`:
+`loopzero-tui` — a **TUI component library for AI-agent surfaces** (coding agents + chat),
+built on **Ink** (React for the terminal). It is the terminal-native sibling of `loopzero-ui`:
 it mirrors the same AI primitives (`AgentEvent`, `ToolCall`, `ChatMessage`, `DiffViewer`,
 `TokenUsageChart`, …) as terminal components, so agent CLIs get one coherent primitive set
 instead of rebuilding streaming/tool-call/diff render from scratch. Apache-2.0 community
 auxiliary of the LoopScale ecosystem (the UI pillar's terminal counterpart).
 
-- **Stack:** TypeScript (strict) · Ink (React for terminal) · Node · npm package `@getloopscale/loopzero-tui`.
+- **Stack:** TypeScript (strict) · Ink (React for terminal) · Node · npm package `loopzero-tui`.
 - **North-star:** TTFATT — time-to-first-agent-turn-in-terminal — target **< 10 min** (`npm i` → mount `<LoopZeroTUIProvider>` + `<ChatThread>` + a stream adapter → a real agent turn renders).
 
 ## The Cycle — how we work (the cadence)

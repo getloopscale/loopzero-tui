@@ -1,14 +1,13 @@
 import { render as inkRender } from "ink-testing-library";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
 import { stripAnsi } from "../../src/format/ansi.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { SelectList } from "../../src/prompts/select-list.js";
 import type { SelectListItem } from "../../src/prompts/select-list-model.js";
 import { windowFor } from "../../src/prompts/select-list-model.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
+import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // M22 T1.1 — the SelectList component driven through the itl-adapter (OUR
 // renderer + InputSource + FocusProvider). Deterministic keyboard oracle.

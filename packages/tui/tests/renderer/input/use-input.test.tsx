@@ -1,11 +1,10 @@
 import { render } from "ink-testing-library";
 import { createElement, type ReactNode } from "react";
 import { describe, expect, it } from "vitest";
-
-import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 import { createInputSource, type InputSource } from "../../../src/renderer/input/input-source.js";
 import type { Key } from "../../../src/renderer/input/key.js";
 import { InputContext, useInput, usePaste } from "../../../src/renderer/input/use-input.js";
+import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 
 // M19 T2.1: the useInput/usePaste hooks over our InputContext. Mounted through
 // ink-testing-library (React context works the same); driven by our own fake

@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-
-import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 import { createInputSource } from "../../../src/renderer/input/input-source.js";
 import type { Key } from "../../../src/renderer/input/key.js";
+import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 
 // M19 T2.1 (plan m19-input-stack, ADR D1): the InputSource — raw stdin lifecycle,
 // ref-counted setRawMode, key + paste channels (multi-subscriber). Driven by the

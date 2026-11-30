@@ -1,6 +1,6 @@
 import { Box, render, Text } from "ink";
 
-import { type SurfaceLayer, selectSurface, LoopZeroTUIProvider } from "../../src/index.js";
+import { LoopZeroTUIProvider, type SurfaceLayer, selectSurface } from "../../src/index.js";
 
 // B-007 example: which surface owns the input row, as a LIST rather than a nested ternary.
 //

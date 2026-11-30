@@ -16,7 +16,7 @@ generated:
 status: stable
 ---
 
-**Package:** `@getloopscale/loopzero-tui@0.10.0` — the REGISTRY artifact, not a local build.
+**Package:** `loopzero-tui@0.10.0` — the REGISTRY artifact, not a local build.
 **Date:** 2026-07-07 · Node v22.22.2 · npm 10.x · Linux 6.8 · warm npm cache.
 **Target (roadmap north-star):** < 10 min.
 **Measured: 16.3 s total** — install 13.7 s + first rendered agent turn 2.6 s.
@@ -32,7 +32,7 @@ Fresh empty directory; wall-clock from install start to a rendered turn:
 ```sh
 mkdir ttfatt && cd ttfatt
 npm init -y && npm pkg set type=module
-time npm i @getloopscale/loopzero-tui@0.10.0 react@18 tsx       # 13.7 s
+time npm i loopzero-tui@0.10.0 react@18 tsx       # 13.7 s
 # consumer.tsx: 25 lines — LoopZeroTUIProvider + WelcomeBanner + AgentTimeline
 # fed by useAgentStream over a 3-event scripted turn (tool running →
 # completed(shell) → text-delta), the README quickstart shape.
@@ -64,8 +64,8 @@ Rendered output (piped, exit 0):
 
 # 0.11.0 re-measure (ink 7 / react 19 stack — 2026-07-07)
 
-`@getloopscale/loopzero-tui@0.11.0` from the registry, same method (fresh dir,
-`npm i @getloopscale/loopzero-tui@0.11.0 react@19 tsx`, 25-line consumer): **5.4 s total**
+`loopzero-tui@0.11.0` from the registry, same method (fresh dir,
+`npm i loopzero-tui@0.11.0 react@19 tsx`, 25-line consumer): **5.4 s total**
 (install 4.4 s + first rendered turn 1.0 s; warm cache). The 0.10.0 section above
 documents the ink5/react18 line.
 

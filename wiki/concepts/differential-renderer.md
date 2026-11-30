@@ -20,7 +20,7 @@ status: stable
 
 # What it is
 
-`@getloopscale/loopzero-tui` renders through its own terminal engine rather than delegating the
+`loopzero-tui` renders through its own terminal engine rather than delegating the
 paint to Ink's `log-update`. Ink rewrites the entire live-frame region on every
 commit; the differential engine computes the changed rows and rewrites only
 those, synchronising the update with the terminal's synchronized-output mode

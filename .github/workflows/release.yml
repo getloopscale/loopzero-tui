@@ -1,6 +1,6 @@
 name: Release
 
-# Until this file existed, `@getloopscale/loopzero-tui` was published by hand from a developer
+# Until this file existed, `loopzero-tui` was published by hand from a developer
 # machine. That is why the tree carries 0.77.0 while the registry serves 0.76.1:
 # a version was bumped and the publish never happened, and nothing in the
 # repository could report the gap. A publish from a laptop also has no provenance
@@ -12,7 +12,7 @@ name: Release
 # first time that is wrong it is already public — npm's unpublish window is 72 hours
 # and the version number stays burned either way.
 #
-# AUTHENTICATION IS OIDC, NOT A TOKEN. `@getloopscale/loopzero-tui` carries a Trusted Publisher
+# AUTHENTICATION IS OIDC, NOT A TOKEN. `loopzero-tui` carries a Trusted Publisher
 # connection on npmjs.com naming this repository and THIS FILE. npm mints a
 # short-lived credential scoped to that package; it cannot be exported or replayed.
 # Renaming this file, or publishing from another workflow, breaks the trust and the
@@ -82,7 +82,7 @@ jobs:
         run: pnpm gates
 
   publish:
-    name: publish @getloopscale/loopzero-tui
+    name: publish loopzero-tui
     needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -114,8 +114,8 @@ jobs:
           # UNCONDITIONALLY and points NPM_CONFIG_USERCONFIG at it, then exports
           # NODE_AUTH_TOKEN only if the caller supplied one — which, under OIDC, nobody
           # does. The job would publish with a config declaring a credential that does
-          # not exist. registry.npmjs.org is already the default, and
-          # `publishConfig.access: public` in the manifest already covers the scope.
+          # not exist. registry.npmjs.org is already the default, and the package
+          # carries no npm scope, so it publishes as public anyway.
 
       # THE STEP WITHOUT WHICH THE OIDC CONFIGURATION IS CORRECT AND USELESS. setup-node
       # ships whatever npm the Node release bundles, and Node 22 bundles npm 10.9.7. OIDC
@@ -180,7 +180,7 @@ jobs:
           echo "publishing $version under dist-tag $dist_tag"
 
           if [ "$DRY_RUN" = 'true' ]; then
-            pnpm --filter @getloopscale/loopzero-tui publish --dry-run --no-git-checks --access public --tag "$dist_tag"
+            pnpm --filter loopzero-tui publish --dry-run --no-git-checks --access public --tag "$dist_tag"
           else
-            pnpm --filter @getloopscale/loopzero-tui publish --no-git-checks --access public --tag "$dist_tag"
+            pnpm --filter loopzero-tui publish --no-git-checks --access public --tag "$dist_tag"
           fi

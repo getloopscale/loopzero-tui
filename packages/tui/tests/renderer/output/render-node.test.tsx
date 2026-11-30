@@ -1,9 +1,8 @@
 import { Box, Text } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { VirtualTerminal } from "../../../tests/renderer/virtual-terminal.js";
-import { createRenderer } from "../../../src/renderer/renderer.js";
 import { colorizeForeground } from "../../../src/renderer/output/render-node.js";
+import { createRenderer } from "../../../src/renderer/renderer.js";
+import { VirtualTerminal } from "../../../tests/renderer/virtual-terminal.js";
 
 const ESC = "\x1b[";
 

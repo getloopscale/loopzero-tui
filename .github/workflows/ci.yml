@@ -158,7 +158,7 @@ jobs:
 
   # Does the tree's version exist on npm?
   #
-  # `@getloopscale/loopzero-tui` was published by hand for most of its life, and the failure mode that leaves is
+  # `loopzero-tui` was published by hand for most of its life, and the failure mode that leaves is
   # silent: a version gets bumped, the publish never happens, and nothing says so. The tree carried
   # 0.77.0 while the registry served 0.76.1 and the only way to notice was to look — which nobody
   # does on a green build (getloopscale/loopzero-tui#131).

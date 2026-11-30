@@ -1,9 +1,8 @@
 import { Box } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { ModeIndicator, PERMISSION_MODES } from "../../src/status/mode-indicator.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("ModeIndicator (#2 — permission-mode footer)", () => {
   it("renders_auto_accept_the_claude_code_way", async () => {

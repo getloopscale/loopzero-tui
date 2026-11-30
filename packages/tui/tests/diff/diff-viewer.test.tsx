@@ -1,11 +1,10 @@
 import { Box } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
+import { DiffViewer } from "../../src/diff/diff-viewer.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { ensureHighlighter } from "../../src/markdown/code-block.js";
 import { LoopZeroTUIProvider } from "../../src/theme/theme.js";
-import { DiffViewer } from "../../src/diff/diff-viewer.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 /** Compound-SGR-safe strip (M2 idiom) — frames carry ANSI (FORCE_COLOR=1). */
 

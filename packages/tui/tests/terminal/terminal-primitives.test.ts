@@ -1,5 +1,5 @@
 /**
- * `@getloopscale/loopzero-tui/terminal` — the loop primitives.
+ * `loopzero-tui/terminal` — the loop primitives.
  *
  * These were extracted from a consumer that had them tested only where the consumer needed them.
  * As a published surface the bar is different: each one now has to hold for callers whose usage

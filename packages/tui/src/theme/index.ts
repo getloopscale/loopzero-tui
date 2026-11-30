@@ -5,20 +5,20 @@
 export type {
   CodeTokens,
   GlyphToken,
-  RoleTokens,
-  ThemeController,
-  ThemePersistence,
   LoopZeroBuiltinThemeName,
   LoopZeroTheme,
   LoopZeroThemeOverride,
   LoopZeroThemeProp,
+  RoleTokens,
+  ThemeController,
+  ThemePersistence,
   ToolStatusTokens,
 } from "./theme.js";
 export {
   createThemeController,
   defaultTheme,
-  resolveThemeFromEnv,
   LoopZeroTUIProvider,
+  resolveThemeFromEnv,
   themes,
   useLoopZeroTheme,
 } from "./theme.js";

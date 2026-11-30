@@ -60,7 +60,7 @@ export function createFrameBudget(options: FrameBudgetOptions): FrameBudget {
   // knows none of them, so it deliberately does no reporting of its own.
   //
   // Unlike `select-list-model.ts:55-60`, which declined this same import, this module is not a
-  // pure model: it is a published factory on `@getloopscale/loopzero-tui/renderer` that knows its own name, and
+  // pure model: it is a published factory on `loopzero-tui/renderer` that knows its own name, and
   // it has no component boundary above it — `use-coalesced.ts:67` calls it from a ref initialiser.
   // Throwing bare here would leave the failure with no durable record anywhere.
   try {

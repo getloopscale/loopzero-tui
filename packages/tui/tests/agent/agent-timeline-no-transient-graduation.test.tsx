@@ -1,8 +1,7 @@
 import { render } from "ink-testing-library";
 import { describe, expect, it } from "vitest";
-
-import { AgentTimeline, firstUnsettledIndex } from "../../src/agent/agent-timeline.js";
 import type { AgentEvent, AgentToolEvent } from "../../src/agent/agent-event.js";
+import { AgentTimeline, firstUnsettledIndex } from "../../src/agent/agent-timeline.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 
 /**

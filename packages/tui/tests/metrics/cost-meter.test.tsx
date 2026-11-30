@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { CostMeter } from "../../src/metrics/cost-meter.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 // T2.3 (plan m5-metrics-surface, ADRs D2/D3): honest cost display.
 describe("CostMeter", () => {

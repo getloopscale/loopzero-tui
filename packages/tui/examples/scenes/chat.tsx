@@ -43,7 +43,7 @@ const initialMessages: ChatThreadMessage[] = [
       "**ChatThread** with `Static` history and streaming.",
       "",
       "```bash",
-      "npm install @getloopscale/loopzero-tui",
+      "npm install loopzero-tui",
       "```",
     ].join("\n"),
   },

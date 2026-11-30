@@ -5,8 +5,8 @@ import {
   createThemeController,
   defaultTheme,
   isMonochrome,
-  resolveThemeFromEnv,
   LoopZeroTUIProvider,
+  resolveThemeFromEnv,
   themes,
   useLoopZeroTheme,
 } from "../../src/theme/theme.js";

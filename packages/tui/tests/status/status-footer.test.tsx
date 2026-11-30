@@ -1,9 +1,8 @@
 import { Box, Text } from "ink";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { StatusFooter } from "../../src/status/status-footer.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 const strip = (v: string): string => stripAnsi(v);
 

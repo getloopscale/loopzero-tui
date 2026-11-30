@@ -1,9 +1,8 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-import { WAIT_BUDGET_MS, waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
-
-import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 import { FreeTextInput } from "../../src/chat/free-text-input.js";
+import { WAIT_BUDGET_MS, waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
+import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 
 // M23 — direct unit tests for the shared FreeTextInput (it is a public export;
 // QuestionPrompt/PlanApproval only exercise it transitively). Covers insert,

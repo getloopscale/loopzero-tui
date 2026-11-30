@@ -74,12 +74,6 @@ importers:
         specifier: 3.2.1
         version: 3.2.1
     devDependencies:
-      '@getloopscale/loopzero-presenter':
-        specifier: ^0.1.0
-        version: 0.1.0(@getloopscale/loopzero-sdk@0.1.0(ws@8.21.0))(zod@4.4.3)
-      '@getloopscale/loopzero-sdk':
-        specifier: ^0.1.0
-        version: 0.1.0(ws@8.21.0)
       '@types/node':
         specifier: ^22.20.0
         version: 22.20.0
@@ -104,6 +98,12 @@ importers:
       knip:
         specifier: 6.32.2
         version: 6.32.2
+      loopzero-presenter:
+        specifier: ^0.1.0
+        version: 0.1.0(loopzero-sdk@0.1.0(ws@8.21.0))(zod@4.4.3)
+      loopzero-sdk:
+        specifier: ^0.1.0
+        version: 0.1.0(ws@8.21.0)
       lowlight:
         specifier: 3.3.0
         version: 3.3.0
@@ -385,69 +385,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@getloopscale/loopzero-presenter@0.1.0':
-    resolution: {integrity: sha512-hAukVZgGjqAn5UQArs2d7gxU0R4HySfOzJZebwgdYgM/Qet2aq0/FVtM1yAGfAT3Xm6vs7visp5uxJMjATs5nQ==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      '@getloopscale/loopzero-sdk': '>=0.1.0 <1.0.0'
-      zod: ^4.0.0
-    peerDependenciesMeta:
-      '@getloopscale/loopzero-sdk':
-        optional: true
-      zod:
-        optional: true
-
-  '@getloopscale/loopzero-sdk@0.1.0':
-    resolution: {integrity: sha512-KsNmQpVMQDhCXFdFj8JnAESEquKGNgMOZyWAxwCgwhc+OpZx6JiguJweu88GWjvL3diIsHJDPBpWA51DBdaOJA==}
-    engines: {node: '>=22.12.0'}
-    peerDependencies:
-      '@lancedb/lancedb': ^0.30.0
-      '@opentelemetry/api': ^1.9.0
-      '@opentelemetry/exporter-metrics-otlp-http': ^0.223.0
-      '@opentelemetry/exporter-prometheus': ^0.223.0
-      '@opentelemetry/exporter-trace-otlp-http': ^0.223.0
-      '@opentelemetry/resources': ^2.0.0
-      '@opentelemetry/sdk-logs': ^0.223.0
-      '@opentelemetry/sdk-metrics': ^2.0.0
-      '@opentelemetry/sdk-trace-base': ^2.0.0
-      '@types/ws': '>=8.0.0'
-      better-sqlite3: ^12.0.0
-      onnxruntime-node: '>=1.17.0'
-      proper-lockfile: ^4.1.2
-      sqlite-vec: ^0.1.0
-      ws: '>=8.0.0'
-    peerDependenciesMeta:
-      '@lancedb/lancedb':
-        optional: true
-      '@opentelemetry/api':
-        optional: true
-      '@opentelemetry/exporter-metrics-otlp-http':
-        optional: true
-      '@opentelemetry/exporter-prometheus':
-        optional: true
-      '@opentelemetry/exporter-trace-otlp-http':
-        optional: true
-      '@opentelemetry/resources':
-        optional: true
-      '@opentelemetry/sdk-logs':
-        optional: true
-      '@opentelemetry/sdk-metrics':
-        optional: true
-      '@opentelemetry/sdk-trace-base':
-        optional: true
-      '@types/ws':
-        optional: true
-      better-sqlite3:
-        optional: true
-      onnxruntime-node:
-        optional: true
-      proper-lockfile:
-        optional: true
-      sqlite-vec:
-        optional: true
-      ws:
-        optional: true
 
   '@isaacs/cliui@8.0.2':
     resolution: {integrity: sha512-O8jcjabXaleOG9DQ0+ARXWZBTfnP4WNAqzuiJK7ll44AmxGKv/J2M4TPjxjY3znBCfvBXFzucm1twdyFybFqEA==}
@@ -1479,6 +1416,69 @@ packages:
     resolution: {integrity: sha512-IXO6OCs9yg8tMKzfPZ1YmheJbZCiEsnBdcB03l0OcfK9prKnJb96siuHCr5Fl37/yo9DnKU+TLpxzTUspw9shg==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
+  loopzero-presenter@0.1.0:
+    resolution: {integrity: sha512-ebDTl/u/3icaIbJtS77PYhRdGvn20zEif4V833kpI+Cs5kP/0UolbunZdNGUpnbaiDyEbyVWzbH0Jz9vzERjSA==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      loopzero-sdk: '>=0.1.0 <1.0.0'
+      zod: ^4.0.0
+    peerDependenciesMeta:
+      loopzero-sdk:
+        optional: true
+      zod:
+        optional: true
+
+  loopzero-sdk@0.1.0:
+    resolution: {integrity: sha512-YxgWvFGmzGckUTiDeZwKgWQXSWqnY68/s5b9qTH+xCHD+uCtMtFjWbArbqfG2VNAv5qcFE7/Vu+UYLC9rz7iSw==}
+    engines: {node: '>=22.12.0'}
+    peerDependencies:
+      '@lancedb/lancedb': ^0.30.0
+      '@opentelemetry/api': ^1.9.0
+      '@opentelemetry/exporter-metrics-otlp-http': ^0.223.0
+      '@opentelemetry/exporter-prometheus': ^0.223.0
+      '@opentelemetry/exporter-trace-otlp-http': ^0.223.0
+      '@opentelemetry/resources': ^2.0.0
+      '@opentelemetry/sdk-logs': ^0.223.0
+      '@opentelemetry/sdk-metrics': ^2.0.0
+      '@opentelemetry/sdk-trace-base': ^2.0.0
+      '@types/ws': '>=8.0.0'
+      better-sqlite3: ^12.0.0
+      onnxruntime-node: '>=1.17.0'
+      proper-lockfile: ^4.1.2
+      sqlite-vec: ^0.1.0
+      ws: '>=8.0.0'
+    peerDependenciesMeta:
+      '@lancedb/lancedb':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      '@opentelemetry/exporter-metrics-otlp-http':
+        optional: true
+      '@opentelemetry/exporter-prometheus':
+        optional: true
+      '@opentelemetry/exporter-trace-otlp-http':
+        optional: true
+      '@opentelemetry/resources':
+        optional: true
+      '@opentelemetry/sdk-logs':
+        optional: true
+      '@opentelemetry/sdk-metrics':
+        optional: true
+      '@opentelemetry/sdk-trace-base':
+        optional: true
+      '@types/ws':
+        optional: true
+      better-sqlite3:
+        optional: true
+      onnxruntime-node:
+        optional: true
+      proper-lockfile:
+        optional: true
+      sqlite-vec:
+        optional: true
+      ws:
+        optional: true
+
   loupe@3.2.1:
     resolution: {integrity: sha512-CdzqowRJCeLU72bHvWqwRBBlLcMEtIvGrlvef74kMnV2AolS9Y8xUv1I0U/MNAWMhBlKIoyuEgoJ0t/bbwHbLQ==}
 
@@ -2322,22 +2322,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.1':
     optional: true
-
-  '@getloopscale/loopzero-presenter@0.1.0(@getloopscale/loopzero-sdk@0.1.0(ws@8.21.0))(zod@4.4.3)':
-    dependencies:
-      diff: 8.0.4
-      parse-diff: 0.12.0
-    optionalDependencies:
-      '@getloopscale/loopzero-sdk': 0.1.0(ws@8.21.0)
-      zod: 4.4.3
-
-  '@getloopscale/loopzero-sdk@0.1.0(ws@8.21.0)':
-    dependencies:
-      croner: 9.1.0
-      jsonrepair: 3.15.0
-      zod: 4.4.3
-    optionalDependencies:
-      ws: 8.21.0
 
   '@isaacs/cliui@8.0.2':
     dependencies:
@@ -3189,6 +3173,22 @@ snapshots:
   lines-and-columns@1.2.4: {}
 
   load-tsconfig@0.2.5: {}
+
+  loopzero-presenter@0.1.0(loopzero-sdk@0.1.0(ws@8.21.0))(zod@4.4.3):
+    dependencies:
+      diff: 8.0.4
+      parse-diff: 0.12.0
+    optionalDependencies:
+      loopzero-sdk: 0.1.0(ws@8.21.0)
+      zod: 4.4.3
+
+  loopzero-sdk@0.1.0(ws@8.21.0):
+    dependencies:
+      croner: 9.1.0
+      jsonrepair: 3.15.0
+      zod: 4.4.3
+    optionalDependencies:
+      ws: 8.21.0
 
   loupe@3.2.1: {}
 

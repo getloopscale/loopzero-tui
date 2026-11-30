@@ -2,13 +2,12 @@ import { Box, Text } from "ink";
 import { render as inkRender } from "ink-testing-library";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
-
-import { render } from "../../tests/renderer/itl-adapter.js";
 import { stripAnsi } from "../../src/format/ansi.js";
-import { WindowedList } from "../../src/prompts/windowed-list.js";
-import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { CollapsibleBlock } from "../../src/layout/collapsible-block.js";
 import { ThinkingBlock } from "../../src/layout/thinking-block.js";
+import { WindowedList } from "../../src/prompts/windowed-list.js";
+import { LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
+import { render } from "../../tests/renderer/itl-adapter.js";
 
 // M24 T3.1 — CollapsibleBlock over the itl-adapter. A collapsed summary +
 // expandable body, controlled OR key-toggled (Space/Enter when focused); ▶/▼

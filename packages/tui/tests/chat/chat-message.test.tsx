@@ -1,11 +1,10 @@
 import { Box, Text } from "ink";
 import stringWidth from "string-width";
 import { describe, expect, it } from "vitest";
-
-import { renderFrame } from "../../tests/fixtures/helpers.js";
+import { ChatMessage } from "../../src/chat/chat-message.js";
 import { stripAnsi } from "../../src/format/ansi.js";
 import { defaultTheme, LoopZeroTUIProvider } from "../../src/theme/theme.js";
-import { ChatMessage } from "../../src/chat/chat-message.js";
+import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("ChatMessage (T2.1)", () => {
   it("renders_user_message_with_glyph_prefix", async () => {

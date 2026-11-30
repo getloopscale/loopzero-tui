@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { WAIT_BUDGET_MS } from "../../tests/fixtures/wait-for.js";
-import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 import type { PlanDecision } from "../../src/agent/agent-decision.js";
 import { PlanApproval } from "../../src/prompts/plan-approval.js";
+import { WAIT_BUDGET_MS } from "../../tests/fixtures/wait-for.js";
+import { type ItlInstance, render } from "../../tests/renderer/itl-adapter.js";
 
 // M23 T3.1 — PlanApproval over the itl-adapter. A markdown plan body (M13
 // MarkdownText) + a ChoiceRow of approve/revise; `revise` reveals a feedback

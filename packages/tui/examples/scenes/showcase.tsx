@@ -47,7 +47,7 @@ const initialMessages: ChatThreadMessage[] = [
   {
     id: makeId(),
     role: "system",
-    content: "Showcase session — every @getloopscale/loopzero-tui primitive, one turn.",
+    content: "Showcase session — every loopzero-tui primitive, one turn.",
   },
   { id: makeId(), role: "user", content: "Fix the flaky retry test." },
 ];
