@@ -1,10 +1,36 @@
 <p align="center">
-  <img src="./assets/banner.svg" alt="LoopZero TUI: AI-agent components for the terminal" width="100%">
+  <img src="./assets/loopzero-tui-header.png" alt="LoopZero TUI, agent interfaces for the terminal. Built on Ink, React 19.2 or newer, Node 22.12 or newer." width="100%">
 </p>
 
-# loopzero-tui
+<h1 align="center">Agent interfaces for the terminal.</h1>
 
-Terminal components for agent CLIs: streaming chat, tool-call cards, diffs, an agent timeline, token and cost metrics, and a welcome banner. It is built on [Ink](https://github.com/vadimdemedes/ink), which is React for the terminal. It is the terminal interface layer of [LoopZero](https://github.com/getloopscale/loopzero), and [LoopCode](https://github.com/getloopscale/loopzero/tree/main/apps/loopcode) is built with it.
+<p align="center">
+  Streaming chat, tool-call cards, diffs, an agent timeline, token and cost metrics, and a welcome banner, for agent CLIs.<br>
+  It is built on <a href="https://github.com/vadimdemedes/ink">Ink</a>, which is React for the terminal.<br>
+  It is the terminal interface layer of <a href="https://github.com/getloopscale/loopzero">LoopZero</a>, and <a href="https://github.com/getloopscale/loopzero/tree/main/apps/loopcode">LoopCode</a> is built with it.
+</p>
+
+<p align="center">
+  <a href="#install"><strong>Install</strong></a> ·
+  <a href="#a-streamed-agent-turn"><strong>A streamed agent turn</strong></a> ·
+  <a href="#documentation"><strong>Documentation</strong></a> ·
+  <a href="#develop"><strong>Develop</strong></a>
+</p>
+
+<p align="center">
+  <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-C4E34F?style=flat-square&labelColor=111415"></a>
+  <a href="https://www.npmjs.com/package/loopzero-tui"><img alt="npm" src="https://img.shields.io/npm/v/loopzero-tui?style=flat-square&label=loopzero-tui&color=C4E34F&labelColor=111415"></a>
+  <a href="https://github.com/getloopscale/loopzero#status"><img alt="Status" src="https://img.shields.io/badge/status-beta-C4E34F?style=flat-square&labelColor=111415"></a>
+</p>
+
+<table>
+  <tr>
+    <td align="center"><strong>Ink</strong><br>React for the terminal</td>
+    <td align="center"><strong>React 19.2+</strong><br>peer dependency</td>
+    <td align="center"><strong>Node 22.12+</strong><br>ESM only</td>
+    <td align="center"><strong>Apache-2.0</strong><br>open source</td>
+  </tr>
+</table>
 
 ## Install
 
