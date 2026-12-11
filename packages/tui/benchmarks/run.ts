@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { selectShard } from "./shard.js";
 
 // Bench runner (plan T3.1): discovers *.bench.tsx and spawns each via tsx,
 // forwarding CLI args (--smoke) and exit codes — fail loud, never swallow
@@ -14,8 +15,16 @@ if (files.length === 0) {
   process.exit(1);
 }
 
-const args = process.argv.slice(2);
-for (const file of files) {
+// `--shard=<index>/<count>` runs one slice of the files (see shard.ts); CI runs every slice.
+let selection: ReturnType<typeof selectShard>;
+try {
+  selection = selectShard(files, process.argv.slice(2));
+} catch (error) {
+  console.error(`benchmarks/run.ts: ${(error as Error).message}`);
+  process.exit(1);
+}
+const args = selection.forwardedArgs;
+for (const file of selection.files) {
   const result = spawnSync("pnpm", ["exec", "tsx", join(benchDir, file), ...args], {
     stdio: "inherit",
     // Pin the color-detection inputs (same contract as vitest.config.ts —

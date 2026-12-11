@@ -1,9 +1,9 @@
 # M0 gate chain (plan T4.1): each gate is its own step so CI reports exactly
 # which stage failed (ADR D7 — observable exit codes, fail-fast fail-clear).
-# The chain runs as four parallel jobs (static gates, test, coverage, bench smoke) rather than
-# one serial job: none of them reads another's output, and the serial job took 5 minutes where
-# the slowest of the four takes about 2. Each job builds on its own because the build takes
-# seconds, less than an artifact round trip.
+# The chain runs as parallel jobs (static gates, test, coverage, three bench smoke slices) rather
+# than one serial job: none of them reads another's output, and the serial job took about
+# 5 minutes. Each job builds on its own because the build takes seconds, less than an artifact
+# round trip.
 # Node matrix proves the engines floor (22, ink7 requires node>=22) and the forward leg (24).
 name: ci
 
@@ -195,6 +195,14 @@ jobs:
     name: M0 bench smoke
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Three slices of the bench files (benchmarks/shard.ts), so every file still runs once. In one
+    # job the smoke step took 1.8 to 2.6 minutes and was the slowest job of the run; chat-thread
+    # alone is about a minute of it. The slices run on separate runners, so no bench shares a CPU
+    # with another one.
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -207,7 +215,9 @@ jobs:
         run: pnpm build
 
       - name: bench smoke
-        run: pnpm bench --smoke
+        run: pnpm bench --smoke --shard="${SHARD}/3"
+        env:
+          SHARD: ${{ matrix.shard }}
 
   runtime-compat:
     name: latest Node 22 compatibility
