@@ -31,8 +31,7 @@ import { VirtualTerminal } from "./virtual-terminal.js";
 // and the PLAIN-TEXT screens are compared (SGR stripped — layout parity). This
 // extends the M18 parity-corpus (primitives + 9 components) to the full suite,
 // incl. the Static-driven ChatThread/AgentTimeline (scrollback on the new
-// engine). DoD: ≥ 90% byte-identical (target 100%); every divergence is
-// documented in wiki/renderer/component-parity.md with a scoped cause.
+// engine). DoD: ≥ 90% byte-identical (target 100%).
 
 function plainLines(frame: string): string[] {
   const lines = stripAnsi(frame)

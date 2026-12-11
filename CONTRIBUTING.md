@@ -3,8 +3,8 @@
 Thanks for helping build the LoopZero terminal UI primitives. The exported TypeScript types are the
 canonical API contract — the code is the documentation.
 
-By taking part you agree to the [Code of Conduct](./CODE_OF_CONDUCT.md). Security problems do
-**not** go in an issue — see [SECURITY.md](./SECURITY.md).
+By taking part you agree to the [Code of Conduct](https://github.com/getloopscale/.github/blob/main/CODE_OF_CONDUCT.md). Security problems do
+**not** go in an issue — see the [security policy](https://github.com/getloopscale/loopzero-tui/security/policy).
 
 ## Quick start
 
@@ -85,7 +85,6 @@ packages/tui/src/renderer/   the differential terminal engine — output, input 
 packages/tui/tests/          every test, mirroring src/ plus the cross-cutting suites
 packages/tui/scripts/        package gates invoked from its package.json
 assets/                      brand artwork
-wiki/                        the OKF knowledge bundle — measured records, parity gates, benchmarks
 CHANGELOG.md                 the single changelog, and the source of the next version
 ```
 

@@ -101,19 +101,6 @@ describe("README public-copy contract (M8 T1.2)", () => {
   });
 });
 
-describe("TTFATT record (M8 T2.2)", () => {
-  it("ttfatt_record_exists_with_measurement", () => {
-    const md = readFileSync(
-      new URL(`${WORKSPACE_ROOT}wiki/benchmarks/ttfatt.md`, import.meta.url),
-      "utf8",
-    );
-    expect(md).toMatch(/loopzero-tui@0\.10\.0/);
-    expect(md).toMatch(/loopzero-tui@0\.11\.0/);
-    expect(md).toMatch(/\d+(\.\d+)?\s?(s|seconds|min)/);
-    expect(md).toContain("npm i");
-  });
-});
-
 // SUNSET: migration-window guard — retire (or re-base) at the 0.12.0 cut;
 // legitimate it.each refactors after M10 should re-base M10_BASE instead.
 const M10_BASE = "5b349f4";

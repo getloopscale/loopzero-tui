@@ -23,8 +23,7 @@ import { VirtualTerminal } from "./virtual-terminal.js";
 // rendered through Ink (the baseline) AND our renderer, and the PLAIN-TEXT
 // layouts are compared (SGR stripped — a NO_COLOR pass isolates layout from
 // color; SGR byte-parity is tracked separately). DoD: ≥ 90% of scenes match
-// byte-identical; every divergence is documented in
-// wiki/renderer/layout-parity.md. This is the M18 exit gate against the
+// byte-identical. This is the M18 exit gate against the
 // existing corpus.
 
 /** Plain, trimmed, trailing-blank-stripped lines from an ANSI frame. */

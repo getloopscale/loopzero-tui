@@ -6,13 +6,13 @@
  *
  * - JSDoc on an exported symbol is emitted into the published `.d.ts`, so a
  *   Portuguese comment ships to every consumer and shows up on editor hover.
- *   `CLAUDE.md` makes the exported types the canonical public contract; a
- *   contract nobody outside this repo can read is not a contract.
+ *   The exported types are the canonical public contract, and a contract
+ *   nobody outside this repo can read is not a contract.
  * - A Portuguese identifier in the public surface is worse still — one shipped
  *   in `loopzero-sdk/compaction` for several releases before this gate existed,
  *   and renaming it was a breaking change. The cost compounds with every
  *   release that carries it.
- * - Test names are executable documentation (`.claude/rules/testing.md` § 3).
+ * - Test names are executable documentation.
  *
  * Detection is two-tier so precision is auditable:
  *
@@ -57,8 +57,8 @@ const REPO_ROOT = join(__dirname, "..", "..");
 const SCAN_ROOTS = ["."];
 
 /**
- * Loanwords English legitimately borrows with their diacritics. `façade` is a
- * locked term in `CLAUDE.md` ("Agent façade"), so it is not a violation.
+ * Loanwords English legitimately borrows with their diacritics. `façade` is part
+ * of the public vocabulary ("Agent façade"), so it is not a violation.
  */
 const WORD_ALLOWLIST = new Set(["façade", "façades", "naïve", "café", "résumé"]);
 
@@ -95,7 +95,7 @@ const FILE_ALLOWLIST = new Set<string>([
   // Same category as the skipped session transcripts: linting the user's own words, not our prose.
   // The `docs/course/loopzero-agent-ai-course.md` exemption was removed on 2026-08-06, on the
   // condition its own comment set: "delete this entry the day the course becomes English". The
-  // course was decomposed into the `wiki/` bundle in English, so the gate now covers every word
+  // course was rewritten in English and later removed, so the gate now covers every word
   // that replaced it and there is no exempt prose left in the repository.
 ]);
 
