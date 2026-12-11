@@ -1429,7 +1429,7 @@ packages:
         optional: true
 
   loopzero-sdk@0.1.0:
-    resolution: {integrity: sha512-YxgWvFGmzGckUTiDeZwKgWQXSWqnY68/s5b9qTH+xCHD+uCtMtFjWbArbqfG2VNAv5qcFE7/Vu+UYLC9rz7iSw==}
+    resolution: {integrity: sha512-4edWalUefdGZsWdYVhJ7MshyczULK80c0XmWCPqnzCrnpobGZKB/v5n+uV2WCfWsoe/lXMXK/R/HWpA+2vPh/Q==}
     engines: {node: '>=22.12.0'}
     peerDependencies:
       '@lancedb/lancedb': ^0.30.0
