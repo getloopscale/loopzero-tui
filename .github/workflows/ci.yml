@@ -1,5 +1,9 @@
 # M0 gate chain (plan T4.1): each gate is its own step so CI reports exactly
 # which stage failed (ADR D7 — observable exit codes, fail-fast fail-clear).
+# The chain runs as four parallel jobs (static gates, test, coverage, bench smoke) rather than
+# one serial job: none of them reads another's output, and the serial job took 5 minutes where
+# the slowest of the four takes about 2. Each job builds on its own because the build takes
+# seconds, less than an artifact round trip.
 # Node matrix proves the engines floor (22, ink7 requires node>=22) and the forward leg (24).
 name: ci
 
@@ -13,6 +17,8 @@ on:
     branches: [main, develop]
   schedule:
     - cron: '41 5 * * 1'
+  # Manual runs on any branch, used to measure the job layout before it reaches develop.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,14 +31,14 @@ concurrency:
 
 jobs:
   gates:
-    name: M0 gate chain
+    name: M0 static gates
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # full history — the never-weaken guard diffs against the M10 base SHA
+          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
 
       # The install spine — Node, the package manager this repository DECLARES, a cache keyed
       # so it cannot outlive that manager, and a frozen install. Shared because it was the
@@ -50,7 +56,6 @@ jobs:
           # Test the exact supported floor on every change. The floating Node 22 leg used to
           # repeat the full suite while exercising the same major and dependency tree.
           node-version: '22.12'
-
 
       # NO TURBO CACHE HERE, and that is a measurement rather than an omission.
       #
@@ -86,6 +91,32 @@ jobs:
       - name: build
         run: pnpm build
 
+      # The published-manifest contract, checked instead of remembered. Audited across 50
+      # packages on 2026-09-01: 38 did not export "./package.json" — reproduced as
+      # `ERR_PACKAGE_PATH_NOT_EXPORTED` against a real tarball — 30 had no keywords and 18
+      # declared no sideEffects at all.
+      #
+      # `@v1` is a moving ref by design — a policy fix in shared-workflows must reach every
+      # caller without nine pull requests, which is the reason that repo exists.
+      - name: Published manifests satisfy the contract
+        uses: getloopscale/shared-workflows/actions/manifest-check@v1 # zizmor: ignore[unpinned-uses]
+
+  test:
+    name: M0 test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
+      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
+        with:
+          node-version: '22.12'
+      # Built before the suite: publint (tests/package-contract.test.ts) resolves exports against dist/ (B-122).
+      - name: build
+        run: pnpm build
+
       # B-079 — the duplicate is DELIBERATE, and this comment is the reason recorded where the
       # duplication is, because the next person to notice the cost will be reading this file.
       #
@@ -111,11 +142,25 @@ jobs:
       - name: test
         run: pnpm test
 
+  coverage:
+    name: M0 coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
+      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
+        with:
+          node-version: '22.12'
+      # Same reason as in `test`: the contract tests read dist/ (B-122).
+      - name: build
+        run: pnpm build
+
+      # A separate job from `test` on purpose: the two runs are distinct timing experiments (B-079, see `test`).
       - name: coverage
         run: pnpm test:coverage
-
-      - name: bench smoke
-        run: pnpm bench --smoke
 
       # B-126 — SonarCloud, analysed from CI rather than by Automatic Analysis.
       #
@@ -124,8 +169,7 @@ jobs:
       # mechanism — so the difference is in that project's server-side settings, which are not
       # readable from a repository. Reporting from CI supersedes it.
       #
-      # Runs once (node 22) rather than per matrix leg: the analysis is of the source, and two
-      # identical scans would race for the same server-side report.
+      # Runs in this job because it reads the lcov report the coverage step just wrote.
       #
       # SKIPS LOUDLY when the token is absent, instead of failing or pretending. `SONAR_TOKEN` is
       # created in SonarCloud and added by the repository owner; until then the step says so in the
@@ -146,15 +190,24 @@ jobs:
             exit 0
           fi
           npx --yes sonarqube-scanner@4
-      # The published-manifest contract, checked instead of remembered. Audited across 50
-      # packages on 2026-09-01: 38 did not export "./package.json" — reproduced as
-      # `ERR_PACKAGE_PATH_NOT_EXPORTED` against a real tarball — 30 had no keywords and 18
-      # declared no sideEffects at all.
-      #
-      # `@v1` is a moving ref by design — a policy fix in shared-workflows must reach every
-      # caller without nine pull requests, which is the reason that repo exists.
-      - name: Published manifests satisfy the contract
-        uses: getloopscale/shared-workflows/actions/manifest-check@v1 # zizmor: ignore[unpinned-uses]
+
+  bench:
+    name: M0 bench smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
+      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
+        with:
+          node-version: '22.12'
+      - name: build
+        run: pnpm build
+
+      - name: bench smoke
+        run: pnpm bench --smoke
 
   runtime-compat:
     name: latest Node 22 compatibility
@@ -186,7 +239,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: [gates]
+    needs: [gates, test, coverage, bench]
     steps:
       # Was an inline grep over the serialized results, duplicated in four repositories.
       # It read only `failure` and `cancelled`, so a job that SKIPPED counted as a pass —
