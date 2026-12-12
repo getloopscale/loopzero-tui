@@ -25,10 +25,12 @@
     "depcruise": "turbo run depcruise --filter='./packages/*'",
     "gates": "run-p -c --aggregate-output format:check validate:naming lint typecheck depcruise && pnpm build && pnpm test",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
-    "sync-version": "pnpm --filter=loopzero-tui run sync-version"
+    "sync-version": "pnpm --filter=loopzero-tui run sync-version",
+    "version-packages": "changeset version && pnpm --filter=loopzero-tui run sync-version && node packages/tui/scripts/release-changelog.mjs CHANGELOG.md packages/tui/package.json"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.9",
+    "@changesets/cli": "^2.31.1",
     "@ls-lint/ls-lint": "^2.3.1",
     "dependency-cruiser": "18.2.0",
     "npm-run-all2": "9.0.3",
