@@ -12,7 +12,8 @@ on:
     # develop only (2026-12-11). `main` moves by fast-forward to a commit develop already holds,
     # and release.yml refuses a commit whose develop run of this workflow did not pass, so the run
     # on develop is the CI record of what reaches main.
-    branches: [develop]
+    # renovate/** gives Renovate's update branches the checks its branch automerge waits for.
+    branches: [develop, 'renovate/**']
   pull_request:
     branches: [main, develop]
   schedule:
