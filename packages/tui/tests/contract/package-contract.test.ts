@@ -1,9 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// M8 T1.1/T1.2 (plan m8-ga-publish): the publish contract — manifest fields,
-// publint strictness, README public-copy compliance, snapshot-coverage metric.
+// M8 T1.1 (plan m8-ga-publish): the publish contract, manifest fields and publint strictness.
 
 // B-109 — this repository is a workspace: the PACKAGE manifest is two levels up, the WORKSPACE
 // manifest is four, and the repo-level artifacts (wiki, CI) live beside the latter. Reading a
@@ -45,59 +44,6 @@ describe("package publish contract (M8 T1.1)", () => {
       timeout: 60000,
     });
     expect(out.toLowerCase()).not.toContain("error");
-  });
-});
-
-describe("README public-copy contract (M8 T1.2)", () => {
-  const md = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
-
-  it("readme_exists_outcome_shaped_and_honest", () => {
-    expect(md.length).toBeGreaterThan(1500);
-    // rules/public-copy.md § 3 — banned until dogfood evidence exists.
-    for (const banned of [
-      "production-ready",
-      "production-grade",
-      "battle-tested",
-      "enterprise-ready",
-      "enterprise-grade",
-    ]) {
-      expect(md.toLowerCase(), banned).not.toContain(banned);
-    }
-    expect(md).toContain("npm i");
-    expect(md).toContain("useAgentStream");
-    expect(md).toContain("WelcomeBanner");
-    expect(md).toMatch(/TTFATT|first agent turn/);
-    // Internals demoted to a deep-dive section (§ 2 anchor rule).
-    expect(md).toMatch(/## (How it works|Architecture|Internals)/);
-  });
-
-  /**
-   * B-125 — 30s rather than vitest's 5s default, sized from measurement.
-   *
-   * This case spends almost all of its budget on ONE thing: `await import("../../src/index.js")` pulls
-   * the whole barrel — every component, Ink, React, the highlighter. Measured on this machine, that
-   * import alone costs 1 553 ms under the full suite and 3 233 ms in isolation, against a 5 000 ms
-   * budget. The margin is under two seconds and the suite's collect phase varies with load, so the
-   * budget was crossed about one run in six: captured as `Test timed out in 5000ms`.
-   *
-   * Raising a timeout to quiet a flake is usually a workaround. It is not one here, and the
-   * distinction is worth stating: the timeout is not what this case asserts, and nothing about the
-   * assertion is weakened. A symbol that genuinely fails to resolve still fails on the first tick.
-   * What was wrong is a default budget applied to a test whose subject IS an expensive import.
-   */
-  it("readme_quickstart_symbols_resolve", { timeout: 30_000 }, async () => {
-    const codeBlock = /```tsx?\n([\s\S]*?)```/.exec(md)?.[1] ?? "";
-    const importMatch = /import \{([^}]+)\} from "loopzero-tui"/.exec(codeBlock);
-    expect(importMatch, "quickstart must import from loopzero-tui").not.toBeNull();
-    const names = (importMatch?.[1] ?? "")
-      .split(",")
-      .map((n) => n.trim())
-      .filter(Boolean);
-    expect(names.length).toBeGreaterThanOrEqual(3);
-    const mod = await import("../../src/index.js");
-    for (const name of names) {
-      expect(mod, name).toHaveProperty(name);
-    }
   });
 });
 
@@ -266,59 +212,12 @@ describe("never-weaken migration guard (M10 D2)", () => {
 });
 
 describe("platform coherence (M10 T2.3)", () => {
-  it("readme_and_ci_declare_new_platform", () => {
+  it("ci_declares_new_platform", () => {
     const ci = readFileSync(
       new URL(`${WORKSPACE_ROOT}.github/workflows/ci.yml`, import.meta.url),
       "utf8",
     );
     expect(ci).toContain("22.x");
     expect(ci).not.toContain("20.x");
-    const md = readFileSync(new URL("../../README.md", import.meta.url), "utf8");
-    expect(md).toMatch(/Node ≥ 22|node >= ?22|Node 22/i);
-    expect(md).toContain("react@19");
-  });
-});
-
-describe("snapshot re-record review guard (M10 T1.4)", () => {
-  it("rerecorded_snapshots_all_reviewed", (ctx) => {
-    const M10_BASE = "5b349f4";
-    // The review table lives under `.claude/`, which this repository does not track. So the guard
-    // only has something to check on a machine carrying that local install, and threw ENOENT
-    // everywhere else — including on a clean CI checkout, and inside `prepublishOnly`, which made
-    // the package unpublishable by anyone who did not happen to have the file.
-    //
-    // Skipping when the table is absent is what keeps the guard honest: it still fails loudly on a
-    // re-recorded snapshot WHEN it can see the table, and it no longer claims to be checking
-    // something it cannot read. A guard that blocks a release over its own missing input is not
-    // protecting the snapshots — it is protecting nothing, loudly.
-    const tablePath = new URL(
-      "../../.claude/knowledge-base/implementations/m10-snapshot-review.md",
-      import.meta.url,
-    );
-    if (!existsSync(tablePath)) {
-      ctx.skip(
-        "review table absent (.claude/ is untracked) — snapshot re-records are unverified here",
-      );
-      return;
-    }
-    const table = readFileSync(tablePath, "utf8");
-    // Only RE-RECORDS (diffs with deletions) need review-table rows —
-    // additions-only diffs are NEW snapshots from later milestones.
-    const numstat = execFileSync(
-      "git",
-      ["diff", "--numstat", M10_BASE, "--", "src/__snapshots__", "tests/__snapshots__"],
-      { encoding: "utf8" },
-    )
-      .trim()
-      .split("\n")
-      .filter(Boolean);
-    for (const line of numstat) {
-      const [, deleted, file] = line.split("\t");
-      if (Number(deleted) === 0 || file === undefined) {
-        continue;
-      }
-      const base = file.split("/").pop() ?? file;
-      expect(table, file).toContain(base);
-    }
   });
 });

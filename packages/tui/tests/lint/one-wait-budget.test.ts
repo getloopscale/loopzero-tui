@@ -16,10 +16,10 @@
  * WHAT THIS CHECK CANNOT SEE, stated rather than implied: it matches a `timeoutMs` DEFAULT that is
  * a numeric literal. A sixth copy under a different parameter name is out of its reach.
  *
- * THE SPAWN BUDGETS, declared rather than silently kept: 30 occurrences of `timeout: 30000` across
- * 17 files, almost all in `tests/examples/*`, each on a test that spawns `pnpm exec tsx`. Changing
+ * THE SPAWN BUDGETS, declared rather than silently kept: 29 occurrences of `timeout: 30000` across
+ * 16 files, almost all in `tests/examples/*`, each on a test that spawns `pnpm exec tsx`. Changing
  * 30 files on the hypothesis that the degrade matrix's 2621 ms figure transfers is the over-reach
- * B-034's scope section refused. The count below is asserted so a 31st cannot appear silently.
+ * B-034's scope section refused. The count below is asserted so a 30th cannot appear silently.
  *
  * B-067 — THEY ARE MEASURED NOW, and the measurement is why they stay. `vitest run tests/examples/`
  * on a machine already carrying concurrent load (a pessimistic sample, not a quiet one), all 15
@@ -67,13 +67,12 @@ const REPO = new URL("../../", import.meta.url);
  * (`pty-e2e.integration.test.ts:53`, `approval-pty-e2e.integration.test.ts:52`) carry
  * `timeoutMs = 5000` and wait on a spawned PTY PROCESS rather than a rendered frame — a different
  * measurement domain, where the frame budget would be the wrong number to share. They are declared
- * here for the same reason as the 30 spawn budgets below: unmeasured, not failing, and changing
+ * here for the same reason as the 29 spawn budgets below: unmeasured, not failing, and changing
  * them on the hypothesis that a frame figure transfers to a process is the over-reach B-034's scope
  * section refused.
  */
 const EXEMPT = new Set([
-  // This file QUOTES the literals it bans, in order to explain them. Same reason
-  // `no-ptbr.test.ts` is on its own allowlist.
+  // This file QUOTES the literals it bans, in order to explain them.
   //
   // It became necessary only after `git add`: the scan reads `git ls-files`, so the file was
   // invisible to itself while untracked and the first green run meant nothing. That is the same
@@ -135,12 +134,12 @@ describe("the suite has one wait budget", () => {
   });
 
   it("test_the_spawn_budgets_are_declared_not_silent", () => {
-    // The header says 30 across 17 files and that they are unmeasured. A declaration that drifts
+    // The header says 29 across 16 files and that they are unmeasured. A declaration that drifts
     // from the tree is worse than none, so the count is asserted rather than written once.
     const hits = scan(/\btimeout:\s*30_?000\b/);
     const files = new Set(hits.map((h) => h.split(":")[0]));
 
-    expect(hits.length).toBe(30);
-    expect(files.size).toBe(17);
+    expect(hits.length).toBe(29);
+    expect(files.size).toBe(16);
   });
 });
