@@ -42,7 +42,7 @@ The flow is `workspace → develop → main`.
   there. We do **not** use feature branches by default.
 - **`develop` integrates.** It only advances through a `workspace → develop` pull request.
 - **`main` is release-only.** It only moves by fast-forward to a commit `develop` already tested,
-  never by a direct commit. A push to `main` runs `release.yml`, which stages the package on npm.
+  never by a direct commit. A push to `main` runs `release.yml`, which publishes the package on npm.
 - Never use `git checkout` (use `git switch` / `git restore`), `git revert` (write an explicit
   reversing commit), `git reset --hard` (use `git stash` / `--soft`), or `git push --force` on
   `main` / `develop` / `workspace`.
@@ -106,9 +106,10 @@ layout one, and needs an ADR.
 **The version is cut on `workspace`, and a tag does not release.** Commit the bump there and promote
 it. When `main` is fast-forwarded to that commit, `release.yml` calls the shared
 `stage-release.yml`, which checks that `ci`, `dep-check`, `secret-scan` and `workflow-lint` passed
-on the same commit on `develop`, builds, and runs `npm stage publish` with provenance if the
+on the same commit on `develop`, builds, and runs `npm publish` with provenance if the
 manifest's version is not on npm yet. A prerelease goes to the dist-tag named by its identifier.
-Nothing is installable until the owner runs `npm stage approve` with a security key.
+No step waits for a person. The trusted publisher accepts `release.yml` only in the `npm`
+environment, which only `main` can deploy to.
 
 `src/index.ts` re-exports domain barrels and does nothing else. Export policy lives in each domain's
 barrel, next to the code it governs.
