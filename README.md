@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/loopzero-tui-header.png" alt="LoopZero TUI, agent interfaces for the terminal. Built on Ink, React 19.2 or newer, Node 22.12 or newer." width="100%">
+  <img src="./assets/loopzero-tui-header.png" alt="LoopZero TUI, agent interfaces for the terminal. Built on Ink, React 19.2 or newer, Node 22.19 or newer." width="100%">
 </p>
 
 <h1 align="center">Agent interfaces for the terminal.</h1>
@@ -27,7 +27,7 @@
   <tr>
     <td align="center"><strong>Ink</strong><br>React for the terminal</td>
     <td align="center"><strong>React 19.2+</strong><br>peer dependency</td>
-    <td align="center"><strong>Node 22.12+</strong><br>ESM only</td>
+    <td align="center"><strong>Node 22.19+</strong><br>ESM only</td>
     <td align="center"><strong>Apache-2.0</strong><br>open source</td>
   </tr>
 </table>
@@ -38,7 +38,7 @@
 npm i loopzero-tui react@19
 ```
 
-Node 22.12 or newer and React 19.2 or newer are required. The package is ESM-only, so set `"type": "module"`. Ink ships as a dependency; do not install it separately.
+Node 22.19 or newer and React 19.2 or newer are required. The package is ESM-only, so set `"type": "module"`. Ink ships as a dependency; do not install it separately.
 
 ## A streamed agent turn
 
