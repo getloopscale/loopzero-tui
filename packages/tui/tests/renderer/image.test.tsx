@@ -64,6 +64,23 @@ describe("Image component (M21 T2.1)", () => {
     r.unmount();
   });
 
+  it("shows the text fallback for a GIF on kitty, which takes PNG only", async () => {
+    const term = new VirtualTerminal(40, 12);
+    const r = createRenderer(term);
+    r.render(
+      createElement(Image, {
+        base64Data: "R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==",
+        mimeType: "image/gif",
+        protocol: "kitty",
+        filename: "dot.gif",
+      }),
+    );
+    await settle(term);
+    expect(term.writeStream()).not.toContain(`${ESC}_G`);
+    expect(term.writeStream()).toContain("dot.gif");
+    r.unmount();
+  });
+
   it("emits_iterm2_bytes_with_a_cursor_up_prefix_on_an_iterm2_terminal", async () => {
     const term = new VirtualTerminal(40, 12);
     const r = createRenderer(term);

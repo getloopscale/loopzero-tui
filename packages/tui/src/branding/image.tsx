@@ -69,6 +69,12 @@ function buildImageLines(
   return [...Array<string>(rows - 1).fill(""), moveUp + sequence];
 }
 
+/** True when the bytes start with the PNG magic (`\x89PNG`), whatever `mimeType` claims. */
+function isPng(base64Data: string): boolean {
+  const head = Buffer.from(base64Data.slice(0, 8), "base64");
+  return head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
+}
+
 export function Image({
   base64Data,
   mimeType,
@@ -77,7 +83,10 @@ export function Image({
   protocol,
   ...margin
 }: ImageProps): ReactElement {
-  const resolvedProtocol = protocol === undefined ? detectImageProtocol() : protocol;
+  const detected = protocol === undefined ? detectImageProtocol() : protocol;
+  // Kitty's f=100 carries PNG only, and this component sends the bytes as they are: any other
+  // format would reach Kitty mislabeled and show nothing, so it gets the text fallback instead.
+  const resolvedProtocol = detected === "kitty" && !isPng(base64Data) ? null : detected;
   const dimensions = useMemo(
     () => getImageDimensions(base64Data, mimeType),
     [base64Data, mimeType],

@@ -5,6 +5,10 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Added
+
+- tui: `Terminal` has an optional `isTTY`; `ProcessTerminal` reads it from `process.stdout` (#20).
+
 ### Fixed
 
 - tui: `MarkdownText` opens a code fence whose language tag has symbols, such as `c++` or `c#`, instead of rendering the rest of the message as code (#8).
@@ -20,6 +24,10 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - tui: `ChoiceRow` keeps its active marker in the first frame after its choices shrink (#6).
 - tui: the default `@` mention search reads nested `.gitignore` files (#14).
 - tui: `CodeBlock` is colored in the first frame of a static render after `preloadHighlighter()` (#18).
+- tui: `Image` shows its text fallback on Kitty for bytes that are not PNG (#10).
+- tui: `InkInputProvider` passes the terminal size to the components under it, so a `Pager` fits the real terminal (#17).
+- tui: the renderer writes plain text, with no control sequences, when stdout is not a terminal (#20).
+- tui: a markdown table lays itself out again when the terminal is resized (#23).
 
 ## [0.2.1] - 2026-12-16
 

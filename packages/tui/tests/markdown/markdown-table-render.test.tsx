@@ -69,3 +69,30 @@ describe("MarkdownText table render (M25 T1.1)", () => {
     instance.unmount();
   });
 });
+
+describe("markdown table on a terminal that shrinks", () => {
+  it("lays the table out again for the new width", async () => {
+    const { PassThrough } = await import("node:stream");
+    const { render: inkRender } = await import("ink");
+    const { stripVTControlCharacters } = await import("node:util");
+    const stdout = Object.assign(new PassThrough(), { columns: 50, rows: 24, isTTY: true });
+    let last = "";
+    stdout.on("data", (chunk: Buffer) => {
+      const text = stripVTControlCharacters(chunk.toString());
+      if (text.trim() !== "") last = text;
+    });
+    const app = inkRender(
+      <MarkdownText text={"| Product | Price |\n| --- | --- |\n| Apples | $2 |"} />,
+      { stdout: stdout as unknown as NodeJS.WriteStream, debug: true, patchConsole: false },
+    );
+    await new Promise((r) => setTimeout(r, 50));
+    expect(last).toContain("┌");
+    stdout.columns = 15;
+    stdout.emit("resize");
+    await new Promise((r) => setTimeout(r, 50));
+    app.unmount();
+    // 15 columns cannot hold the grid: the table degrades to plain rows, with no border left over.
+    expect(last).not.toContain("┌");
+    expect(last).toContain("Apples");
+  });
+});

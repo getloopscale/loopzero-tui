@@ -17,6 +17,11 @@ export interface Terminal {
   hideCursor(): void;
   /** Show the hardware cursor (`\x1b[?25h`). */
   showCursor(): void;
+  /**
+   * Whether the output is an interactive terminal. `false` (a pipe or a file) makes the renderer
+   * write plain text with no cursor or repaint controls. Absent means a terminal.
+   */
+  readonly isTTY?: boolean;
 }
 
 /**
@@ -31,6 +36,10 @@ export class ProcessTerminal implements Terminal {
 
   get rows(): number {
     return process.stdout.rows ?? 24;
+  }
+
+  get isTTY(): boolean {
+    return process.stdout.isTTY === true;
   }
 
   write(data: string): void {

@@ -1,7 +1,8 @@
-import { useStdin } from "ink";
-import { type ReactNode, useEffect, useMemo } from "react";
+import { useStdout as useInkStdout, useStdin } from "ink";
+import { type ReactNode, useEffect, useMemo, useState } from "react";
 
 import { FocusProvider } from "../renderer/hooks/use-focus.js";
+import { StdoutContext, type StdoutContextValue } from "../renderer/hooks/use-stdout.js";
 import {
   createInputSource,
   type InputSource,
@@ -57,9 +58,34 @@ export function InkInputProvider({ children }: InkInputProviderProps) {
     return () => source.stop();
   }, [source]);
 
+  // The terminal size, for the components that lay out by it (Pager, Table). Writes stay a no-op,
+  // as before: raw escapes written past Ink would land in the middle of its frame.
+  const { stdout: inkStdout } = useInkStdout();
+  const [size, setSize] = useState(() => ({
+    columns: inkStdout.columns ?? 80,
+    rows: inkStdout.rows ?? 24,
+  }));
+  useEffect(() => {
+    const onResize = (): void =>
+      setSize({ columns: inkStdout.columns ?? 80, rows: inkStdout.rows ?? 24 });
+    inkStdout.on("resize", onResize);
+    return () => {
+      inkStdout.off("resize", onResize);
+    };
+  }, [inkStdout]);
+  const stdoutValue = useMemo<StdoutContextValue>(
+    () => ({
+      stdout: { ...size, isTTY: inkStdout.isTTY === true, write: () => {} },
+      write: () => {},
+    }),
+    [size, inkStdout],
+  );
+
   return (
-    <InputContext.Provider value={source}>
-      <FocusProvider>{children}</FocusProvider>
-    </InputContext.Provider>
+    <StdoutContext.Provider value={stdoutValue}>
+      <InputContext.Provider value={source}>
+        <FocusProvider>{children}</FocusProvider>
+      </InputContext.Provider>
+    </StdoutContext.Provider>
   );
 }

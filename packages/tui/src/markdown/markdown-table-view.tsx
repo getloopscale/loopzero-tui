@@ -1,4 +1,5 @@
 import { Box, Text, useStdout } from "ink";
+import { useEffect, useState } from "react";
 import stringWidth from "string-width";
 import type { MarkdownNode, TableAlign } from "./markdown.js";
 import { computeTableLayout } from "./markdown-table.js";
@@ -27,11 +28,29 @@ function gridRow(cells: string[], widths: number[], align: TableAlign[]): string
   return `│${body}│`;
 }
 
+/**
+ * The terminal width, re-read on every resize: Ink re-lays out the frame it has, so a table that
+ * read the width once would keep a grid drawn for the old width and wrap its borders.
+ */
+function useTerminalColumns(): number {
+  const { stdout } = useStdout();
+  const [columns, setColumns] = useState(stdout?.columns ?? 80);
+  useEffect(() => {
+    if (!stdout) return;
+    const onResize = (): void => setColumns(stdout.columns ?? 80);
+    onResize();
+    stdout.on("resize", onResize);
+    return () => {
+      stdout.off("resize", onResize);
+    };
+  }, [stdout]);
+  return columns;
+}
+
 /** A markdown table: a bordered grid when it fits `columns`, else aligned
  * plain text (which ink wraps — no data loss, no overflow). */
 export function Table({ node }: { node: Extract<MarkdownNode, { kind: "table" }> }) {
-  const { stdout } = useStdout();
-  const budget = stdout?.columns ?? 80;
+  const budget = useTerminalColumns();
   const { widths, degrade } = computeTableLayout(node.header, node.rows, budget);
   if (degrade) {
     // Space-separated cells; ink wraps a long row across visual lines.

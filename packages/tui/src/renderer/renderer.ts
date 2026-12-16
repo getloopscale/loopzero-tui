@@ -35,8 +35,12 @@ export function createRenderer(terminal: Terminal): Renderer {
   const root = createRootNode();
   let scheduled = false;
   let disposed = false;
+  // Off a terminal (a pipe, a file) there is no screen to repaint: no cursor or sync controls, only
+  // the static lines as they come and the last frame as plain text on unmount.
+  const tty = terminal.isTTY !== false;
+  let lastFrame: string[] = [];
 
-  terminal.hideCursor();
+  if (tty) terminal.hideCursor();
 
   // Our own stdout surface (Ink's context is un-importable — its `exports`
   // map gates deep imports). Live getters so a resize is reflected (M20 T1.1).
@@ -48,7 +52,7 @@ export function createRenderer(terminal: Terminal): Renderer {
       get rows(): number {
         return terminal.rows;
       },
-      isTTY: true,
+      isTTY: tty,
       write: (data: string): void => terminal.write(data),
     },
     write: (data: string): void => terminal.write(data),
@@ -97,7 +101,8 @@ export function createRenderer(terminal: Terminal): Renderer {
         lines.pop();
       }
       if (lines.length > 0) {
-        engine.writeStatic(lines);
+        if (tty) engine.writeStatic(lines);
+        else terminal.write(`${lines.join("\n")}\n`);
       }
     }
   };
@@ -119,7 +124,9 @@ export function createRenderer(terminal: Terminal): Renderer {
       transformers: [],
       skipStaticElements: true, // graduated scrollback is emitted separately
     });
-    engine.render(output.get().output.split("\n"));
+    const lines = output.get().output.split("\n");
+    if (tty) engine.render(lines);
+    else lastFrame = lines;
   };
 
   const requestRender = (): void => {
@@ -171,10 +178,19 @@ export function createRenderer(terminal: Terminal): Renderer {
       if (disposed) {
         return;
       }
+      // Off a terminal, the frame to print is the tree as it stands now, even if the microtask that
+      // would have painted it has not run yet.
+      if (!tty) paint();
       disposed = true; // silence any pending/next commit before it paints
       reconciler.updateContainerSync(null, container, null, () => {});
       reconciler.flushSyncWork();
-      engine.teardown();
+      if (tty) {
+        engine.teardown();
+      } else {
+        while (lastFrame.length > 0 && lastFrame[lastFrame.length - 1]!.trim() === "")
+          lastFrame.pop();
+        if (lastFrame.length > 0) terminal.write(`${lastFrame.join("\n")}\n`);
+      }
       root.yogaNode?.freeRecursive(); // release the root WASM node (no leak)
     },
     stats: (): RendererStats => ({

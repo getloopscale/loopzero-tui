@@ -86,3 +86,40 @@ describe("InkInputProvider off a TTY", () => {
     expect(committed).toEqual([]);
   });
 });
+
+describe("InkInputProvider terminal size", () => {
+  it("gives a Pager the rows Ink knows, not the 24-row default", async () => {
+    const { PassThrough } = await import("node:stream");
+    const { render: inkRender } = await import("ink");
+    const { Pager } = await import("../src/layout/pager.js");
+    const stdin = Object.assign(new PassThrough(), {
+      isTTY: true,
+      setRawMode() {},
+      ref() {},
+      unref() {},
+    });
+    const stdout = Object.assign(new PassThrough(), { isTTY: true, columns: 60, rows: 10 });
+    let frame = "";
+    stdout.on("data", (chunk: Buffer) => {
+      frame += chunk.toString();
+    });
+    const app = inkRender(
+      <InkInputProvider>
+        <Pager
+          content={Array.from({ length: 50 }, (_, i) => `row ${i}`).join("\n")}
+          onClose={() => {}}
+        />
+      </InkInputProvider>,
+      {
+        stdin: stdin as unknown as NodeJS.ReadStream,
+        stdout: stdout as unknown as NodeJS.WriteStream,
+        debug: true,
+        patchConsole: false,
+      },
+    );
+    await new Promise((r) => setTimeout(r, 100));
+    app.unmount();
+    // A 10-row terminal leaves 9 rows of content above the status line.
+    expect(frame).toContain("line 1–9 of 50");
+  });
+});
