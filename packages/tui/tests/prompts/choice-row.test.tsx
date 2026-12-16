@@ -2,6 +2,8 @@ import { render as inkRender } from "ink-testing-library";
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APPROVAL_CHOICES } from "../../src/agent/agent-decision.js";
+import { InkInputProvider } from "../../src/chat/ink-input-provider.js";
+import { stripAnsi } from "../../src/format/ansi.js";
 import { ChoiceRow } from "../../src/prompts/choice-row.js";
 import { type LoopZeroThemeProp, LoopZeroTUIProvider, themes } from "../../src/theme/theme.js";
 import { waitFor as waitForCondition } from "../../tests/fixtures/wait-for.js";
@@ -277,5 +279,32 @@ describe("ChoiceRow vertical + numbered", () => {
     await app.flush();
     expect(committed).toEqual(["no"]);
     app.unmount();
+  });
+});
+
+describe("ChoiceRow when its choices shrink", () => {
+  it("draws the marker on the new last choice in the very first frame", async () => {
+    const three = [
+      { value: "once", label: "Allow once" },
+      { value: "always", label: "Allow always" },
+      { value: "reject", label: "Reject" },
+    ];
+    const row = (choices: typeof three) =>
+      createElement(
+        InkInputProvider,
+        null,
+        createElement(ChoiceRow, { choices, onCommit: () => {} }),
+      );
+    const app = inkRender(row(three));
+    await new Promise((r) => setTimeout(r, 50));
+    app.stdin.write("3");
+    await new Promise((r) => setTimeout(r, 50));
+    const before = app.frames.length;
+    app.rerender(row(three.slice(0, 2)));
+    await new Promise((r) => setTimeout(r, 50));
+    const after = app.frames.slice(before).map((f) => stripAnsi(f));
+    app.unmount();
+    expect(after.length).toBeGreaterThan(0);
+    for (const frame of after) expect(frame).toContain("❯");
   });
 });

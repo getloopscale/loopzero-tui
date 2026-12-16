@@ -5,6 +5,7 @@ import { ChatComposer } from "../../src/chat/chat-composer.js";
 import { InkInputProvider } from "../../src/chat/ink-input-provider.js";
 import { Pager } from "../../src/layout/pager.js";
 import { OverlayProvider, useOverlay } from "../../src/renderer/hooks/use-overlay.js";
+import { waitFor } from "../fixtures/wait-for.js";
 
 const settle = (): Promise<void> => new Promise((r) => setTimeout(r, 150));
 
@@ -35,10 +36,13 @@ describe("ChatComposer under an open overlay", () => {
         </OverlayProvider>
       </InkInputProvider>,
     );
+    const frame = () => app.lastFrame() ?? "";
+    await waitFor(() => frame().includes("line 1–"), { describe: "the Pager to open" });
     await settle();
     app.stdin.write("j");
-    await settle();
+    await waitFor(() => frame().includes("line 2–"), { describe: "the Pager to scroll on j" });
     app.stdin.write("q");
+    await waitFor(() => closed, { describe: "the Pager to close on q" });
     await settle();
     app.unmount();
     expect(closed).toBe(true);

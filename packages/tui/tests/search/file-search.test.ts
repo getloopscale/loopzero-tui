@@ -24,7 +24,9 @@ function fakeFs(
 ): FileSystemLike {
   return {
     readDir: async (d) => tree[d] ?? [],
-    readGitignore: async () => gitignore,
+    // The cwd's .gitignore only: a fake that answered the same text for every directory would
+    // apply it again, re-anchored, under each subdirectory.
+    readGitignore: async (d) => (d === CWD ? gitignore : null),
   };
 }
 
@@ -277,5 +279,21 @@ describe("B-072 — a root-level file is not hostage to subtrees that sort befor
     const hits = await searchFiles("", { cwd: CWD, fs, maxResults: 5 });
 
     expect(hits).toContain("shallow.ts");
+  });
+});
+
+describe("searchFiles with a nested .gitignore", () => {
+  it("leaves out what a subdirectory's .gitignore ignores, relative to that directory", async () => {
+    const fs: FileSystemLike = {
+      readDir: async (d) =>
+        ({
+          "/repo": [subdir("src"), ...dir("ignored.txt")],
+          "/repo/src": [subdir("deep"), ...dir("ignored.txt", "kept.txt")],
+          "/repo/src/deep": dir("ignored.txt"),
+        })[d] ?? [],
+      readGitignore: async (d) => (d === "/repo/src" ? "/ignored.txt\n" : null),
+    };
+    const found = await searchFiles("txt", { cwd: CWD, fs });
+    expect(found.sort()).toEqual(["ignored.txt", "src/deep/ignored.txt", "src/kept.txt"]);
   });
 });

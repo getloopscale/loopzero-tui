@@ -86,7 +86,10 @@ function swallowTeardown(result: Promise<unknown> | undefined): void {
 }
 
 interface StreamControl {
+  /** Stop reading: set by cancel() and by the effect cleanup. */
   cancelled: boolean;
+  /** A terminal event (done, error or interrupted) was folded for this stream. */
+  settled: boolean;
   iterator?: AsyncIterator<AgentStreamEvent>;
 }
 
@@ -95,13 +98,29 @@ export function useAgentStream(
   options?: UseAgentStreamOptions,
 ): UseAgentStreamResult {
   const [state, dispatch] = useReducer(hookReducer, initialAgentStreamState);
-  const controlRef = useRef<StreamControl>({ cancelled: false });
+  const controlRef = useRef<StreamControl>({ cancelled: false, settled: true });
+
+  // Ends the current stream as interrupted, once: stops reading, closes the iterator and folds the
+  // notice, unless the stream already ended on its own.
+  const interrupt = useCallback(() => {
+    const control = controlRef.current;
+    control.cancelled = true;
+    if (control.settled) {
+      return;
+    }
+    control.settled = true;
+    swallowTeardown(control.iterator?.return?.());
+    dispatch({ kind: "fold", event: { type: "interrupted" } });
+  }, []);
 
   useEffect(() => {
     if (source === undefined) {
+      // The source was removed while its stream was live: end it as interrupted, so the indicator
+      // stops and the partial text keeps its notice.
+      interrupt();
       return undefined;
     }
-    const control: StreamControl = { cancelled: false };
+    const control: StreamControl = { cancelled: false, settled: false };
     controlRef.current = control;
     dispatch({ kind: "reset" });
     void (async () => {
@@ -118,6 +137,7 @@ export function useAgentStream(
           }
           if (result.done === true) {
             // Synthetic terminal — no SDK stream emits "done" (D1).
+            control.settled = true;
             dispatch({ kind: "fold", event: { type: "done" } });
             return;
           }
@@ -128,6 +148,7 @@ export function useAgentStream(
           return;
         }
         const message = thrown instanceof Error ? thrown.message : String(thrown);
+        control.settled = true;
         dispatch({
           kind: "fold",
           event: { type: "error", error: { message } },
@@ -138,7 +159,7 @@ export function useAgentStream(
       control.cancelled = true;
       swallowTeardown(control.iterator?.return?.());
     };
-  }, [source]);
+  }, [source, interrupt]);
 
   // Destructured so the memo's dependencies are the VALUES, not an options object a
   // consumer re-creates on every render.
@@ -162,15 +183,5 @@ export function useAgentStream(
     [seeded, state.events],
   );
 
-  const cancel = useCallback(() => {
-    const control = controlRef.current;
-    if (control.cancelled) {
-      return;
-    }
-    control.cancelled = true;
-    swallowTeardown(control.iterator?.return?.());
-    dispatch({ kind: "fold", event: { type: "interrupted" } });
-  }, []);
-
-  return { ...state, events, cancel };
+  return { ...state, events, cancel: interrupt };
 }

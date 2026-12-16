@@ -58,6 +58,8 @@ const HLJS_CLASS_TO_BUCKET: Record<string, keyof CodeTokens> = {
 // permanent plain + ONE console.warn naming the peer (plan ADR D2 — never a
 // throw, never fully silent).
 let highlighterPromise: Promise<HighlighterLike | undefined> | undefined;
+/** The loaded highlighter, kept so a render after preloadHighlighter() reads it synchronously. */
+let loadedHighlighter: HighlighterLike | undefined;
 let warnedAbsent = false;
 
 /**
@@ -74,6 +76,7 @@ export function ensureHighlighter(): Promise<HighlighterLike | undefined> {
         registered: (language) => lowlight.registered(language),
         highlight: (language, code) => lowlight.highlight(language, code),
       };
+      loadedHighlighter = adapter;
       return adapter;
     })
     .catch((error: unknown) => {
@@ -233,7 +236,9 @@ export function CodeBlock({
   assertPositiveMaxLines(maxLines);
   const m = pickMargin(marginProps);
   const theme = useLoopZeroTheme();
-  const [highlighter, setHighlighter] = useState<HighlighterLike | undefined>(undefined);
+  // Start from the already loaded highlighter, if any, so a static render after
+  // preloadHighlighter() is colored in its first (and only) frame.
+  const [highlighter, setHighlighter] = useState<HighlighterLike | undefined>(loadedHighlighter);
   useEffect(() => {
     let mounted = true;
     void ensureHighlighter().then((loaded) => {

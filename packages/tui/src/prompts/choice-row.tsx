@@ -89,11 +89,14 @@ export function ChoiceRow({
     { isActive: isFocused },
   );
 
+  // Clamp in render too: the effect above re-syncs the state, but only after a frame drawn with an
+  // index past the tail, which would show no marker at all.
+  const activeIndex = Math.max(0, Math.min(index, count - 1));
   const vertical = orientation === "vertical";
   return (
     <Box flexDirection={vertical ? "column" : "row"} gap={gap} {...margin}>
       {choices.map((choice, position) => {
-        const active = position === index;
+        const active = position === activeIndex;
         const marker = active ? "❯ " : "  ";
         const prefix = numbered ? `${position + 1}. ` : "";
         // Horizontal keeps a 3-space separator between choices; vertical needs

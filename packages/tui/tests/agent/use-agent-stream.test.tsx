@@ -242,6 +242,22 @@ describe("useAgentStream", () => {
     unmount();
   });
 
+  it("removing_a_live_source_ends_it_as_interrupted", async () => {
+    const fake = deferredStream();
+    const captured: Captured = {};
+    const { rerender, unmount } = render(<Probe source={fake.iterable} captured={captured} />);
+    await ticks(3);
+    fake.emit(delta("a"));
+    await ticks(3);
+    rerender(<Probe captured={captured} />);
+    await ticks(3);
+    expect(fake.wasReturned()).toBe(true);
+    expect(captured.current?.streaming.active).toBe(false);
+    expect(captured.current?.status).toBe("interrupted");
+    expect(captured.current?.events[0]).toMatchObject({ text: "a" });
+    unmount();
+  });
+
   it("second_cancel_is_noop", async () => {
     // Review F-9: idempotent — the already-cancelled early return.
     const fake = deferredStream();

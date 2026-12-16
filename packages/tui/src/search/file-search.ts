@@ -69,10 +69,15 @@ export const nodeFileSystem: FileSystemLike = {
   },
 };
 
+/** A `.gitignore` and the cwd-relative directory it sits in ("" for the cwd itself). */
+type IgnoreRules = ReadonlyArray<{ base: string; ig: Ignore }>;
+
 interface WalkNode {
   dir: string;
   prefix: string;
   depth: number;
+  /** Every `.gitignore` from the cwd down to this directory, as git applies them. */
+  rules: IgnoreRules;
 }
 
 /**
@@ -84,7 +89,6 @@ interface WalkNode {
  */
 async function drainDir(
   fs: FileSystemLike,
-  ig: Ignore,
   node: WalkNode,
   results: string[],
   next: WalkNode[],
@@ -96,12 +100,18 @@ async function drainDir(
   } catch {
     return; // unreadable dir -> skip, never throw
   }
+  // A nested .gitignore applies to this directory and below (the cwd's own was read up front).
+  let rules = node.rules;
+  if (node.prefix !== "") {
+    const nested = await fs.readGitignore(node.dir);
+    if (nested) rules = [...rules, { base: node.prefix, ig: ignore().add(nested) }];
+  }
 
   for (const entry of entries) {
     if (results.length >= maxResults) {
       return;
     }
-    const rel = includedRelPath(entry, ig, node.prefix);
+    const rel = includedRelPath(entry, rules, node.prefix);
     if (rel === null) {
       continue;
     }
@@ -110,6 +120,7 @@ async function drainDir(
         dir: join(node.dir, entry.name),
         prefix: rel,
         depth: node.depth + 1,
+        rules,
       });
     } else {
       results.push(rel);
@@ -137,7 +148,7 @@ async function drainDir(
  */
 async function walk(
   fs: FileSystemLike,
-  ig: Ignore,
+  rules: IgnoreRules,
   dir: string,
   prefix: string,
   depth: number,
@@ -145,7 +156,7 @@ async function walk(
   options: Required<Pick<SearchOptions, "maxResults" | "maxDepth">>,
   signal?: AbortSignal,
 ): Promise<void> {
-  let frontier: WalkNode[] = [{ dir, prefix, depth }];
+  let frontier: WalkNode[] = [{ dir, prefix, depth, rules }];
 
   while (frontier.length > 0 && results.length < options.maxResults) {
     const next: WalkNode[] = [];
@@ -155,7 +166,7 @@ async function walk(
         return;
       }
       if (node.depth <= options.maxDepth) {
-        await drainDir(fs, ig, node, results, next, options.maxResults);
+        await drainDir(fs, node, results, next, options.maxResults);
       }
     }
 
@@ -164,14 +175,18 @@ async function walk(
 }
 
 /** The cwd-relative path for `entry`, or null when skipped / gitignored. */
-function includedRelPath(entry: DirEntryLike, ig: Ignore, prefix: string): string | null {
+function includedRelPath(entry: DirEntryLike, rules: IgnoreRules, prefix: string): string | null {
   if (DEFAULT_SKIP.has(entry.name) || isHidden(entry.name)) {
     return null; // skip build/vcs dirs AND hidden dotfiles/dot-directories
   }
   const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
-  // `ignore` wants a trailing slash to match directory patterns.
-  if (ig.ignores(entry.isDirectory ? `${rel}/` : rel)) {
-    return null;
+  // `ignore` wants a trailing slash to match directory patterns, and a path relative to the
+  // directory that holds the .gitignore.
+  for (const { base, ig } of rules) {
+    const local = base === "" ? rel : rel.slice(base.length + 1);
+    if (ig.ignores(entry.isDirectory ? `${local}/` : local)) {
+      return null;
+    }
   }
   return rel;
 }
@@ -261,12 +276,9 @@ export async function searchFiles(query: string, options: SearchOptions = {}): P
     maxResults,
     maxDepth: options.maxDepth ?? DEFAULT_MAX_DEPTH,
   };
-  const ig = ignore();
   const gitignore = await fs.readGitignore(cwd);
-  if (gitignore) {
-    ig.add(gitignore);
-  }
+  const rules: IgnoreRules = gitignore ? [{ base: "", ig: ignore().add(gitignore) }] : [];
   const results: string[] = [];
-  await walk(fs, ig, cwd, "", 0, results, limits, options.signal);
+  await walk(fs, rules, cwd, "", 0, results, limits, options.signal);
   return fuzzyRank(query, results);
 }

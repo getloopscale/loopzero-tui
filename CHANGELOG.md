@@ -16,6 +16,10 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - tui: the `ChatComposer` slash menu opens again for a filter dismissed before a submit (#22).
 - tui: `ChatComposer` inserts a newline for Ctrl+J sent through the Kitty keyboard protocol (#11).
 - tui: `ChatComposer` takes no keys while an overlay is open, so a `Pager` on top no longer types into the draft (#16).
+- tui: `useAgentStream` ends a live stream as interrupted when its source is removed (#5).
+- tui: `ChoiceRow` keeps its active marker in the first frame after its choices shrink (#6).
+- tui: the default `@` mention search reads nested `.gitignore` files (#14).
+- tui: `CodeBlock` is colored in the first frame of a static render after `preloadHighlighter()` (#18).
 
 ## [0.2.1] - 2026-12-16
 
