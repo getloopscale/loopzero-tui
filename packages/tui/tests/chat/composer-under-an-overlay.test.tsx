@@ -1,5 +1,5 @@
 import { render } from "ink-testing-library";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { describe, expect, it } from "vitest";
 import { ChatComposer } from "../../src/chat/chat-composer.js";
 import { InkInputProvider } from "../../src/chat/ink-input-provider.js";
@@ -14,19 +14,21 @@ describe("ChatComposer under an open overlay", () => {
     let draft = "";
     let closed = false;
     function Chat() {
-      const overlay = useOverlay();
+      const { push, pop } = useOverlay();
+      const opened = useRef(false);
       useEffect(() => {
-        overlay.push(
+        if (opened.current) return;
+        opened.current = true;
+        push(
           <Pager
             content={"row\n".repeat(40)}
             onClose={() => {
               closed = true;
-              overlay.pop();
+              pop();
             }}
           />,
         );
-        // biome-ignore lint/correctness/useExhaustiveDependencies: open the Pager once, on mount.
-      }, []);
+      }, [push, pop]);
       return <ChatComposer onSubmit={() => {}} onChange={(t) => (draft = t)} />;
     }
     const app = render(
