@@ -5,6 +5,13 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Fixed
+
+- tui: `MarkdownText` opens a code fence whose language tag has symbols, such as `c++` or `c#`, instead of rendering the rest of the message as code (#8).
+- tui: `InkInputProvider` ignores stdin that is not a TTY, so piped input cannot answer a prompt (#9).
+- tui: in the `no-color` theme a failed `ToolCall` shows `✗`, so it stays distinguishable from pending and successful calls (#15).
+- tui: `ProgressBar` labels partial progress with the same rule as its bar, so 0.4% reads 1% and 99.6% reads 99% (#19).
+
 ## [0.2.1] - 2026-12-16
 
 ### Fixed

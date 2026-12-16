@@ -61,3 +61,28 @@ describe("InkInputProvider (bridge — #41)", () => {
     expect(committed).toEqual([]);
   });
 });
+
+describe("InkInputProvider off a TTY", () => {
+  it("ignores piped input, so a carriage return cannot answer a prompt", async () => {
+    const { PassThrough } = await import("node:stream");
+    const { render: inkRender } = await import("ink");
+    const stdin = Object.assign(new PassThrough(), { isTTY: false });
+    const committed: string[] = [];
+    const app = inkRender(
+      <InkInputProvider>
+        <ChoiceRow choices={[...DEFAULT_APPROVAL_CHOICES]} onCommit={(v) => committed.push(v)} />
+      </InkInputProvider>,
+      {
+        stdin: stdin as unknown as NodeJS.ReadStream,
+        stdout: new PassThrough() as unknown as NodeJS.WriteStream,
+        patchConsole: false,
+      },
+    );
+    await tick();
+    await tick();
+    stdin.write("\r");
+    await new Promise((r) => setTimeout(r, 50));
+    app.unmount();
+    expect(committed).toEqual([]);
+  });
+});

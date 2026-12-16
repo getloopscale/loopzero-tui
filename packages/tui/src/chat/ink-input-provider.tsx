@@ -27,14 +27,14 @@ export function InkInputProvider({ children }: InkInputProviderProps) {
   const { stdin, setRawMode, isRawModeSupported } = useStdin();
 
   const source = useMemo<InputSource | null>(() => {
-    if (!stdin) return null;
+    // Off a TTY (piped stdin) there is no person at a keyboard: provide no source at all, so a
+    // piped carriage return cannot answer a prompt.
+    if (!stdin || !isRawModeSupported) return null;
     const stream: InputStream = {
       isTTY: stdin.isTTY,
       // Delegate raw mode to Ink's ref-counted `setRawMode` so the two input
-      // systems share ONE terminal-mode owner and never fight over it. When raw
-      // mode is unsupported (non-TTY), leave it unset — the source skips it and
-      // interactive input is simply inert, as it must be off a TTY.
-      ...(isRawModeSupported ? { setRawMode: (enabled: boolean) => setRawMode(enabled) } : {}),
+      // systems share ONE terminal-mode owner and never fight over it.
+      setRawMode: (enabled: boolean) => setRawMode(enabled),
       on: (event, listener) => {
         stdin.on(event, listener);
       },

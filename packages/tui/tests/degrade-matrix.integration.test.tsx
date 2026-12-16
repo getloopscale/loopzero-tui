@@ -56,7 +56,8 @@ function assertDegradedScene(out: string): void {
   expect(out).toContain("⏺");
   expect(out).toContain("OkTool");
   expect(out).toMatch(/^⏺\s+QueuedTool/m);
-  expect(out).toMatch(/^⏺\s+BrokenTool/m);
+  // The no-color theme gives a failed call its own glyph; the dark theme keeps the shared bullet.
+  expect(out).toMatch(/^[⏺✗]\s+BrokenTool/m);
   expect(out).toMatch(/^[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]\s+RunningTool/mu);
   expect(out).toContain("stderr:");
   expect(out).toContain("exited 2");
@@ -84,6 +85,7 @@ describe("degrade matrix (M6 T3.2, plan D6)", () => {
   it("no_color_scene_degrades_readably", { timeout: 90000 }, () => {
     const out = spawnProbe({ NO_COLOR: "1" });
     assertDegradedScene(out);
+    expect(out).toMatch(/^✗\s+BrokenTool/m);
     // M10 pipe contract (blueprint Corner 4): ink7 non-interactive writes
     // ONE final frame at unmount — the probe content appears exactly once
     // (ink5 pipes wrote N throttled intermediate frames).
@@ -129,7 +131,9 @@ describe("degrade matrix (M6 T3.2, plan D6)", () => {
       .replaceAll("┌", "╭")
       .replaceAll("┐", "╮")
       .replaceAll("└", "╰")
-      .replaceAll("┘", "╯");
+      .replaceAll("┘", "╯")
+      // The failed-call glyph differs by design too: ✗ in the no-color theme, ⏺ in dark.
+      .replaceAll("✗", "⏺");
     expect(outDumbNorm).toBe(normalized);
   });
 

@@ -229,3 +229,11 @@ describe("a styled span whose content holds another marker", () => {
     expect(segs.map((s) => s.text).join("")).toBe("see a_b and c");
   });
 });
+
+describe("a fence whose language tag has symbols", () => {
+  it.each(["c++", "c#", "objective-c"])("opens a %s block and closes it", (tag) => {
+    const nodes = parseMarkdown(`\`\`\`${tag}\nint x;\n\`\`\`\nAfter **code**`);
+    expect(nodes[0]).toEqual({ kind: "code", language: tag, lines: ["int x;"] });
+    expect(nodes.at(-1)?.kind).toBe("paragraph");
+  });
+});

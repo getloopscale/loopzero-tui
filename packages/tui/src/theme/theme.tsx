@@ -205,7 +205,8 @@ const noColorTheme: LoopZeroTheme = Object.freeze({
     pending: Object.freeze({ glyph: "⏺", color: "" }),
     running: Object.freeze({ color: "" }),
     success: Object.freeze({ glyph: "⏺", color: "" }),
-    failed: Object.freeze({ glyph: "⏺", color: "" }),
+    // Without color the failed call needs a glyph of its own: bold does not survive either.
+    failed: Object.freeze({ glyph: "✗", color: "" }),
   }),
 });
 

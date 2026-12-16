@@ -604,3 +604,20 @@ describe("ToolCallCard result variants (M16 T1.1)", () => {
     expect(bodyOf(running)).toBe(bodyOf(success));
   });
 });
+
+describe("ToolCall status without color", () => {
+  it("shows a failed call with a glyph of its own in the no-color theme", () => {
+    const glyph = (status: "pending" | "success" | "failed") => {
+      const { lastFrame, unmount } = render(
+        <LoopZeroTUIProvider theme="no-color">
+          <ToolCall name="Read" status={status} />
+        </LoopZeroTUIProvider>,
+      );
+      const frame = stripAnsi(lastFrame() ?? "").trim();
+      unmount();
+      return frame.split(/\s+/)[0];
+    };
+    expect(glyph("failed")).not.toBe(glyph("success"));
+    expect(glyph("failed")).not.toBe(glyph("pending"));
+  });
+});

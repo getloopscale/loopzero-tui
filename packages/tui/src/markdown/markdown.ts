@@ -42,7 +42,8 @@ export type TableAlign = "left" | "center" | "right";
 // Block grammar — gemini MarkdownDisplay.tsx:62-69 (tables/LaTeX out of
 // subset per blueprint).
 const HEADING_RE = /^ *(#{1,4}) +(.*)$/;
-const FENCE_RE = /^ *(`{3,}|~{3,}) *(\w*) *$/;
+// The language tag is the first word of the info string, so `c++` and `c#` open a fence too.
+const FENCE_RE = /^ *(`{3,}|~{3,}) *([^\s`]*)[^`]*$/;
 const UL_ITEM_RE = /^([ \t]*)([-*+]) +(.*)$/;
 const OL_ITEM_RE = /^([ \t]*)(\d+)\. +(.*)$/;
 const HR_RE = /^ *([-*_] *){3,}$/;

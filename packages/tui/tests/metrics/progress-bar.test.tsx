@@ -58,3 +58,13 @@ describe("ProgressBar", () => {
     expect(raw.split("\n")[0]?.trim()).toBe("");
   });
 });
+
+describe("ProgressBar label for partial progress", () => {
+  it.each([
+    [0.4, "1%"],
+    [99.6, "99%"],
+  ])("labels %s as %s, as the bar shows partial progress", async (percent, label) => {
+    const frame = strip(await renderFrame(<ProgressBar percent={percent} width={10} />));
+    expect(frame.trim().endsWith(label)).toBe(true);
+  });
+});
