@@ -35,7 +35,7 @@
 ## Install
 
 ```sh
-npm i loopzero-tui react@19
+npm i loopzero-tui react@19 ink@7
 ```
 
 Node 22.19 or newer and React 19.2 or newer are required. The package is ESM-only, so set `"type": "module"`. Ink ships as a dependency; do not install it separately.

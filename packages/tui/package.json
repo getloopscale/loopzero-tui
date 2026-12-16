@@ -68,8 +68,9 @@
     "depcruise": "depcruise src tests --config ../../.dependency-cruiser.cjs"
   },
   "peerDependencies": {
-    "loopzero-presenter": ">=0.1.0 <1.0.0",
     "figlet": "^1.7.0",
+    "ink": "^7.1.0",
+    "loopzero-presenter": ">=0.1.0 <1.0.0",
     "lowlight": "^3.0.0",
     "react": "^19.2.0"
   },
@@ -80,7 +81,6 @@
     "cli-truncate": "6.1.0",
     "diff": "^8.0.4",
     "ignore": "^7.0.5",
-    "ink": "^7.1.0",
     "ink-spinner": "^5.0.0",
     "parse-diff": "^0.12.0",
     "react-reconciler": "^0.33.0",
@@ -90,16 +90,17 @@
     "yoga-layout": "3.2.1"
   },
   "devDependencies": {
-    "loopzero-presenter": "^0.1.0",
-    "loopzero-sdk": "^0.1.0",
     "@types/node": "^22.20.0",
     "@types/react": "^19.2.17",
     "@types/react-reconciler": "^0.33.0",
     "@vitest/coverage-v8": "^3.0.0",
     "@xterm/headless": "5.5.0",
     "cli-spinners": "^2.9.2",
+    "ink": "^7.1.0",
     "ink-testing-library": "^4.0.0",
     "knip": "6.32.2",
+    "loopzero-presenter": "^0.1.0",
+    "loopzero-sdk": "^0.1.0",
     "lowlight": "3.3.0",
     "node-pty": "1.1.0",
     "publint": "^0.3.21",

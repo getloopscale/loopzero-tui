@@ -99,14 +99,16 @@ describe("package manifest contract (T0.1)", () => {
     }
   });
 
-  it("package_manifest_declares_react_required_peer_and_ink_as_dependency", () => {
+  it("package_manifest_declares_react_and_ink_as_required_peers", () => {
     // M4 evolves the contract: lowlight joins as an OPTIONAL peer (plan D2);
     // M27: figlet joins as a second OPTIONAL peer (renderFigletArt). The `ai`
     // optional peer was REMOVED with the `./ai-sdk` shim — the root-entry
     // projections are structural (`UIMessageLike`), no `ai` types anywhere.
-    // react stays the only REQUIRED peer.
+    // react and ink are the REQUIRED peers: ink became a peer so an app and these
+    // components share one Ink copy, and with it the stdin, stdout and focus contexts.
     expect(Object.keys(pkg.peerDependencies).sort()).toEqual([
       "figlet",
+      "ink",
       "loopzero-presenter",
       "lowlight",
       "react",
@@ -120,7 +122,8 @@ describe("package manifest contract (T0.1)", () => {
     // ^19.2.0 — mirrors ink7's exact floor (react >=19.2.0, blueprint M10
     // Corner 2); the 0.10.x line remains the ink5/react18 track.
     expect(pkg.peerDependencies.react).toBe("^19.2.0");
-    expect(pkg.dependencies.ink).toMatch(/^\^7/);
+    expect(pkg.peerDependencies.ink).toMatch(/^\^7/);
+    expect(pkg.dependencies).not.toHaveProperty("ink");
   });
 
   it("package_manifest_declares_apache2_license_and_node22_floor", () => {

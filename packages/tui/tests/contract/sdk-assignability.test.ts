@@ -107,7 +107,6 @@ describe("sdk drift tripwire (D3)", () => {
       "cli-truncate",
       "diff",
       "ignore",
-      "ink",
       "ink-spinner",
       "parse-diff",
       "react-reconciler",

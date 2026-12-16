@@ -28,7 +28,7 @@ Target: under 10 minutes.
 ## Install
 
 ```sh
-npm i loopzero-tui react@19
+npm i loopzero-tui react@19 ink@7
 ```
 
 Node ≥ 22, **ESM-only** (set `"type": "module"`). `ink` (v7) ships as a

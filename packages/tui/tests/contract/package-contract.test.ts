@@ -37,6 +37,19 @@ describe("package publish contract (M8 T1.1)", () => {
     expect(engines.node).toBe(">=22.19.0");
   });
 
+  it("takes ink from the app, so the app and its components share one Ink", () => {
+    // Ink keeps stdin, stdout and focus in contexts created per module copy. As a dependency, an app
+    // on another Ink major got a second copy and every component here fell back to its defaults.
+    const manifest = pkg as unknown as {
+      dependencies: Record<string, string>;
+      peerDependencies: Record<string, string>;
+      devDependencies: Record<string, string>;
+    };
+    expect(manifest.dependencies.ink).toBeUndefined();
+    expect(manifest.peerDependencies.ink).toBe("^7.1.0");
+    expect(manifest.devDependencies.ink).toBe("^7.1.0");
+  });
+
   it("publint_reports_zero_errors", { timeout: 60000 }, () => {
     // Throws on non-zero exit — publint --strict IS the oracle.
     const out = execFileSync("pnpm", ["exec", "publint", "--strict"], {

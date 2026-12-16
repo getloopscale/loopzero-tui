@@ -162,7 +162,6 @@ describe("public entry surface (T0.2)", () => {
       "cli-truncate",
       "diff",
       "ignore",
-      "ink",
       "ink-spinner",
       "parse-diff",
       "react-reconciler",
@@ -201,6 +200,7 @@ describe("public entry surface (T0.2)", () => {
     };
     expect(Object.keys(pkg.peerDependencies).sort()).toEqual([
       "figlet",
+      "ink",
       "loopzero-presenter",
       "lowlight",
       "react",
