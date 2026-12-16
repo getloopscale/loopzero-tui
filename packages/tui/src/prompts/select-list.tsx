@@ -33,6 +33,7 @@ export interface SelectListProps extends LayoutMarginProps {
   window?: number;
   /** Blank rows between items (issue #50). Default 0 — the tight menu look. */
   gap?: number;
+  /** Take focus on mount (default true). `false` renders the control inert: no keys, no raw mode. */
   autoFocus?: boolean;
   /**
    * Row the selection starts on. Default 0.
@@ -190,7 +191,8 @@ export function SelectList({
   // The key handler reads and writes this ref, not the render's state: two keys in one chunk (Down
   // then Enter) run before React re-renders, and the second must see what the first did.
   const latest = useRef({ filter, selectionIndex, selected });
-  const { isFocused } = useFocus({ autoFocus });
+  // `autoFocus={false}` renders the prompt inert: no raw mode, no Tab stop, no keys (a gallery).
+  const { isFocused } = useFocus({ autoFocus, isActive: autoFocus });
   const theme = useLoopZeroTheme();
 
   const derive = (state: typeof latest.current) =>

@@ -11,6 +11,9 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - tui: `InkInputProvider` ignores stdin that is not a TTY, so piped input cannot answer a prompt (#9).
 - tui: in the `no-color` theme a failed `ToolCall` shows `✗`, so it stays distinguishable from pending and successful calls (#15).
 - tui: `ProgressBar` labels partial progress with the same rule as its bar, so 0.4% reads 1% and 99.6% reads 99% (#19).
+- tui: `ChoiceRow`, `SelectList` and `FreeTextInput` are inert with `autoFocus={false}`, so a gallery render cannot submit a decision (#4).
+- tui: Esc closes the `ChatComposer` mention menu, so Enter sends the draft as typed (#13).
+- tui: the `ChatComposer` slash menu opens again for a filter dismissed before a submit (#22).
 
 ## [0.2.1] - 2026-12-16
 

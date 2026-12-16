@@ -30,6 +30,7 @@ export interface ChoiceRowProps extends LayoutMarginProps {
   numbered?: boolean;
   /** Blank rows between choices in vertical mode (issue #50). Default 0. */
   gap?: number;
+  /** Take focus on mount (default true). `false` renders the control inert: no keys, no raw mode. */
   autoFocus?: boolean;
 }
 
@@ -48,7 +49,8 @@ export function ChoiceRow({
   // even when a move + Enter arrive in the same tick (rapid input / paste over a
   // real PTY) — reading the state closure alone would commit the pre-move choice.
   const indexRef = useRef(0);
-  const { isFocused } = useFocus({ autoFocus });
+  // `autoFocus={false}` renders the prompt inert: no raw mode, no Tab stop, no keys (a gallery).
+  const { isFocused } = useFocus({ autoFocus, isActive: autoFocus });
   const theme = useLoopZeroTheme();
   const count = choices.length;
 

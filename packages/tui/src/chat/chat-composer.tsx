@@ -233,6 +233,11 @@ function useSlashMenuState(
   const [dismissedFilter, setDismissedFilter] = useState<string | null>(null);
   const probe = deriveSlashMenu(bufferText, commands, selectionIndex, false);
   const dismissed = dismissedFilter !== null && dismissedFilter === probe.filter;
+  // The latch holds only while the filter stays the one dismissed: once the filter moves on (more
+  // typing, a submit that empties the buffer), the same filter typed later opens the menu again.
+  useEffect(() => {
+    if (dismissedFilter !== null && dismissedFilter !== probe.filter) setDismissedFilter(null);
+  }, [dismissedFilter, probe.filter]);
   const menu: SlashMenu = dismissed ? { ...probe, open: false } : probe;
   const completeSelection = (): void => {
     const chosen = menu.matches[menu.clampedIndex];
@@ -276,7 +281,16 @@ function useMentionMenuState(
     return () => controller.abort();
   }, [query, fileSearch]);
 
-  const menu = deriveMentionMenu(text, cursorOffset, candidates, selectionIndex);
+  // Esc closes the menu for the token it was open on; any change to the token reopens it.
+  const tokenKey = token ? `${token.start}:${token.query}` : null;
+  const [dismissedToken, setDismissedToken] = useState<string | null>(null);
+  useEffect(() => {
+    if (dismissedToken !== null && dismissedToken !== tokenKey) setDismissedToken(null);
+  }, [dismissedToken, tokenKey]);
+  const derived = deriveMentionMenu(text, cursorOffset, candidates, selectionIndex);
+  const menu =
+    dismissedToken !== null && dismissedToken === tokenKey ? { ...derived, open: false } : derived;
+  const dismiss = (): void => setDismissedToken(tokenKey);
   const completeSelection = (): void => {
     const chosen = menu.matches[menu.clampedIndex];
     if (chosen && token) {
@@ -284,7 +298,7 @@ function useMentionMenuState(
       setSelectionIndex(0);
     }
   };
-  return { menu, setSelectionIndex, completeSelection };
+  return { menu, setSelectionIndex, completeSelection, dismiss };
 }
 
 export function ChatComposer({
@@ -381,8 +395,7 @@ export function ChatComposer({
   };
 
   // M21: the `@`-mention menu keys. Same shape as the slash menu (↑↓ select,
-  // Tab/Enter complete, Esc closes) but no dismissal latch — moving off the
-  // `@`-token closes it naturally. Takes priority when its token is active
+  // Tab/Enter complete, Esc closes until the token changes). Takes priority when its token is active
   // (ADR-C2). Returns true when consumed.
   const handleMentionKey = (input: string, key: ComposerKey): boolean => {
     if (!mention.menu.open) {
@@ -400,6 +413,12 @@ export function ChatComposer({
     }
     if (key.tab || (key.return && !isNewlineChord(input, key, multiLine))) {
       mention.completeSelection();
+      return true;
+    }
+    if (key.escape) {
+      mention.dismiss();
+      // Same as the slash menu: Ink blurred on this ESC, and dismissing must not cost focus.
+      focus(focusId);
       return true;
     }
     return false;

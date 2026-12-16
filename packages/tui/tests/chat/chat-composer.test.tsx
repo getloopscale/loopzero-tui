@@ -1360,3 +1360,33 @@ describe("settle (B-057)", () => {
     expect(call).toBeGreaterThanOrEqual(4);
   });
 });
+
+describe("ChatComposer menus after Esc and submit", () => {
+  const search = async (query: string): Promise<string[]> =>
+    ["src/foo.ts", "foo.md"].filter((p) => p.includes(query));
+
+  it("esc_closes_the_mention_menu_and_enter_sends_the_draft_as_typed", async () => {
+    const submitted: string[] = [];
+    const instance = await mount(
+      <ChatComposer onSubmit={(t) => submitted.push(t)} fileSearch={search} />,
+    );
+    await type(instance, ["@", "f", "o"]);
+    await waitForFrame(instance, "src/foo.ts");
+    await type(instance, [ESC]);
+    await waitForFrame(instance, "foo.md", false);
+    await type(instance, [ENTER]);
+    expect(submitted).toEqual(["@fo"]);
+    instance.unmount();
+  });
+
+  it("reopens_the_slash_menu_for_a_filter_dismissed_before_a_submit", async () => {
+    const instance = await mount(<ChatComposer onSubmit={() => {}} commands={COMMANDS} />);
+    await type(instance, ["/", "h", "e"]);
+    await waitForFrame(instance, "show help");
+    await type(instance, [ESC, ENTER]);
+    await waitForFrame(instance, "/he", false);
+    await type(instance, ["/", "h", "e"]);
+    await waitForFrame(instance, "show help");
+    instance.unmount();
+  });
+});

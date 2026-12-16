@@ -66,7 +66,8 @@ export function FreeTextInput({
   ...margin
 }: FreeTextInputProps) {
   const [state, dispatch] = useReducer(textBufferReducer, initialTextBuffer);
-  const { isFocused } = useFocus({ autoFocus });
+  // `autoFocus={false}` renders the prompt inert: no raw mode, no Tab stop, no keys (a gallery).
+  const { isFocused } = useFocus({ autoFocus, isActive: autoFocus });
 
   // Esc-cancel via the M20 priority arbiter: once the input has been focused, a
   // subsequent blur can only be an Esc (nothing else is focusable while this is
