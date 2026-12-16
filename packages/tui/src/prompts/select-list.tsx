@@ -1,5 +1,5 @@
 import { Box, Text } from "ink";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import type { LayoutMarginProps } from "../layout/layout-props.js";
 import { useFocus } from "../renderer/hooks/use-focus.js";
@@ -11,6 +11,7 @@ import {
   deriveSelectList,
   type SelectListItem,
 } from "./select-list-model.js";
+import { keysOfTypedRun } from "./typed-run.js";
 
 // M22 SelectList (plan m22-interaction-primitives T1.1, ADR A3): a windowed
 // list with prefix|fuzzy filter, single OR multi-select, over the shared pure
@@ -186,67 +187,70 @@ export function SelectList({
   const [filter, setFilter] = useState("");
   const [selectionIndex, setSelectionIndex] = useState(initialSelectionIndex);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  // The key handler reads and writes this ref, not the render's state: two keys in one chunk (Down
+  // then Enter) run before React re-renders, and the second must see what the first did.
+  const latest = useRef({ filter, selectionIndex, selected });
   const { isFocused } = useFocus({ autoFocus });
   const theme = useLoopZeroTheme();
 
-  const view = deriveSelectList({
-    items,
-    filter,
-    selectionIndex,
-    window,
-    fuzzy,
-    selected,
-  });
+  const derive = (state: typeof latest.current) =>
+    deriveSelectList({ items, ...state, window, fuzzy });
+  const view = derive({ filter, selectionIndex, selected });
   const count = view.matches.length;
 
-  const submit = (): void => {
-    const values = multi
-      ? [...selected]
-      : count > 0
-        ? [view.matches[view.clampedIndex]!.value]
-        : [];
-    onSubmit(values);
+  const update = (next: Partial<typeof latest.current>): void => {
+    latest.current = { ...latest.current, ...next };
+    if (next.filter !== undefined) setFilter(next.filter);
+    if (next.selectionIndex !== undefined) setSelectionIndex(next.selectionIndex);
+    if (next.selected !== undefined) setSelected(next.selected);
   };
-  const toggleCurrent = (): void => {
-    if (count === 0) return;
-    const value = view.matches[view.clampedIndex]!.value;
-    const next = new Set(selected);
-    if (next.has(value)) {
-      next.delete(value);
-    } else {
-      next.add(value);
+
+  const handleKey = (input: string, key: Parameters<typeof resolveSelectAction>[1]): void => {
+    const state = latest.current;
+    const current = derive(state);
+    const total = current.matches.length;
+    switch (resolveSelectAction(input, key, multi)) {
+      case "up":
+        if (total > 0) update({ selectionIndex: (current.clampedIndex - 1 + total) % total });
+        break;
+      case "down":
+        if (total > 0) update({ selectionIndex: (current.clampedIndex + 1) % total });
+        break;
+      case "submit":
+        onSubmit(
+          multi
+            ? [...state.selected]
+            : total > 0
+              ? [current.matches[current.clampedIndex]!.value]
+              : [],
+        );
+        break;
+      case "toggle": {
+        if (total === 0) break;
+        const value = current.matches[current.clampedIndex]!.value;
+        const next = new Set(state.selected);
+        if (next.has(value)) {
+          next.delete(value);
+        } else {
+          next.add(value);
+        }
+        update({ selected: next });
+        break;
+      }
+      case "backspace":
+        update({ filter: state.filter.slice(0, -1), selectionIndex: 0 });
+        break;
+      case "insert":
+        update({ filter: state.filter + input, selectionIndex: 0 });
+        break;
+      default:
+        break;
     }
-    setSelected(next);
-  };
-  const editFilter = (edit: (f: string) => string): void => {
-    setFilter(edit);
-    setSelectionIndex(0);
   };
 
   useInput(
-    (input, key) => {
-      switch (resolveSelectAction(input, key, multi)) {
-        case "up":
-          if (count > 0) setSelectionIndex((view.clampedIndex - 1 + count) % count);
-          break;
-        case "down":
-          if (count > 0) setSelectionIndex((view.clampedIndex + 1) % count);
-          break;
-        case "submit":
-          submit();
-          break;
-        case "toggle":
-          toggleCurrent();
-          break;
-        case "backspace":
-          editFilter((f) => f.slice(0, -1));
-          break;
-        case "insert":
-          editFilter((f) => f + input);
-          break;
-        default:
-          break;
-      }
+    (rawInput, rawKey) => {
+      for (const { input, key } of keysOfTypedRun(rawInput, rawKey)) handleKey(input, key);
     },
     { isActive: isFocused },
   );

@@ -289,14 +289,16 @@ export function parseInlineSegments(text: string, inherited: InlineStyles = {}):
   };
 
   let lastIndex = 0;
-  INLINE_RE.lastIndex = 0;
+  // One RegExp per call: the recursion in `nested` runs this function again before the outer loop
+  // reads `lastIndex`, and a shared global RegExp would hand the outer loop the inner position.
+  const inlineRe = new RegExp(INLINE_RE.source, "g");
   let match: RegExpExecArray | null;
   // The assignment-in-condition IS the documented idiom for a global RegExp: `exec` advances
   // `lastIndex`, so the call and the null test have to be the same expression.
   // biome-ignore lint/suspicious/noAssignInExpressions: canonical global-RegExp exec loop.
-  while ((match = INLINE_RE.exec(text)) !== null) {
+  while ((match = inlineRe.exec(text)) !== null) {
     literal(text.slice(lastIndex, match.index));
-    lastIndex = INLINE_RE.lastIndex;
+    lastIndex = inlineRe.lastIndex;
     dispatchInlineMatch(match, text, lastIndex, { nested, literal, plain });
   }
   literal(text.slice(lastIndex));

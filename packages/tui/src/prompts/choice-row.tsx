@@ -6,6 +6,7 @@ import type { LayoutMarginProps } from "../layout/layout-props.js";
 import { useFocus } from "../renderer/hooks/use-focus.js";
 import { useInput } from "../renderer/input/use-input.js";
 import { useLoopZeroTheme } from "../theme/theme.js";
+import { keysOfTypedRun } from "./typed-run.js";
 
 // M23 ChoiceRow (plan m23-agent-decision-surfaces T1.1, ADR D4): a horizontal
 // fixed choice bar — the spine of ApprovalPrompt and PlanApproval. Distinct from
@@ -63,17 +64,24 @@ export function ChoiceRow({
   }, [count, index]);
 
   useInput(
-    (input, key) => {
-      const action = resolveChoiceKey(input, key as unknown as ChoiceKey, count, indexRef.current);
-      if (!action) return;
-      if (action.type === "move") {
-        indexRef.current = action.index;
-        setIndex(action.index);
-      } else if (action.type === "commit") {
-        const choice = choices[indexRef.current];
-        if (choice) onCommit(choice.value);
-      } else {
-        onCancel?.();
+    (rawInput, rawKey) => {
+      for (const { input, key } of keysOfTypedRun(rawInput, rawKey)) {
+        const action = resolveChoiceKey(
+          input,
+          key as unknown as ChoiceKey,
+          count,
+          indexRef.current,
+        );
+        if (!action) continue;
+        if (action.type === "move") {
+          indexRef.current = action.index;
+          setIndex(action.index);
+        } else if (action.type === "commit") {
+          const choice = choices[indexRef.current];
+          if (choice) onCommit(choice.value);
+        } else {
+          onCancel?.();
+        }
       }
     },
     { isActive: isFocused },

@@ -439,7 +439,9 @@ export function ChatComposer({
     if (text.length === 0) {
       return;
     }
-    const command = onShellCommand ? parseShellCommand(text) : null;
+    // Decide on the buffer as shown, not on the trimmed text: a buffer that opens with a space
+    // never showed the shell prompt, so Enter must not run it as a command.
+    const command = shellMode ? parseShellCommand(buffer.text) : null;
     if (command !== null) {
       if (command.length > 0) {
         onShellCommand!(command);

@@ -216,3 +216,16 @@ describe("markdown-model tables (M25 T1.1)", () => {
     expect(table.rows[0]).toEqual(["x", "y", ""]); // 3rd cell padded empty
   });
 });
+
+describe("a styled span whose content holds another marker", () => {
+  it("renders bold text with an underscore once", () => {
+    expect(parseInlineSegments("**user_id**")).toEqual([
+      { text: "user_id", styles: { bold: true } },
+    ]);
+  });
+
+  it("keeps the text after the span", () => {
+    const segs = parseInlineSegments("see **a_b** and _c_");
+    expect(segs.map((s) => s.text).join("")).toBe("see a_b and c");
+  });
+});

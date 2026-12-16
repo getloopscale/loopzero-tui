@@ -1078,6 +1078,18 @@ describe("ChatComposer bang mode (! quick command)", () => {
     instance.unmount();
   });
 
+  it("sends_a_bang_after_leading_space_as_a_message", async () => {
+    const onSubmit = vi.fn();
+    const onShellCommand = vi.fn();
+    const instance = await mount(
+      <ChatComposer onSubmit={onSubmit} onShellCommand={onShellCommand} />,
+    );
+    await type(instance, [" ", "!", "l", "s", ENTER]);
+    expect(onShellCommand).not.toHaveBeenCalled();
+    expect(onSubmit).toHaveBeenCalledWith("!ls");
+    instance.unmount();
+  });
+
   it("shows_a_shell_mode_hint_while_bang_prefixed", async () => {
     const instance = await mount(<ChatComposer onSubmit={() => {}} onShellCommand={() => {}} />);
     await type(instance, ["!"]);

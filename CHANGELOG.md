@@ -5,6 +5,12 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+### Fixed
+
+- tui: `ChoiceRow` and `SelectList` act on every key of a stdin chunk in order, so a digit or Down followed by Enter in one chunk commits the choice it moved to (#7).
+- tui: `MarkdownText` renders a bold span holding an underscore, such as `**user_id**`, instead of running out of memory (#12).
+- tui: `ChatComposer` runs `onShellCommand` only when the buffer starts with `!`, so ` !ls` is sent as a message (#21).
+
 ## [0.2.0] - 2026-12-16
 
 ### Changed
