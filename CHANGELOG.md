@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed
 
 - tui: the oldest supported Node is 22.19. It was 22.12.
