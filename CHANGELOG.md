@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Changed
 
 - tui: `ink` is a peer dependency (`^7.1.0`), so an app and its components share one Ink; install it with `npm i loopzero-tui react@19 ink@7` (#24).
