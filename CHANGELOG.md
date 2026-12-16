@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
 ### Fixed
 
 - tui: `ChoiceRow` and `SelectList` act on every key of a stdin chunk in order, so a digit or Down followed by Enter in one chunk commits the choice it moved to (#7).
