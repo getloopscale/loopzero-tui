@@ -5,6 +5,8 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
 ### Added
 
 - tui: `Terminal` has an optional `isTTY`; `ProcessTerminal` reads it from `process.stdout` (#20).
