@@ -1,6 +1,7 @@
 import { Box, useFocus, useFocusManager, useInput } from "ink";
 import { useEffect, useId, useReducer, useRef, useState } from "react";
 import type { LayoutMarginProps } from "../layout/layout-props.js";
+import { useOverlay } from "../renderer/hooks/use-overlay.js";
 import type { Key } from "../renderer/input/key.js";
 import { searchFiles } from "../search/file-search.js";
 import { isMonochrome, useLoopZeroTheme } from "../theme/theme.js";
@@ -177,9 +178,11 @@ export function isAltReturn(key: ComposerKey): boolean {
  * submit gate is derived from THIS predicate, never re-encoded.
  */
 export function isNewlineChord(input: string, key: ComposerKey, multiLine: boolean): boolean {
-  // Ctrl+J arrives as a literal linefeed with key.return === false; Alt+Enter
-  // (portable) and Shift+Enter (kitty only) both arrive as key.return.
-  return multiLine && (input === "\n" || isAltReturn(key) || isShiftReturn(key));
+  // Ctrl+J arrives as a literal linefeed with key.return === false, or, under the Kitty keyboard
+  // protocol, as "j" with ctrl; Alt+Enter (portable) and Shift+Enter (kitty only) both arrive as
+  // key.return.
+  const ctrlJ = input === "\n" || (key.ctrl && input === "j");
+  return multiLine && (ctrlJ || isAltReturn(key) || isShiftReturn(key));
 }
 
 function newlineAction(
@@ -340,6 +343,7 @@ export function ChatComposer({
   }, [buffer.text]);
   const focusId = useId();
   const { isFocused } = useFocus({ autoFocus, id: focusId });
+  const overlayDepth = useOverlay().depth;
   const { focus } = useFocusManager();
   const theme = useLoopZeroTheme();
   const { menu, setSelectionIndex, setDismissedFilter, completeSelection } = useSlashMenuState(
@@ -542,7 +546,10 @@ export function ChatComposer({
       }
       handleBufferKey(input, composerKey);
     },
-    { isActive: isFocused },
+    // An open overlay (a Pager, a decision prompt) owns the keyboard: the draft underneath must not
+    // take its keys. The overlay blurs LoopZero's focus manager, but this composer listens through
+    // Ink's, so it checks the overlay depth itself.
+    { isActive: isFocused && overlayDepth === 0 },
   );
 
   return (

@@ -14,6 +14,8 @@ versioning: [Semantic Versioning](https://semver.org/lang/pt-BR/).
 - tui: `ChoiceRow`, `SelectList` and `FreeTextInput` are inert with `autoFocus={false}`, so a gallery render cannot submit a decision (#4).
 - tui: Esc closes the `ChatComposer` mention menu, so Enter sends the draft as typed (#13).
 - tui: the `ChatComposer` slash menu opens again for a filter dismissed before a submit (#22).
+- tui: `ChatComposer` inserts a newline for Ctrl+J sent through the Kitty keyboard protocol (#11).
+- tui: `ChatComposer` takes no keys while an overlay is open, so a `Pager` on top no longer types into the draft (#16).
 
 ## [0.2.1] - 2026-12-16
 

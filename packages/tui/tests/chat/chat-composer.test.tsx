@@ -1390,3 +1390,25 @@ describe("ChatComposer menus after Esc and submit", () => {
     instance.unmount();
   });
 });
+
+describe("ChatComposer Ctrl+J under the Kitty keyboard protocol", () => {
+  it("reads ctrl with j as a newline chord, as terminals with Kitty keys send it", () => {
+    const key = {
+      upArrow: false,
+      downArrow: false,
+      leftArrow: false,
+      rightArrow: false,
+      return: false,
+      escape: false,
+      ctrl: true,
+      shift: false,
+      tab: false,
+      backspace: false,
+      delete: false,
+      meta: false,
+    };
+    expect(isNewlineChord("j", key, true)).toBe(true);
+    expect(isNewlineChord("j", { ...key, ctrl: false }, true)).toBe(false);
+    expect(isNewlineChord("j", key, false)).toBe(false);
+  });
+});
