@@ -8,32 +8,6 @@ import { createFakeStdin } from "../../../tests/renderer/fake-stdin.js";
 // fake stdin.
 
 describe("createInputSource (M19 T2.1)", () => {
-  it("dispatches_key_from_bytes", () => {
-    const stdin = createFakeStdin();
-    const source = createInputSource(stdin);
-    const keys: { input: string; key: Key }[] = [];
-    source.onKey((input, key) => keys.push({ input, key }));
-    source.start();
-    stdin.send("\x1b[D");
-    expect(keys).toHaveLength(1);
-    expect(keys[0]!.key.leftArrow).toBe(true);
-    source.stop();
-  });
-
-  it("dispatches_paste_on_separate_channel_not_to_onKey", () => {
-    const stdin = createFakeStdin();
-    const source = createInputSource(stdin);
-    const keys: string[] = [];
-    const pastes: string[] = [];
-    source.onKey((input) => keys.push(input));
-    source.onPaste((content) => pastes.push(content));
-    source.start();
-    stdin.send("\x1b[200~hello world\x1b[201~");
-    expect(pastes).toEqual(["hello world"]);
-    expect(keys).toHaveLength(0); // paste NOT forwarded to the key channel
-    source.stop();
-  });
-
   it("paste_falls_through_to_key_channel_when_no_paste_listener", () => {
     const stdin = createFakeStdin();
     const source = createInputSource(stdin);

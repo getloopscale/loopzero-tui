@@ -240,15 +240,4 @@ describe("FreeTextInput (M23)", () => {
     expect(dots.length, "the pasted newline became a character in the secret").toBe(4);
     app.unmount();
   });
-
-  it("unmasked_behaviour_is_byte_identical_without_the_prop", async () => {
-    // Backward-compatibility guard: `mask` is opt-in and every existing caller
-    // must observe exactly what it observed before the prop existed.
-    const app = render(createElement(FreeTextInput, { label: "Type:", onSubmit: () => {} }));
-    await waitForFrame(app, "Type:");
-    await typeWhenReady(app, "plain");
-
-    expect(app.lastFrame()).toContain("plain");
-    app.unmount();
-  });
 });

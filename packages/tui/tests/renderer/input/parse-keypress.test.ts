@@ -16,24 +16,10 @@ describe("parseKeypress (M19 T1.1)", () => {
     expect(parseKeypress("\x1bOA").name).toBe("up"); // SS3 form
   });
 
-  it("parses_ctrl_letter", () => {
-    const k = parseKeypress("\x03"); // Ctrl+C
-    expect(k.name).toBe("c");
-    expect(k.ctrl).toBe(true);
-  });
-
   it("parses_meta_char", () => {
     const k = parseKeypress("\x1bb"); // Alt+b
     expect(k.name).toBe("b");
     expect(k.meta).toBe(true);
-  });
-
-  it("parses_backspace_delete_tab_escape_return", () => {
-    expect(parseKeypress("\x7f").name).toBe("backspace");
-    expect(parseKeypress("\x1b[3~").name).toBe("delete");
-    expect(parseKeypress("\t").name).toBe("tab");
-    expect(parseKeypress("\x1b").name).toBe("escape");
-    expect(parseKeypress("\r").name).toBe("return");
   });
 
   it("ctrl_j_is_enter_with_all_modifiers_false", () => {

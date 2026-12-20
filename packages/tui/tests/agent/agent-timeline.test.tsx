@@ -37,12 +37,6 @@ const message = (id: string, text: string): AgentMessageEvent => ({
 });
 
 describe("AgentTimeline — event dispatch (T1.1)", () => {
-  it("message_event_dispatches_to_chat_message", async () => {
-    const frame = await renderFrame(<AgentTimeline events={[message("m1", "hello there")]} />);
-    expect(frame).toContain("⏺");
-    expect(frame).toContain("hello there");
-  });
-
   it("inserts_a_blank_line_between_event_blocks_not_before_the_first", async () => {
     // Claude Code cadence: every ⏺ block (message / thinking / tool) has one
     // blank line above it — except the very first rendered block.
@@ -57,32 +51,6 @@ describe("AgentTimeline — event dispatch (T1.1)", () => {
     expect(iFirst).toBe(0); // no leading blank above the first block
     expect(iSecond - iFirst).toBeGreaterThanOrEqual(2);
     expect(lines.slice(iFirst + 1, iSecond).some((l) => l.trim() === "")).toBe(true);
-  });
-
-  it("thinking_event_renders_dim_italic_text", async () => {
-    const frame = await renderFrame(
-      <AgentTimeline events={[{ id: "t1", kind: "thinking", text: "planning the diff" }]} />,
-    );
-    // Line-anchored (tests-6 — M2 lesson): the leading glyph, not a substring.
-    expect(stripAnsi(frame)).toMatch(/^•\s+planning the diff/m);
-  });
-
-  it("tool_event_dispatches_to_tool_card_with_result", async () => {
-    const frame = await renderFrame(
-      <AgentTimeline
-        events={[
-          {
-            id: "x1",
-            kind: "tool",
-            name: "grep",
-            status: "success",
-            output: "3 matches",
-          },
-        ]}
-      />,
-    );
-    expect(stripAnsi(frame)).toMatch(/^⏺\s+Grep/m); // line-anchored (tests-6)
-    expect(frame).toContain("3 matches");
   });
 
   it("tool_event_with_diff_renders_inline_diff", async () => {

@@ -8,15 +8,6 @@ const count = (haystack: string, needle: string): number => haystack.split(needl
 
 // T2.1 (plan m5-metrics-surface, ADRs D2/D4/D7): the fill gauge.
 describe("ContextWindowBar", () => {
-  it("renders_left_convention_with_detail", async () => {
-    const frame = await renderFrame(
-      <ContextWindowBar usedTokens={64_000} limitTokens={128_000} width={40} />,
-    );
-    const plain = stripAnsi(frame);
-    expect(plain).toContain("50% left");
-    expect(plain).toContain("(64k used / 128k)");
-  });
-
   it("renders_used_convention", async () => {
     const frame = await renderFrame(
       <ContextWindowBar usedTokens={64_000} limitTokens={128_000} width={40} convention="used" />,

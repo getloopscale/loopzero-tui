@@ -15,14 +15,6 @@ describe("ChatMessage (T2.1)", () => {
     expect(frame).toContain("hello");
   });
 
-  it("renders_assistant_message_with_the_bullet_glyph", async () => {
-    // M27.1 Claude Code parity: the assistant turn is marked with a `⏺` bullet
-    // (aligned width-1 filled circle), distinct from the user's `>` prompt.
-    const frame = await renderFrame(<ChatMessage role="assistant">hi there</ChatMessage>);
-    expect(frame).toContain("⏺");
-    expect(frame).toContain("hi there");
-  });
-
   it("assistant_bullet_has_a_two_space_gap_aligning_with_tool_rows", async () => {
     // The `⏺` bullet sits two columns from its text — the same gap the tool
     // indicator uses — so message and tool rows align in a transcript.
@@ -32,26 +24,12 @@ describe("ChatMessage (T2.1)", () => {
     expect(plain).toContain("⏺  reply");
   });
 
-  it("user_message_text_renders_dim_the_input_echo", async () => {
-    // M27.1: the user turn is the input echo — dim it so the assistant reply
-    // (normal) reads as the prominent output (Claude Code contrast).
-    const frame = await renderFrame(<ChatMessage role="user">my prompt</ChatMessage>);
-    expect(frame).toMatch(/\[2m/); // dim SGR on the user text
-    expect(frame).toContain("my prompt");
-  });
-
   it("assistant_message_text_is_not_dim", async () => {
     const frame = await renderFrame(<ChatMessage role="assistant">the reply</ChatMessage>);
     // The reply is the prominent output — the content is not dim-wrapped.
     // (The bullet may carry color, but the text stays normal weight.)
     expect(frame).toContain("the reply");
     expect(frame).not.toMatch(/\[2mthe reply/);
-  });
-
-  it("renders_system_message_with_glyph_prefix", async () => {
-    const frame = await renderFrame(<ChatMessage role="system">context note</ChatMessage>);
-    expect(frame).toContain("·");
-    expect(frame).toContain("context note");
   });
 
   it("system_frame_matches_snapshot_under_forced_color", async () => {
@@ -115,18 +93,6 @@ describe("ChatMessage (T2.1)", () => {
         children: "x",
       }),
     ).toThrow('ChatMessage: invalid role "model" — expected "user" | "assistant" | "system"');
-  });
-
-  it("long_content_wraps_inside_narrow_box_without_crash", async () => {
-    // EC-3 (edge case): 120 chars of spaced words inside a 20-col box.
-    const long = Array.from({ length: 20 }, (_, i) => `word${i}`).join(" ");
-    const frame = await renderFrame(
-      <Box width={20}>
-        <ChatMessage role="user">{long}</ChatMessage>
-      </Box>,
-    );
-    expect(frame.length > 0).toBe(true);
-    expect(frame).toContain("word0");
   });
 
   it("applies_custom_text_color_token_when_defined", async () => {

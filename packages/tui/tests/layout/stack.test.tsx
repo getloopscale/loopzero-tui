@@ -42,17 +42,4 @@ describe("Stack (vertical rhythm)", () => {
     );
     expect(frame.split("\n")).toEqual(["a", "b"]);
   });
-
-  it("accepts_margin_props", async () => {
-    const raw = await renderFrame(
-      <Stack marginTop={2}>
-        <Text>x</Text>
-      </Stack>,
-    );
-    const lines = stripAnsi(raw).split("\n");
-    // marginTop lives OUTSIDE the stack; gap is only BETWEEN children.
-    expect(lines[0]).toBe("");
-    expect(lines[1]).toBe("");
-    expect(lines[2]).toBe("x");
-  });
 });

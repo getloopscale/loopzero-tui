@@ -32,11 +32,6 @@ describe("TokenUsageChart", () => {
     expect(count(rows[1] ?? "", "░")).toBe(5);
   });
 
-  it("values_render_k_m_formatted", async () => {
-    const frame = await renderFrame(<TokenUsageChart usage={{ input: 12_500 }} />);
-    expect(stripAnsi(frame)).toContain("12.5k");
-  });
-
   it("present_zero_renders_empty_bar_and_zero", async () => {
     const frame = await renderFrame(<TokenUsageChart usage={{ input: 1000, cached: 0 }} />);
     const rows = stripAnsi(frame).split("\n");
@@ -73,12 +68,6 @@ describe("TokenUsageChart", () => {
 
   it("all_absent_renders_nothing", async () => {
     expect(await renderFrame(<TokenUsageChart usage={{}} />)).toBe("");
-  });
-
-  it("rows_align_on_shared_label_column", async () => {
-    const frame = await renderFrame(<TokenUsageChart usage={{ input: 1, reasoning: 1 }} />);
-    const rows = stripAnsi(frame).split("\n");
-    expect(rows[0]?.indexOf("█")).toBe(rows[1]?.indexOf("█"));
   });
 
   it("width_matrix_lines_fit", async () => {

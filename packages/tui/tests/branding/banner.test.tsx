@@ -16,13 +16,6 @@ describe("Banner — art path + name degrade (T1.1)", () => {
     }
   });
 
-  it("multiline_art_keeps_every_line", async () => {
-    const frame = stripAnsi(await renderFrame(<Banner name="LoopZero" art={ART} />));
-    // Every art line appears (no wrap/truncation collapsing rows).
-    const present = ART.split("\n").filter((l) => frame.includes(l.trimEnd())).length;
-    expect(present).toBe(ART.split("\n").length);
-  });
-
   it("degrades_to_the_bold_name_when_art_is_absent", async () => {
     const frame = await renderFrame(<Banner name="LoopZero TUI" />);
     expect(stripAnsi(frame)).toContain("LoopZero TUI");

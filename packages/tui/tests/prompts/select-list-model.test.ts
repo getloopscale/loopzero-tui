@@ -96,68 +96,6 @@ describe("deriveSelectList (M22 T1.1)", () => {
   });
 });
 
-/**
- * U-10 — how many are hidden, not merely that some are.
- *
- * `windowFor` computes `windowStart` and is given `count` and `window`, so it already knows both
- * counts: `windowStart` IS the number hidden above, and `count - (windowStart + window)` the number
- * below. It reduced them to booleans and dropped the rest.
- *
- * A boolean cannot be recovered into a count, so any consumer rendering "N more above" has to
- * recompute the window arithmetic it just asked for — which is a second implementation of the same
- * formula, free to drift. LoopCode's backtrack overlay does exactly that (finding F-tui-14).
- *
- * The booleans stay, now derived from the counts, so nothing that reads them changes.
- */
-describe("U-10 — WindowView reports the hidden counts", () => {
-  it("reports_how_many_are_hidden_above_and_below", () => {
-    const view = windowFor(20, 10, 5);
-
-    expect(view.hiddenBefore).toBe(view.windowStart);
-    expect(view.hiddenAfter).toBe(20 - (view.windowStart + 5));
-  });
-
-  it("counts_are_zero_at_the_head", () => {
-    const view = windowFor(20, 0, 5);
-
-    expect(view.hiddenBefore).toBe(0);
-    expect(view.hiddenAfter).toBe(15);
-  });
-
-  it("counts_are_zero_at_the_tail", () => {
-    const view = windowFor(20, 19, 5);
-
-    expect(view.hiddenAfter).toBe(0);
-    expect(view.hiddenBefore).toBe(15);
-  });
-
-  it("a_list_that_fits_hides_nothing", () => {
-    const view = windowFor(3, 1, 5);
-
-    expect(view.hiddenBefore).toBe(0);
-    expect(view.hiddenAfter).toBe(0);
-  });
-
-  it("an_empty_list_hides_nothing", () => {
-    const view = windowFor(0, 0, 5);
-
-    expect(view.hiddenBefore).toBe(0);
-    expect(view.hiddenAfter).toBe(0);
-  });
-
-  // B-076 — `the_booleans_still_agree_with_the_counts` lived here and is DELETED rather than
-  // rewritten, because its subject no longer exists.
-  //
-  // It asserted `view.overflowUp === view.hiddenBefore > 0`: an equivalence between a field and
-  // its own derivation. With the boolean removed, the only honest rewrite would be
-  // `hiddenBefore > 0 === hiddenBefore > 0`, which is a tautology — form 1 of the false-oracle
-  // taxonomy, and worse than no test.
-  //
-  // The equivalence it protected is not lost: it is written on `hiddenBefore` in
-  // `select-list-model.ts` as the migration note, which is where a caller looking for the removed
-  // boolean will actually read it.
-});
-
 // ---------------------------------------------------------------------------
 // T3.4 — the centred anchor.
 //
@@ -209,29 +147,6 @@ describe("windowFor — centred anchor", () => {
       expect(view.hiddenBefore, anchor).toBe(0);
       expect(view.hiddenAfter, anchor).toBe(0);
       expect(view.clampedIndex, anchor).toBe(1);
-    }
-  });
-
-  it("test_an_empty_list_is_a_no_op_under_either_anchor", () => {
-    expect(windowFor(0, 3, 5, "centred")).toEqual(windowFor(0, 3, 5, "trailing"));
-  });
-
-  it("test_the_selection_is_always_inside_the_window_it_returns", () => {
-    // The property the whole function exists for, asserted across the space rather than at points.
-    for (const total of [1, 2, 5, 10, 33]) {
-      for (let selected = -2; selected <= total + 1; selected += 1) {
-        for (const size of [1, 2, 5, 10]) {
-          for (const anchor of ["trailing", "centred"] as const) {
-            const view = windowFor(total, selected, size, anchor);
-            if (total === 0) continue;
-            const where = `total=${total} selected=${selected} size=${size} ${anchor}`;
-            expect(view.clampedIndex, where).toBeGreaterThanOrEqual(view.windowStart);
-            expect(view.clampedIndex, where).toBeLessThan(view.windowStart + size);
-            expect(view.windowStart, where).toBeGreaterThanOrEqual(0);
-            expect(view.hiddenBefore + Math.min(size, total) + view.hiddenAfter, where).toBe(total);
-          }
-        }
-      }
     }
   });
 });

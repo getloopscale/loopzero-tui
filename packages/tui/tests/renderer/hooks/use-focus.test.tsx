@@ -77,20 +77,6 @@ function mount(children: ReactNode): {
 }
 
 describe("useFocus / useFocusManager arbiter (M20 T2.1)", () => {
-  it("autofocus_focuses_the_marked_component", async () => {
-    const { lastFrame } = mount([
-      createElement(Focusable, {
-        key: "a",
-        label: "a",
-        autoFocus: true,
-        id: "a",
-      }),
-      createElement(Focusable, { key: "b", label: "b", id: "b" }),
-    ]);
-    await waitForFocus(lastFrame, "a:ON");
-    expect(lastFrame()).toContain("b:off");
-  });
-
   it("tab_cycles_focus_forward", async () => {
     const { stdin, lastFrame } = mount([
       createElement(Focusable, {

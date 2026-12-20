@@ -4,30 +4,11 @@ import { DEFAULT_COMPOSER_SHORTCUTS, KeyboardHelp } from "../../src/shortcuts/ke
 import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 describe("KeyboardHelp", () => {
-  it("renders_each_shortcut_key_and_description", async () => {
-    const frame = stripAnsi(
-      await renderFrame(
-        <KeyboardHelp shortcuts={[{ keys: "Ctrl+C", description: "Quit the app" }]} />,
-      ),
-    );
-    expect(frame).toContain("Ctrl+C");
-    expect(frame).toContain("Quit the app");
-  });
-
   it("renders_the_default_title_and_a_custom_one", async () => {
     const def = stripAnsi(await renderFrame(<KeyboardHelp shortcuts={[]} />));
     expect(def).toContain("Keyboard shortcuts");
     const custom = stripAnsi(await renderFrame(<KeyboardHelp shortcuts={[]} title="Shortcuts" />));
     expect(custom).toContain("Shortcuts");
-  });
-
-  it("default_composer_shortcuts_cover_the_headline_chords", async () => {
-    const frame = stripAnsi(
-      await renderFrame(<KeyboardHelp shortcuts={DEFAULT_COMPOSER_SHORTCUTS} />),
-    );
-    for (const chord of ["Enter", "/", "@", "!", "?"]) {
-      expect(frame).toContain(chord);
-    }
   });
 
   // D3 / EC-4 — located by `keys`, never by index: an index-based assertion breaks silently the

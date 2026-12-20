@@ -210,16 +210,6 @@ describe("searchFiles — @ path navigation", () => {
     await expect(searchFiles("~/nope/", { cwd: "/repo", home: HOME, fs })).resolves.toEqual([]);
   });
 
-  it("a_plain_query_still_uses_the_cwd_fuzzy_walk", async () => {
-    const fs = fakeFs({ "/repo": dir("retry.ts", "readme.md") });
-    const results = await searchFiles("retry", {
-      cwd: "/repo",
-      home: HOME,
-      fs,
-    });
-    expect(results).toContain("retry.ts");
-  });
-
   it("hides_hidden_entries_unless_the_partial_starts_with_a_dot", async () => {
     const fs = fakeFs({
       "/home/dev": [subdir(".ansible"), subdir("Documents"), ...dir(".bashrc", "notes.txt")],

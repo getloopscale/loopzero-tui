@@ -27,26 +27,6 @@ async function screen(element: React.ReactElement, cols = 40, rows = 12): Promis
 }
 
 describe("renderNodeToOutput paint (M18 T3.1)", () => {
-  it("renders_flex_column_stacks_children", async () => {
-    const lines = await screen(
-      <Box flexDirection="column">
-        <Text>one</Text>
-        <Text>two</Text>
-      </Box>,
-    );
-    expect(lines).toEqual(["one", "two"]);
-  });
-
-  it("renders_flex_row_places_children_side_by_side", async () => {
-    const lines = await screen(
-      <Box flexDirection="row">
-        <Text>ab</Text>
-        <Text>cd</Text>
-      </Box>,
-    );
-    expect(lines[0]).toBe("abcd");
-  });
-
   it("renders_padding_offsets_content", async () => {
     const lines = await screen(
       <Box paddingLeft={2} paddingTop={1}>

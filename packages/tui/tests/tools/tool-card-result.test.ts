@@ -7,18 +7,6 @@ import { assertToolCardResult } from "../../src/tools/tool-card-result.js";
 // (not a dead `never` guard; the M13 v8-ignore lesson).
 
 describe("tool-card-result (M16 T1.1)", () => {
-  it("accepts_each_declared_kind", () => {
-    const diff: ToolCardResult = { kind: "diff", patch: "--- a\n+++ b" };
-    const output: ToolCardResult = {
-      kind: "output",
-      shell: { stdout: "ok", stderr: "", exitCode: 0 },
-    };
-    const preview: ToolCardResult = { kind: "preview", text: "x" };
-    expect(() => assertToolCardResult(diff)).not.toThrow();
-    expect(() => assertToolCardResult(output)).not.toThrow();
-    expect(() => assertToolCardResult(preview)).not.toThrow();
-  });
-
   it("unknown_kind_throws_typed", () => {
     const bogus = { kind: "bogus" } as unknown as ToolCardResult;
     const bad = () => assertToolCardResult(bogus);

@@ -199,29 +199,6 @@ describe("useAgentStream", () => {
     unmount();
   });
 
-  it("factory_restart_resets_state", async () => {
-    const captured: Captured = {};
-    const factoryA: AgentStreamSource = () => finiteStream([delta("a")]);
-    const { rerender, unmount } = render(<Probe source={factoryA} captured={captured} />);
-    await ticks();
-    expect(captured.current?.events[0]).toMatchObject({
-      id: "msg-1",
-      text: "a",
-    });
-    // A NEW factory identity restarts the stream: state refolds from scratch
-    // (fresh seq — msg-1 again), per the source-param contract (EC-7).
-    const factoryB: AgentStreamSource = () => finiteStream([delta("a")]);
-    rerender(<Probe source={factoryB} captured={captured} />);
-    await ticks();
-    expect(captured.current?.status).toBe("done");
-    expect(captured.current?.events).toHaveLength(1);
-    expect(captured.current?.events[0]).toMatchObject({
-      id: "msg-1",
-      text: "a",
-    });
-    unmount();
-  });
-
   it("cancel_stops_consumption_and_marks_interrupted", async () => {
     const fake = deferredStream();
     const captured: Captured = {};

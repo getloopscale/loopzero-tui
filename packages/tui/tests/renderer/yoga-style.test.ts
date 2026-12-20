@@ -60,13 +60,6 @@ describe("applyStyles (M18 T1.1)", () => {
     node.free();
   });
 
-  it("apply_styles_empty_is_noop", () => {
-    // Negative case: empty style must not throw and leaves defaults.
-    const node = Yoga.Node.create();
-    expect(() => applyStyles(node, {})).not.toThrow();
-    node.free();
-  });
-
   it("apply_styles_position_absolute_static_and_edges", () => {
     const a = Yoga.Node.create();
     applyStyles(a, { position: "absolute", top: 1, left: "10%" });

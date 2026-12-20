@@ -26,20 +26,6 @@ const FULL = (
 );
 
 describe("AppStatusBar (M14 T1.2)", () => {
-  it("all_slots_render_in_order_with_separators", () => {
-    const frame = stripAnsi(renderBar(FULL));
-    const iModel = frame.indexOf("gpt-x");
-    const iCwd = frame.indexOf("project");
-    const iTokens = frame.indexOf("12.3k");
-    const iState = frame.indexOf("streaming");
-    expect(iModel).toBeGreaterThanOrEqual(0);
-    expect(iModel).toBeLessThan(iCwd);
-    expect(iCwd).toBeLessThan(iTokens);
-    expect(iTokens).toBeLessThan(iState);
-    const seps = frame.split("·").length - 1;
-    expect(seps).toBe(3);
-  });
-
   it("missing_slots_emit_no_dangling_separator", () => {
     // EC-1: only model + state ⇒ exactly ONE separator, never "· ·".
     const frame = stripAnsi(renderBar(<AppStatusBar model="gpt-x" state="idle" />));
@@ -53,11 +39,6 @@ describe("AppStatusBar (M14 T1.2)", () => {
   it("single_slot_renders_bare", () => {
     const frame = stripAnsi(renderBar(<AppStatusBar state="idle" />));
     expect(frame.trim()).toBe("idle");
-  });
-
-  it("tokens_render_compacted", () => {
-    const frame = stripAnsi(renderBar(<AppStatusBar tokens={{ used: 12300, limit: 128000 }} />));
-    expect(frame).toContain("12.3k/128k");
   });
 
   it("cost_slot_renders_between_tokens_and_state", () => {

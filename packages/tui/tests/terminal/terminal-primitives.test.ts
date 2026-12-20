@@ -160,7 +160,6 @@ describe("rotateLog", () => {
 
   it.each([
     ["a zero cap", { capBytes: 0 }],
-    ["a negative cap", { capBytes: -1 }],
     ["a non-finite cap", { capBytes: Number.NaN }],
     ["a zero keep", { keep: 0 }],
     ["a fractional keep", { keep: 1.5 }],

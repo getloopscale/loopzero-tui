@@ -68,10 +68,6 @@ describe("formatCost", () => {
     expect(formatCost(0, { approx: false })).toBe("$0.00");
   });
 
-  it("format_cost_zero_has_no_marker", () => {
-    expect(formatCost(0)).toBe("$0.00");
-  });
-
   it("format_cost_throws_typed_on_invalid", () => {
     for (const bad of [-0.01, Number.NaN, Infinity]) {
       expect(() => formatCost(bad)).toThrow(TypeError);

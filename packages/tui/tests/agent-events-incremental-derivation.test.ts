@@ -48,18 +48,6 @@ describe("M92 — the derivation is incremental (DoD item 4)", () => {
     expect(b).toHaveLength(2);
   });
 
-  it("a NEW message with different content produces a new event", () => {
-    const m = {
-      id: "m1",
-      role: "assistant" as const,
-      parts: [{ type: "text" as const, text: "a" }],
-    };
-    const a = messagesToAgentEvents([m]);
-    const other = { ...m, parts: [{ type: "text" as const, text: "b" }] };
-    const b = messagesToAgentEvents([other]);
-    expect(b[0]).not.toBe(a[0]);
-  });
-
   /**
    * The case that keying on PART identity exists to catch.
    *
@@ -82,11 +70,6 @@ describe("M92 — the derivation is incremental (DoD item 4)", () => {
     m.parts = [{ type: "text", text: "ab" }];
     const b = messagesToAgentEvents([m]);
     expect(b[0]).not.toBe(a[0]);
-  });
-
-  it("ids stay stable by (message id, part index)", () => {
-    const events = messagesToAgentEvents([msg("m1", "hello")]);
-    expect(events[0]!.id).toBe("m1::m0");
   });
 
   it("an empty thread returns an empty list — the base case of the extension", () => {

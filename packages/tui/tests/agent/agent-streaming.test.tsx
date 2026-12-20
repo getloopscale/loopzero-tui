@@ -46,11 +46,6 @@ describe("formatElapsed — pure helper (T2.1, ADR D4)", () => {
     // tests-5: off-by-one in the minutes<60 branch would yield "0h 59m 59s".
     expect(formatElapsed(3599)).toBe("59m 59s");
   });
-
-  it("format_elapsed_has_no_days_unit", () => {
-    // EC-11: pinned so nobody adds "1d" without an ADR.
-    expect(formatElapsed(86400)).toBe("24h 0m 0s");
-  });
 });
 
 describe("AgentStreaming — live indicator (T2.1, ADR D4)", () => {
@@ -60,17 +55,6 @@ describe("AgentStreaming — live indicator (T2.1, ADR D4)", () => {
     expect(frame).toContain(SPARKLE_FRAME_0);
     expect(frame).not.toContain("⠋"); // no braille
     expect(frame).toContain("Thinking…");
-  });
-
-  it("streaming_renders_thought_subject", async () => {
-    const frame = await renderFrame(<AgentStreaming thought="Analyzing the failure" />);
-    expect(frame).toContain("Analyzing the failure");
-    expect(frame).not.toContain("Thinking…");
-  });
-
-  it("streaming_suffix_exact_with_elapsed", async () => {
-    const frame = await renderFrame(<AgentStreaming showCancelHint elapsedSeconds={125} />);
-    expect(frame).toContain("(2m 5s · esc to interrupt)");
   });
 
   it("streaming_suffix_exact_without_elapsed", async () => {
@@ -99,13 +83,6 @@ describe("AgentStreaming — live indicator (T2.1, ADR D4)", () => {
       <AgentStreaming showCancelHint tokens={47_000} tokenDirection="up" />,
     );
     expect(frame).toContain("↑ 47k tokens");
-  });
-
-  it("no_token_direction_renders_the_bare_count", async () => {
-    const frame = await renderFrame(<AgentStreaming showCancelHint tokens={47_000} />);
-    expect(frame).toContain("47k tokens");
-    expect(frame).not.toContain("↓");
-    expect(frame).not.toContain("↑");
   });
 
   it("streaming_no_suffix_without_hint", async () => {

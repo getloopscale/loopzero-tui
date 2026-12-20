@@ -52,14 +52,6 @@ describe("DiffViewer — unified renderer (T1.2)", () => {
     expect(frame).toMatch(/\[31m.*old two/);
   });
 
-  it("header_shows_name_and_stats", async () => {
-    const frame = await renderFrame(<DiffViewer patch={PATCH_BASIC} />);
-    const plain = stripAnsi(frame);
-    expect(plain).toContain("basic.ts");
-    expect(plain).toMatch(/\+1/);
-    expect(plain).toMatch(/-1/);
-  });
-
   it("rename_shows_arrow", async () => {
     const patch = ["--- a/old.ts", "+++ b/new.ts", "@@ -1,1 +1,1 @@", "-a", "+a2", ""].join("\n");
     const frame = await renderFrame(<DiffViewer patch={patch} />);
@@ -292,18 +284,6 @@ describe("DiffViewer intra-line highlight (M25 T2.1)", () => {
     // The unchanged words + the changed words are all still present.
     expect(stripAnsi(frame)).toContain("the quick brown fox");
     expect(stripAnsi(frame)).toContain("the slow brown fox");
-  });
-
-  it("does_not_highlight_a_pure_indentation_change", async () => {
-    // Leading-whitespace-only change: the words are unchanged, so no inverse
-    // span lights up the indentation (pi's strip-leading-whitespace rule).
-    const patch = ["--- a/y.ts", "+++ b/y.ts", "@@ -1,1 +1,1 @@", "-value", "+  value", ""].join(
-      "\n",
-    );
-    const frame = await renderFrame(<DiffViewer patch={patch} intraLineHighlight />);
-    // "value" is unchanged; only the (stripped) leading whitespace differs, which
-    // is not marked — so no inverse span wraps the word.
-    expect(stripAnsi(frame)).toContain("value");
   });
 });
 

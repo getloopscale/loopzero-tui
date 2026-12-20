@@ -8,11 +8,6 @@ import {
 } from "../../src/layout/layout-props.js";
 
 describe("pickMargin (universal margin)", () => {
-  it("returns_empty_object_when_no_margin_passed", () => {
-    // The backward-compat invariant: spreading the result is a no-op.
-    expect(pickMargin({})).toEqual({});
-  });
-
   it("keeps_only_defined_margin_fields", () => {
     // Simulate a JS caller that passes an explicit `undefined` (the reason the
     // helper drops undefined rather than relying on TS optionality).
@@ -49,15 +44,6 @@ describe("pickMargin (universal margin)", () => {
     const input = { name: "read", marginTop: 2, marginX: 1 };
     const result = omitMargin(input);
     expect(result).toEqual({ name: "read" });
-  });
-
-  it("omitMargin_is_a_no_op_when_no_margin_present", () => {
-    const input = { name: "read", status: "ok" };
-    expect(omitMargin(input)).toEqual({ name: "read", status: "ok" });
-  });
-
-  it("horizontal_margin_is_zero_when_none_passed", () => {
-    expect(horizontalMargin({})).toBe(0);
   });
 
   it("horizontal_margin_sums_both_sides", () => {

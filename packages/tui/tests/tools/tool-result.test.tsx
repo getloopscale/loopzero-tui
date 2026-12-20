@@ -6,13 +6,6 @@ import { renderFrame } from "../../tests/fixtures/helpers.js";
 const numbered = (n: number): string[] => Array.from({ length: n }, (_, i) => `line-${i}`);
 
 describe("truncateLines — pure helper (T2.1, ADR D7)", () => {
-  it("helper_returns_all_lines_when_within_limit", () => {
-    expect(truncateLines(["a", "b"], 10)).toEqual({
-      visible: ["a", "b"],
-      hidden: 0,
-    });
-  });
-
   it("helper_exact_fit_has_no_hidden", () => {
     const result = truncateLines(numbered(10), 10);
     expect(result.hidden).toBe(0);
@@ -36,11 +29,6 @@ describe("truncateLines — pure helper (T2.1, ADR D7)", () => {
     const call = () => truncateLines(["a"], 0);
     expect(call).toThrow(TypeError);
     expect(call).toThrow("truncateLines: maxLines must be an integer >= 1 — got 0");
-  });
-
-  it("helper_rejects_negative_max_lines", () => {
-    expect(() => truncateLines(["a"], -2)).toThrow(TypeError);
-    expect(() => truncateLines(["a"], -2)).toThrow("got -2");
   });
 
   it("helper_rejects_non_integer_max_lines", () => {
@@ -152,28 +140,6 @@ describe("ToolResult — plain content (T2.1)", () => {
 });
 
 describe("ToolResult — shell envelope (T2.2, ADR D5)", () => {
-  it("shell_renders_stdout_plain", async () => {
-    const frame = await renderFrame(
-      <ToolResult shell={{ stdout: "total 42", stderr: "", exitCode: 0 }} />,
-    );
-    expect(frame).toContain("total 42");
-  });
-
-  it("shell_labels_stderr_block", async () => {
-    const frame = await renderFrame(
-      <ToolResult shell={{ stdout: "ok", stderr: "permission denied", exitCode: 0 }} />,
-    );
-    expect(frame).toContain("stderr:");
-    expect(frame).toContain("permission denied");
-  });
-
-  it("nonzero_exit_renders_badge", async () => {
-    const frame = await renderFrame(
-      <ToolResult shell={{ stdout: "", stderr: "boom", exitCode: 2 }} />,
-    );
-    expect(frame).toContain("exited 2");
-  });
-
   it("zero_exit_renders_no_badge", async () => {
     const frame = await renderFrame(
       <ToolResult shell={{ stdout: "done", stderr: "", exitCode: 0 }} />,

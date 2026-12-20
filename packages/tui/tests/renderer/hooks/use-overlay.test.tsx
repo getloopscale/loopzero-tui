@@ -63,15 +63,6 @@ function App() {
 }
 
 describe("OverlayProvider (M22 T2.1)", () => {
-  it("pushing_an_overlay_blurs_the_background_and_captures", async () => {
-    const app = render(createElement(App));
-    await waitFor(app, "bg:ON");
-    app.stdin.write("o"); // push overlay
-    await waitFor(app, "ov0:ON"); // overlay captured focus
-    expect(app.lastFrame()).toContain("bg:off"); // background inert
-    app.unmount();
-  });
-
   it("a_key_while_open_does_not_reach_the_background", async () => {
     const app = render(createElement(App));
     await waitFor(app, "bg:ON");

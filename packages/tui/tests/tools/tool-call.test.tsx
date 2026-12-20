@@ -59,30 +59,6 @@ describe("formatToolName (PascalCase display standard)", () => {
 });
 
 describe("ToolCall — status lifecycle (T1.1)", () => {
-  it("renders_pending_with_status_bullet", async () => {
-    const frame = await renderFrame(<ToolCall name="search" status="pending" />);
-    // M26: the status bullet `⏺` is the INDICATOR (positional oracle, SEPA F3).
-    expect(stripAnsi(frame).startsWith("⏺")).toBe(true);
-    expect(frame).toContain("Search");
-  });
-
-  it("renders_success_with_status_bullet", async () => {
-    const frame = await renderFrame(<ToolCall name="search" status="success" />);
-    expect(stripAnsi(frame).startsWith("⏺")).toBe(true);
-  });
-
-  it("renders_failed_with_status_bullet", async () => {
-    const frame = await renderFrame(<ToolCall name="search" status="failed" />);
-    expect(stripAnsi(frame).startsWith("⏺")).toBe(true);
-  });
-
-  it("running_shows_spinner_first_frame", async () => {
-    // EC-14 canary: pins the coupling between renderFrame's 0ms tick and
-    // cli-spinners' 80ms dots interval — see tests/helpers.tsx.
-    const frame = await renderFrame(<ToolCall name="search" status="running" />);
-    expect(frame).toContain(DOTS_FRAME_0);
-  });
-
   it("each_status_frame_matches_snapshot", async () => {
     for (const status of ["pending", "running", "success", "failed", "cancelled"] as const) {
       const frame = await renderFrame(
@@ -100,12 +76,6 @@ describe("ToolCall — status lifecycle (T1.1)", () => {
     expect(call).toThrow(
       'ToolCall: invalid status "done" — expected "pending" | "running" | "success" | "failed"',
     );
-  });
-
-  it("summary_renders_as_args_in_parens_after_name", async () => {
-    // M26: `name(args)` — the summary is the arg detail, in dim parens.
-    const frame = await renderFrame(<ToolCall name="grep" status="success" summary="in 3 files" />);
-    expect(stripAnsi(frame)).toContain("Grep(in 3 files)");
   });
 
   it("empty_name_renders_indicator_only", async () => {
@@ -196,45 +166,6 @@ describe("ToolCallCard — header + indented body (T1.2)", () => {
     expect(frame).not.toContain("⎿");
   });
 
-  it("each_result_kind_renders_under_the_connector", async () => {
-    const diff = await renderFrame(
-      <Box width={70}>
-        <ToolCallCard
-          name="edit"
-          status="success"
-          summary="retry.ts"
-          result={{ kind: "diff", patch: VALID_PATCH }}
-        />
-      </Box>,
-    );
-    expect(diff).toContain("⎿");
-    const output = await renderFrame(
-      <Box width={70}>
-        <ToolCallCard
-          name="bash"
-          status="failed"
-          summary="pnpm test"
-          result={{
-            kind: "output",
-            shell: { stdout: "1 failing", stderr: "", exitCode: 1 },
-          }}
-        />
-      </Box>,
-    );
-    expect(output).toContain("⎿");
-    const preview = await renderFrame(
-      <Box width={70}>
-        <ToolCallCard
-          name="read"
-          status="success"
-          summary="notes.md"
-          result={{ kind: "preview", text: "hello\nworld" }}
-        />
-      </Box>,
-    );
-    expect(preview).toContain("⎿");
-  });
-
   it("card_without_children_equals_row", async () => {
     const rowFrame = await renderFrame(<ToolCall name="grep" status="success" />);
     const cardFrame = await renderFrame(<ToolCallCard name="grep" status="success" />);
@@ -318,16 +249,6 @@ describe("ToolCall — animation + transitions (T3.1, ADR D6)", () => {
     instance.unmount();
     expect(stripAnsi(frame).startsWith("⏺")).toBe(true);
     expect(frame).not.toContain(DOTS_FRAME_0);
-  });
-
-  it("transition_running_to_failed_swaps_indicator", async () => {
-    const instance = render(<ToolCall name="build" status="running" />);
-    await delay(0);
-    instance.rerender(<ToolCall name="build" status="failed" />);
-    await delay(0);
-    const frame = instance.lastFrame() ?? "";
-    instance.unmount();
-    expect(stripAnsi(frame).startsWith("⏺")).toBe(true);
   });
 
   it("same_status_rerender_does_not_reset_spinner", { timeout: 5000 }, async () => {

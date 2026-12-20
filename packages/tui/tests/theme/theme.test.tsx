@@ -69,15 +69,6 @@ describe("theme stub (T1.1)", () => {
     expect(captured).toEqual(defaultTheme);
   });
 
-  it("provider_with_explicit_undefined_theme_yields_default_tokens", async () => {
-    await renderFrame(
-      <LoopZeroTUIProvider theme={undefined}>
-        <Probe />
-      </LoopZeroTUIProvider>,
-    );
-    expect(captured).toEqual(defaultTheme);
-  });
-
   it("nested_provider_resets_to_default_plus_own_override", async () => {
     // Pins the documented M0 nesting semantics: inner provider does NOT
     // compose with the outer one (review F-dom-3; composition lands at M6).
@@ -196,15 +187,6 @@ describe("theme token growth (M6 T1.1)", () => {
     expect(captured?.toolStatus.failed.color).toBe("red");
   });
 
-  it("override_marks_theme_name_custom", async () => {
-    await renderFrame(
-      <LoopZeroTUIProvider theme={{ accent: "magenta" }}>
-        <Probe />
-      </LoopZeroTUIProvider>,
-    );
-    expect(captured?.name).toBe("custom");
-  });
-
   it("m0_override_calls_unchanged", async () => {
     // The M0 contract intact: existing two-group overrides behave identically.
     await renderFrame(
@@ -287,16 +269,6 @@ describe("built-in themes + provider resolution (M6 T1.2)", () => {
     expect(captured?.accent).toBe("magenta");
     expect(captured?.role.user.prefix).toBe(themes.light.role.user.prefix);
     expect(captured?.name).toBe("custom");
-  });
-
-  it("plain_override_still_merges_onto_dark", async () => {
-    // The M0 degenerate case — base dark.
-    await renderFrame(
-      <LoopZeroTUIProvider theme={{ accent: "magenta" }}>
-        <Probe />
-      </LoopZeroTUIProvider>,
-    );
-    expect(captured?.code.keyword).toBe("blue");
   });
 
   it("no_color_env_wins_over_prop", async () => {

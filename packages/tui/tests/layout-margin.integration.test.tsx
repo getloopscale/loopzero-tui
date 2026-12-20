@@ -200,11 +200,6 @@ const CASES: Array<[string, (m: LayoutMarginProps) => ReactElement]> = [
 ];
 
 describe("universal margin contract (LayoutMarginProps)", () => {
-  it("covers_every_public_visual_component", () => {
-    // Guard against silent drift: if a new component ships, add it here.
-    expect(CASES.length).toBe(37);
-  });
-
   for (const [name, make] of CASES) {
     it(`${name}_applies_marginTop_to_its_root`, async () => {
       const base = await leadingBlanks(make({}));

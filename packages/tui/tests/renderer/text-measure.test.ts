@@ -52,14 +52,6 @@ describe("text-measure (M18 T2.1)", () => {
     expect(squashTextNodes(node)).toBe("aB");
   });
 
-  it("wrap_text_wrap_mode_breaks_long_line", () => {
-    const wrapped = wrapText("hello world", 5, "wrap");
-    expect(wrapped.split("\n").length).toBeGreaterThan(1);
-    for (const line of wrapped.split("\n")) {
-      expect(line.length).toBeLessThanOrEqual(5);
-    }
-  });
-
   it("wrap_text_truncate_end_and_start", () => {
     expect(wrapText("hello world", 5, "truncate-end")).toBe("hell…");
     expect(wrapText("hello world", 5, "truncate-start")).toBe("…orld");

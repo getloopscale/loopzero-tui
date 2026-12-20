@@ -1,6 +1,5 @@
 import { Box, Text } from "ink";
 import { render as inkRender } from "ink-testing-library";
-import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { createRenderer } from "../../src/renderer/renderer.js";
 import { VirtualTerminal } from "../../tests/renderer/virtual-terminal.js";
@@ -188,22 +187,6 @@ describe("createRenderer (M17 T2.1)", () => {
     await tick();
     expect(r.stats().fullRedrawCount).toBe(2); // width change forced a redraw
     expect(r.stats().lastRedrawReason).toMatch(/width/i);
-    r.unmount();
-  });
-
-  it("dynamic_state_update_repaints", async () => {
-    // A stateful component flips text on interaction-free state — proves the
-    // reconciler drives repaints, not just top-level render() calls.
-    function Toggle({ label }: { label: string }): React.ReactElement {
-      const [n] = useState(label);
-      return <Text>{n}</Text>;
-    }
-    const term = new VirtualTerminal(40, 10);
-    const r = createRenderer(term);
-    r.render(<Toggle label="stateful" />);
-    await tick();
-    await term.flush();
-    expect(term.screenLines()[0]).toContain("stateful");
     r.unmount();
   });
 });

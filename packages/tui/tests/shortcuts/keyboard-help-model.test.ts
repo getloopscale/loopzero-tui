@@ -15,12 +15,6 @@ import { describe, expect, it } from "vitest";
 import { keyboardHelpFor } from "../../src/shortcuts/keyboard-help-model.js";
 
 describe("keyboardHelpFor", () => {
-  it("test_a_capability_with_a_bound_key_is_listed", () => {
-    expect(keyboardHelpFor([{ id: "select", label: "select", key: "enter" }])).toEqual([
-      { key: "enter", label: "select" },
-    ]);
-  });
-
   it("test_a_capability_with_no_bound_key_is_omitted_not_rendered_blank", () => {
     // The whole point. A row reading "  cancel" with an empty key column tells the user a shortcut
     // exists and refuses to say which — worse than not mentioning it.

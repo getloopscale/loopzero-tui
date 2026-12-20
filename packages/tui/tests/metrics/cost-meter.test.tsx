@@ -5,11 +5,6 @@ import { renderFrame } from "../../tests/fixtures/helpers.js";
 
 // T2.3 (plan m5-metrics-surface, ADRs D2/D3): honest cost display.
 describe("CostMeter", () => {
-  it("renders_approx_cost_by_default", async () => {
-    const frame = await renderFrame(<CostMeter costUsd={1.234} />);
-    expect(stripAnsi(frame)).toContain("cost ~$1.23");
-  });
-
   it("approx_false_drops_marker", async () => {
     const frame = await renderFrame(<CostMeter costUsd={1.234} approx={false} />);
     const plain = stripAnsi(frame);

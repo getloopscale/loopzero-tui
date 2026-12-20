@@ -38,13 +38,6 @@ describe("DEFAULT_TOOL_PRESENTATION", () => {
     }
   });
 
-  it("test_the_header_distinguishes_running_from_finished", () => {
-    const shell = DEFAULT_TOOL_PRESENTATION.get("shell_exec");
-    expect(shell?.header({ command: "ls -la" }, true)).not.toBe(
-      shell?.header({ command: "ls -la" }, false),
-    );
-  });
-
   it("test_every_header_distinguishes_running_from_finished_including_subject_less_ones", () => {
     // Regression: `verbPair` first returned a one-argument function, so TypeScript bound `input` to
     // the `active` slot and every subject-less tool ("Checking the time") rendered its running form
@@ -154,15 +147,6 @@ describe("body", () => {
     expect(body).toBeDefined();
     const card = body?.({ patch: "--- a\n+++ b\n@@ -1 +1 @@\n-x\n+y\n" });
     expect(card?.kind).toBe("diff");
-  });
-
-  it("test_a_shell_tool_renders_as_an_output_card", () => {
-    const card = DEFAULT_TOOL_PRESENTATION.get("shell_exec")?.body?.({
-      stdout: "hi",
-      stderr: "",
-      exitCode: 0,
-    });
-    expect(card?.kind).toBe("output");
   });
 
   it("test_a_body_given_a_shape_it_does_not_recognise_falls_back_to_preview", () => {

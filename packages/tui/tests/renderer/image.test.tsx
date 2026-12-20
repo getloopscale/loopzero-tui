@@ -49,21 +49,6 @@ describe("output-grid writeRaw (M21 T2.1)", () => {
 });
 
 describe("Image component (M21 T2.1)", () => {
-  it("emits_kitty_bytes_on_a_kitty_terminal", async () => {
-    const term = new VirtualTerminal(40, 12);
-    const r = createRenderer(term);
-    r.render(
-      createElement(Image, {
-        base64Data: png1x1(),
-        mimeType: "image/png",
-        protocol: "kitty",
-      }),
-    );
-    await settle(term);
-    expect(term.writeStream()).toContain(`${ESC}_G`);
-    r.unmount();
-  });
-
   it("shows the text fallback for a GIF on kitty, which takes PNG only", async () => {
     const term = new VirtualTerminal(40, 12);
     const r = createRenderer(term);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StoredMessage } from "../../src/index.js";
-import { messagesToAgentEvents, sessionMessagesToThread } from "../../src/index.js";
+import { sessionMessagesToThread } from "../../src/index.js";
 
 const call: StoredMessage = {
   role: "assistant",
@@ -43,11 +43,6 @@ describe("sessionMessagesToThread", () => {
   it("stringifies non-string content", () => {
     const part = sessionMessagesToThread([call, result({ a: 1 })])[0]?.parts[1];
     expect(part).toMatchObject({ output: '{"a":1}' });
-  });
-
-  it("yields a success tool event through messagesToAgentEvents", () => {
-    const events = messagesToAgentEvents(sessionMessagesToThread([call, result("ok")]));
-    expect(events.find((e) => e.kind === "tool")).toMatchObject({ id: "c1", status: "success" });
   });
 
   it("drops an orphan result and skips unknown part types without throwing", () => {

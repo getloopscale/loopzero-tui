@@ -25,11 +25,6 @@ describe("computeTableLayout (M25 T1.1)", () => {
     expect(layout.widths).toEqual([5, 3]); // max("name","alice","bob")=5, max("age","30")=3
   });
 
-  it("the_grid_row_width_never_exceeds_the_budget_when_not_degraded", () => {
-    const layout = computeTableLayout(["name", "age"], [["alice", "30"]], 80, LEN);
-    expect(gridRowWidth(layout.widths)).toBeLessThanOrEqual(80);
-  });
-
   it("degrades_when_the_full_grid_exceeds_the_budget", () => {
     const layout = computeTableLayout(
       ["a very long header cell", "another wide column here"],

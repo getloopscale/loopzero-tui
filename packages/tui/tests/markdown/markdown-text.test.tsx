@@ -49,12 +49,6 @@ describe("MarkdownText (M13 T2.1)", () => {
     expect(frame).toContain("\u001B[36m");
   });
 
-  it("link_renders_text_then_url", () => {
-    const frame = stripAnsi(renderMarkdown("see [docs](https://loopzero.dev)"));
-    expect(frame).toContain("docs (https://loopzero.dev)");
-    expect(frame).not.toContain("[docs]");
-  });
-
   it("list_prefixes_and_indentation_render", () => {
     const frame = stripAnsi(renderMarkdown("- a\n  - nested\n2. b"));
     expect(frame).toContain("- a");

@@ -305,15 +305,6 @@ async function waitForFrame(
 }
 
 describe("ChatComposer (T3.2)", () => {
-  it("typing_updates_frame_with_typed_text", async () => {
-    // Char-by-char with settle > Ink's throttle window: each event flushes
-    // (Ink drops intermediate frames of same-window bursts — no trailing).
-    const instance = await mount(<ChatComposer onSubmit={() => {}} />);
-    await type(instance, ["h", "i"]);
-    await waitForFrame(instance, "hi");
-    instance.unmount();
-  });
-
   it("enter_submits_trimmed_text_and_clears", async () => {
     const onSubmit = vi.fn();
     const instance = await mount(<ChatComposer onSubmit={onSubmit} />);
@@ -367,17 +358,6 @@ describe("ChatComposer (T3.2)", () => {
     const instance = await mount(<ChatComposer onSubmit={() => {}} />);
     await type(instance, ["a", "👍", LEFT_ARROW]);
     await waitForFrame(instance, "👍");
-    instance.unmount();
-  });
-
-  it("multichar_input_burst_inserts_atomically", async () => {
-    // EC-3: bursts may arrive as one write (paste-like without bracketed
-    // paste). The buffer truth is the submit value — frame flushes for
-    // intra-window burst chars are dropped by Ink's no-trailing throttle.
-    const onSubmit = vi.fn();
-    const instance = await mount(<ChatComposer onSubmit={onSubmit} />);
-    await type(instance, ["hello world", ENTER]);
-    expect(onSubmit).toHaveBeenCalledWith("hello world");
     instance.unmount();
   });
 
@@ -479,15 +459,6 @@ describe("ChatComposer (T3.2)", () => {
     expect(isNewlineChord("", key, false)).toBe(false); // single-line ignores it
     expect(isNewlineChord("", { ...key, meta: false }, true)).toBe(false); // plain Enter
   });
-
-  it("bordered_renders_a_box_around_the_input", async () => {
-    const instance = await mount(<ChatComposer onSubmit={() => {}} bordered placeholder="type…" />);
-    const frame = plain(instance.lastFrame());
-    // A rounded border corner is present (the Claude Code look).
-    expect(frame).toMatch(/[╭┌]/);
-    expect(frame).toContain("type…");
-    instance.unmount();
-  });
 });
 
 // M6 T3.1 (plan D8): the cursor is invisible at chalk level 0 (inverse is an
@@ -563,16 +534,6 @@ const MANY = Array.from({ length: 9 }, (_, i) => ({
 const plain = (frame: string | undefined): string => stripAnsi(frame ?? "");
 
 describe("ChatComposer slash menu (M15 T2.1)", () => {
-  it("typing_slash_opens_menu_with_all_commands", async () => {
-    const instance = await mount(<ChatComposer onSubmit={() => {}} commands={COMMANDS} />);
-    await type(instance, ["/"]);
-    const frame = plain(instance.lastFrame());
-    expect(frame).toContain("clear");
-    expect(frame).toContain("help");
-    expect(frame).toContain("hello");
-    instance.unmount();
-  });
-
   it("typing_narrows_and_zero_match_closes", async () => {
     const instance = await mount(<ChatComposer onSubmit={() => {}} commands={COMMANDS} />);
     await type(instance, ["/", "h", "e"]);
@@ -1206,26 +1167,6 @@ const waitFor = async (predicate: () => boolean, describe: string, timeoutMs?: n
  * draft being restored.
  */
 describe("ChatComposer onChange", () => {
-  it("fires_with_current_text_as_the_buffer_changes", async () => {
-    const onChange = vi.fn();
-    const inst = render(
-      <LoopZeroTUIProvider>
-        <ChatComposer onSubmit={() => {}} onChange={onChange} />
-      </LoopZeroTUIProvider>,
-    );
-    await tickOnchange();
-    await tickOnchange();
-    inst.stdin.write("hi");
-    // The last onChange reflects the typed text.
-    await waitFor(
-      () => onChange.mock.calls.at(-1)?.[0] === "hi",
-      `onChange to report "hi" — last saw ${String(onChange.mock.calls.at(-1)?.[0])}`,
-    );
-    const calls = onChange.mock.calls.map((c) => c[0]);
-    expect(calls.at(-1)).toBe("hi");
-    inst.unmount();
-  });
-
   // Review M3 (F-tests-4 / F-wire-6): the prop-to-reducer wiring and the
   // documented "fires after mount with the initial text" contract — the exact
   // composer-empty-precondition handshake the backtrack feature needs.

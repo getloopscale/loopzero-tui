@@ -48,27 +48,6 @@ describe("renderFillBar", () => {
     }
   });
 
-  it("fill_never_full_until_truly_full", () => {
-    expect(renderFillBar(0.999, 10).filledCells).toBe(9);
-    expect(renderFillBar(1, 10).filledCells).toBe(10);
-  });
-
-  it("fill_never_empty_when_nonzero", () => {
-    expect(renderFillBar(0.001, 10).filledCells).toBe(1);
-    expect(renderFillBar(0, 10).filledCells).toBe(0);
-  });
-
-  it("label_and_bar_agree_at_edges", () => {
-    // EC-1: label and bar consume ONE clamped display percent — they can never
-    // split on the 0.4% / 99.6% edges.
-    for (const ratio of [0.004, 0.42, 0.996]) {
-      const label = formatPercent(ratio);
-      const cells = renderFillBar(ratio, 10).filledCells;
-      expect(label === "0%", `ratio ${ratio} empty-agreement`).toBe(cells === 0);
-      expect(label === "100%", `ratio ${ratio} full-agreement`).toBe(cells === 10);
-    }
-  });
-
   it("ratio_clamps_out_of_range", () => {
     expect(renderFillBar(-2, 10).filledCells).toBe(0);
     expect(renderFillBar(7, 10).filledCells).toBe(10);

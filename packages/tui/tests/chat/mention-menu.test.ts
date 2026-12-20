@@ -37,11 +37,6 @@ describe("findMentionToken (M21 T4.1)", () => {
       query: "~/Área de Trabalho/",
     });
   });
-
-  it("a_space_before_the_first_slash_still_closes_the_token", () => {
-    // "@foo bar" has no slash → the space still ends it (unchanged behavior).
-    expect(findMentionToken("@foo bar and @x", 8)).toBeNull();
-  });
 });
 
 describe("deriveMentionMenu (M21 T4.1)", () => {

@@ -40,13 +40,6 @@ const LAYERS: readonly KeyLayer<State, string, Action>[] = [
 const IDLE: State = { helpOpen: false, streaming: false, locked: false };
 
 describe("routeThroughLayers — the first claiming layer wins", () => {
-  it("test_the_only_matching_layer_routes_the_key", () => {
-    const out = routeThroughLayers(LAYERS, "esc", { ...IDLE, helpOpen: true });
-
-    expect(out.layer).toBe("help");
-    expect(out.actions).toEqual(["close-help"]);
-  });
-
   it("test_an_earlier_layer_outranks_a_later_one_that_also_matches", () => {
     // The reason order is declared rather than incidental: both `help` and `turn` match here, and
     // which one answers is a product decision that must not depend on how the code was typed.

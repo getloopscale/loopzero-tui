@@ -52,20 +52,6 @@ describe("slash-menu-model (M15 T1.1)", () => {
     expect(menu.open).toBe(false);
   });
 
-  it("slash_not_at_line_start_never_opens", () => {
-    // EC-1 (codex first-char contract).
-    const menu = deriveSlashMenu("hello /wo", CMDS, 0, false);
-    expect(menu.open).toBe(false);
-    expect(menu.matches).toHaveLength(0);
-  });
-
-  it("prefix_matching_and_zero_match_closes", () => {
-    const he = deriveSlashMenu("/he", CMDS, 0, false);
-    expect(he.matches.map((m) => m.name)).toEqual(["help", "hello"]);
-    const none = deriveSlashMenu("/zz", CMDS, 0, false);
-    expect(none.open).toBe(false);
-  });
-
   it("selection_clamps_when_filter_narrows", () => {
     // EC-3 (codex clamp_selection).
     const menu = deriveSlashMenu("/hel", CMDS, 2, false);

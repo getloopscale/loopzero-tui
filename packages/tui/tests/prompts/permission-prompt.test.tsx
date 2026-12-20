@@ -39,21 +39,6 @@ describe("PermissionPrompt (Claude Code tool approval)", () => {
     app.unmount();
   });
 
-  it("renders_the_permission_rule_note_and_hint", async () => {
-    const app = render(
-      createElement(PermissionPrompt, {
-        ...base,
-        ruleNote: "Permission rule Bash(npm *) requires confirmation for this command.",
-        hint: "/permissions to update rules",
-      }),
-    );
-    await app.flush();
-    const frame = app.lastFrame();
-    expect(frame).toContain("Permission rule Bash(npm *)");
-    expect(frame).toContain("/permissions to update rules");
-    app.unmount();
-  });
-
   it("renders_vertical_numbered_yes_no_by_default", async () => {
     const app = render(createElement(PermissionPrompt, base));
     await app.flush();

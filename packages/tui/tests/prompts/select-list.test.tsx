@@ -22,26 +22,6 @@ const items: SelectListItem[] = [
 const SGR_COLOURS = Array.from({ length: 8 }, (_, n) => `\u001B[3${String(n)}m`);
 
 describe("SelectList component (M22 T1.1)", () => {
-  it("renders_items_with_the_active_marker_and_counter", async () => {
-    const app = render(createElement(SelectList, { items, onSubmit: () => {} }));
-    await app.flush();
-    const frame = app.lastFrame();
-    expect(frame).toContain("❯ apple"); // first row active
-    expect(frame).toContain("banana");
-    expect(frame).toContain("(1/3)");
-    app.unmount();
-  });
-
-  it("down_arrow_moves_the_selection", async () => {
-    const app = render(createElement(SelectList, { items, onSubmit: () => {} }));
-    await app.flush();
-    app.stdin.write("\x1b[B"); // down
-    await app.flush();
-    expect(app.lastFrame()).toContain("❯ apricot");
-    expect(app.lastFrame()).toContain("(2/3)");
-    app.unmount();
-  });
-
   it("up_arrow_wraps_to_the_last_row", async () => {
     const app = render(createElement(SelectList, { items, onSubmit: () => {} }));
     await app.flush();

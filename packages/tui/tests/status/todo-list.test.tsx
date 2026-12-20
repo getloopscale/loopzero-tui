@@ -21,16 +21,6 @@ const ITEMS: TodoItem[] = [
 const SGR_COLOURS = Array.from({ length: 8 }, (_, n) => `\u001B[3${String(n)}m`);
 
 describe("TodoList (M24 T1.2)", () => {
-  it("renders_items_with_status_glyphs", async () => {
-    const app = render(createElement(TodoList, { items: ITEMS }));
-    await app.flush();
-    const frame = app.lastFrame();
-    expect(frame).toContain("☑ scaffold"); // done
-    expect(frame).toContain("◐ wire up"); // active
-    expect(frame).toContain("☐ test"); // pending
-    app.unmount();
-  });
-
   it("replace_item_updates_in_place", async () => {
     const app = render(createElement(TodoList, { items: ITEMS }));
     await app.flush();

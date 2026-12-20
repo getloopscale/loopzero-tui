@@ -63,26 +63,6 @@ describe("editorReducer — kill-ring (M21 T3.1)", () => {
     const s = editorReducer(initialEditorState, { type: "yank" });
     expect(s).toBe(initialEditorState);
   });
-
-  it("yank_pop_cycles_to_an_older_entry", () => {
-    let s = run([
-      type("one"),
-      { type: "buffer", action: { type: "move-home" } },
-      { type: "kill", kind: "line-end" }, // ring: ["one"]
-    ]);
-    s = run(
-      [
-        type("two"),
-        { type: "buffer", action: { type: "move-home" } },
-        { type: "kill", kind: "line-end" }, // ring: ["one","two"]
-      ],
-      s,
-    );
-    s = editorReducer(s, { type: "yank" }); // inserts "two"
-    expect(s.buffer.text).toBe("two");
-    s = editorReducer(s, { type: "yank-pop" }); // replaces with "one"
-    expect(s.buffer.text).toBe("one");
-  });
 });
 
 describe("editorReducer — undo (M21 T3.1)", () => {

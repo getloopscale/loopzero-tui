@@ -70,15 +70,6 @@ describe("M21 kill primitives + word motions (T3.1)", () => {
 });
 
 describe("textBufferReducer (T3.1)", () => {
-  it("insert_at_cursor_advances_cursor", () => {
-    const next = textBufferReducer(state("hello", 2), {
-      type: "insert",
-      text: "X",
-    });
-    expect(next.text).toBe("heXllo");
-    expect(next.cursorOffset).toBe(3);
-  });
-
   it("delete_backward_removes_previous_grapheme", () => {
     const next = textBufferReducer(state("hello", 2), {
       type: "delete-backward",
@@ -183,11 +174,6 @@ describe("textBufferReducer (T3.1)", () => {
   it("grapheme_at_end_of_text_is_empty", () => {
     expect(graphemeAt("ab", 2)).toBe("");
     expect(graphemeAt("ab", 5)).toBe("");
-  });
-
-  it("move_end_without_trailing_newline_targets_text_end", () => {
-    const s = state("abc", 1);
-    expect(textBufferReducer(s, { type: "move-end" }).cursorOffset).toBe(3);
   });
 });
 

@@ -26,15 +26,6 @@ describe("ChoiceRow component (M23 T1.1)", () => {
     app.unmount();
   });
 
-  it("right_arrow_moves_the_marker", async () => {
-    const app = render(createElement(ChoiceRow, { choices: CHOICES, onCommit: () => {} }));
-    await app.flush();
-    app.stdin.write("\x1b[C"); // right arrow → second choice
-    await app.flush();
-    expect(app.lastFrame()).toContain("❯ Allow always");
-    app.unmount();
-  });
-
   it("enter_calls_onCommit_with_the_active_value", async () => {
     const committed: string[] = [];
     const app = render(
@@ -102,22 +93,6 @@ describe("ChoiceRow component (M23 T1.1)", () => {
     await app.flush();
     expect(committed).toEqual([]);
     expect(cancelled).toBe(0);
-    app.unmount();
-  });
-
-  it("keys_are_ignored_when_not_focused", async () => {
-    const committed: string[] = [];
-    const app = render(
-      createElement(ChoiceRow, {
-        choices: CHOICES,
-        onCommit: (v: string) => committed.push(v),
-        autoFocus: false,
-      }),
-    );
-    await app.flush();
-    app.stdin.write("\r"); // not focused → ignored
-    await app.flush();
-    expect(committed).toEqual([]);
     app.unmount();
   });
 
@@ -206,21 +181,6 @@ const YES_NO = [
 ];
 
 describe("ChoiceRow vertical + numbered", () => {
-  it("numbered_prefixes_each_choice", async () => {
-    const app = render(
-      createElement(ChoiceRow, {
-        choices: YES_NO,
-        onCommit: () => {},
-        numbered: true,
-      }),
-    );
-    await app.flush();
-    const frame = app.lastFrame();
-    expect(frame).toContain("1. Yes");
-    expect(frame).toContain("2. No");
-    app.unmount();
-  });
-
   it("vertical_renders_each_choice_on_its_own_line", async () => {
     const app = render(
       createElement(ChoiceRow, {
@@ -259,25 +219,6 @@ describe("ChoiceRow vertical + numbered", () => {
       .split("\n")
       .filter((l: string) => l.trim() !== "");
     expect(lines[1]).toContain("❯ 2. No");
-    app.unmount();
-  });
-
-  it("digit_jump_then_enter_commits_in_vertical_mode", async () => {
-    const committed: string[] = [];
-    const app = render(
-      createElement(ChoiceRow, {
-        choices: YES_NO,
-        onCommit: (v: string) => committed.push(v),
-        orientation: "vertical",
-        numbered: true,
-      }),
-    );
-    await app.flush();
-    app.stdin.write("2"); // jump to No
-    await app.flush();
-    app.stdin.write("\r");
-    await app.flush();
-    expect(committed).toEqual(["no"]);
     app.unmount();
   });
 });

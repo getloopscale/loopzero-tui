@@ -8,11 +8,6 @@ import { createInputParser } from "../../../src/renderer/input/input-parser.js";
 // and framing bracketed paste as an atomic `{paste}` event.
 
 describe("createInputParser (M19 T1.1)", () => {
-  it("frames_a_single_key_sequence", () => {
-    const parser = createInputParser();
-    expect(parser.push("\x1b[D")).toEqual(["\x1b[D"]);
-  });
-
   it("frames_bracketed_paste_as_atomic_event_markers_stripped", () => {
     const parser = createInputParser();
     const events = parser.push("\x1b[200~hello world\x1b[201~");

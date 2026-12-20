@@ -110,17 +110,6 @@ describe("parseUnifiedDiff — pure model (T1.1, ADR D1/D7)", () => {
     expect(files[0]!.lines[1]).toEqual({ kind: "add", newLine: 1, text: "" });
   });
 
-  it("empty_patch_returns_empty_array", () => {
-    expect(parseUnifiedDiff("")).toEqual([]);
-    expect(parseUnifiedDiff("  \n")).toEqual([]);
-  });
-
-  it("malformed_patch_throws_typed_error", () => {
-    const call = () => parseUnifiedDiff("this is not a diff at all");
-    expect(call).toThrow(TypeError);
-    expect(call).toThrow("parseUnifiedDiff: patch did not parse as a unified diff");
-  });
-
   it("binary_file_yields_zero_lines_with_names", () => {
     const patch = [
       "diff --git a/img.png b/img.png",

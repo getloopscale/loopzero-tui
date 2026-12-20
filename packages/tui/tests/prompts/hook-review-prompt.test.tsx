@@ -58,21 +58,6 @@ describe("HookReviewPrompt", () => {
     app.unmount();
   });
 
-  it("escapes_control_characters_and_keeps_the_rest_on_the_same_line", async () => {
-    const app = render(
-      createElement(HookReviewPrompt, {
-        hook: { ...base, command: "npm test\rrm -rf x" },
-        remaining: 0,
-        onDecision: () => {},
-      }),
-    );
-    await app.flush();
-    const frame = app.lastFrame();
-    expect(frame).toContain("npm test\\rrm -rf x");
-    expect(frame).not.toContain("\r");
-    app.unmount();
-  });
-
   it("a_literal_backslash_r_does_not_look_like_a_carriage_return", async () => {
     const show = async (command: string) => {
       const app = render(

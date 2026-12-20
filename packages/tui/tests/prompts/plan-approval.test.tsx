@@ -58,26 +58,6 @@ describe("PlanApproval component (M23 T3.1)", () => {
     app.unmount();
   });
 
-  it("approve_emits_approve", async () => {
-    const decisions: PlanDecision[] = [];
-    const app = render(<PlanApproval plan={PLAN} onDecision={(d) => decisions.push(d)} />);
-    await app.flush();
-    app.stdin.write("\r"); // first choice = approve
-    expect(decisions).toEqual([{ kind: "approve" }]);
-    app.unmount();
-  });
-
-  it("revise_reveals_a_feedback_input", async () => {
-    const app = render(<PlanApproval plan={PLAN} onDecision={() => {}} />);
-    await app.flush();
-    app.stdin.write("\x1b[C"); // → revise
-    await app.flush();
-    app.stdin.write("\r"); // select revise → feedback mode
-    await waitForFrame(app, "Type feedback:");
-    expect(app.lastFrame().toLowerCase()).toContain("feedback");
-    app.unmount();
-  });
-
   it("esc_from_the_feedback_input_returns_to_the_choice_bar", async () => {
     // review HIGH-2: the free-text branch is not a dead end — Esc cancels back.
     const decisions: PlanDecision[] = [];

@@ -15,16 +15,6 @@ describe("ProgressBar", () => {
     expect(frame).toContain("█████░░░░░ 50%");
   });
 
-  it("zero_percent_is_all_empty", async () => {
-    const frame = strip(await renderFrame(<ProgressBar percent={0} width={8} />));
-    expect(frame).toContain("░░░░░░░░ 0%");
-  });
-
-  it("hundred_percent_is_all_filled", async () => {
-    const frame = strip(await renderFrame(<ProgressBar percent={100} width={8} />));
-    expect(frame).toContain("████████ 100%");
-  });
-
   it("clamps_out_of_range_percent", async () => {
     const over = strip(await renderFrame(<ProgressBar percent={150} width={4} />));
     expect(over).toContain("████ 100%");

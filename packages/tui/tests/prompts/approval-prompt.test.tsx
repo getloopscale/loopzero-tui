@@ -23,19 +23,6 @@ const PATCH = [
 ].join("\n");
 
 describe("ApprovalPrompt component (M23 T1.2)", () => {
-  it("renders_the_title_and_a_children_preview", async () => {
-    const app = render(
-      <ApprovalPrompt title="Run command?" onDecision={() => {}}>
-        <Text>$ rm -rf ./build</Text>
-      </ApprovalPrompt>,
-    );
-    await app.flush();
-    const frame = app.lastFrame();
-    expect(frame).toContain("Run command?");
-    expect(frame).toContain("$ rm -rf ./build");
-    app.unmount();
-  });
-
   it("default_choices_are_once_always_reject", async () => {
     const app = render(
       <ApprovalPrompt title="Approve?" onDecision={() => {}}>

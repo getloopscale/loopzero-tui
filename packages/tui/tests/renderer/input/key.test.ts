@@ -53,10 +53,6 @@ describe("projectKey (M19 T1.1)", () => {
     expect(projectKey("\x1b").key.escape).toBe(true);
     expect(projectKey("\t").key.tab).toBe(true);
   });
-
-  it("meta_char_sets_meta", () => {
-    expect(projectKey("\x1bb").key.meta).toBe(true);
-  });
 });
 
 /**

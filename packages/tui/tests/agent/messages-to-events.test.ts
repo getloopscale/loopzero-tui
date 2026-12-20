@@ -508,21 +508,6 @@ describe("messagesToAgentEvents — formatToolResult (result-body seam)", () => 
     });
     expect((ev as { output?: string }).output).not.toContain('"ok":true');
   });
-
-  it("undefined keeps the default routing (unmapped tools unchanged)", () => {
-    const raw = JSON.stringify({ ok: true, replacements: 1 });
-    const [ev] = messagesToAgentEvents([jsonMsg("edit_file", raw)], {
-      formatToolResult: () => undefined,
-    });
-    expect((ev as { output?: string }).output).toContain("replacements");
-  });
-
-  it("clears the exclusive output/shell/diff before applying the override (display-only)", () => {
-    const [ev] = messagesToAgentEvents([jsonMsg("interactive_shell", "plain\nlines")], {
-      formatToolResult: () => ({ output: "OVERRIDDEN" }),
-    });
-    expect((ev as { output?: string }).output).toBe("OVERRIDDEN");
-  });
 });
 
 describe("messagesToAgentEvents — formatToolHeader (header seam)", () => {

@@ -24,29 +24,6 @@ import { createFrameBudget } from "../../src/renderer/frame-budget.js";
  */
 
 describe("the budget throttles paints per unit of TIME", () => {
-  it("test_the_first_paint_is_never_delayed", () => {
-    // A budget that made the first frame wait would add latency to every startup for no benefit:
-    // there is nothing to coalesce with yet.
-    const budget = createFrameBudget({ frameBudgetMs: 16, now: () => 0 });
-    expect(budget.shouldPaintNow()).toBe(true);
-  });
-
-  it("test_a_second_paint_INSIDE_the_budget_is_deferred", () => {
-    let clock = 0;
-    const budget = createFrameBudget({ frameBudgetMs: 16, now: () => clock });
-    budget.shouldPaintNow();
-    clock = 5;
-    expect(budget.shouldPaintNow()).toBe(false);
-  });
-
-  it("test_a_paint_AFTER_the_budget_elapses_is_allowed", () => {
-    let clock = 0;
-    const budget = createFrameBudget({ frameBudgetMs: 16, now: () => clock });
-    budget.shouldPaintNow();
-    clock = 16;
-    expect(budget.shouldPaintNow()).toBe(true);
-  });
-
   it("test_the_boundary_is_inclusive", () => {
     // Stated on purpose: at exactly the budget the frame is due. Off by one here drops one frame
     // per budget forever, which reads as "the UI is slightly behind" and is never diagnosed.

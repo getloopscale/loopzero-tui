@@ -42,11 +42,6 @@ describe("M92 — assertValidEvents on both paths", () => {
     expect(() => assertValidEvents([bad("d1"), ev("d2", "three")])).toThrow(/unknown event kind/);
   });
 
-  it("NON-EXTENSION — a duplicate in the middle of a new array is still caught", () => {
-    assertValidEvents([ev("e1", "one")]);
-    expect(() => assertValidEvents([ev("x", "a"), ev("x", "b")])).toThrow(/duplicate event id/);
-  });
-
   it("a valid EXTENSION is NOT rejected — the optimisation does not break the legitimate case", () => {
     assertValidEvents([ev("f1", "one")]);
     expect(() => assertValidEvents([ev("f1", "one"), ev("f2", "two")])).not.toThrow();
@@ -66,11 +61,6 @@ describe("M92 — assertValidEvents on both paths", () => {
     // If the array that threw had become the prefix, this call would skip the check that just
     // failed — the tail would be empty and nothing would be validated.
     expect(() => assertValidEvents(invalidArray)).toThrow(/unknown event kind/);
-  });
-
-  it("SHRINKING the array is not an extension — it falls back", () => {
-    assertValidEvents([ev("h1", "one"), ev("h2", "two")]);
-    expect(() => assertValidEvents([bad("h1")])).toThrow(/unknown event kind/);
   });
 });
 

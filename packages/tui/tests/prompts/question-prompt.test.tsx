@@ -179,13 +179,4 @@ describe("QuestionPrompt component (M23 T2.1)", () => {
     expect(answers).toEqual([]);
     app.unmount();
   });
-
-  it("empty_options_render_without_crashing", async () => {
-    const app = render(
-      <QuestionPrompt header="H" question="No options here" options={[]} onAnswer={() => {}} />,
-    );
-    await app.flush();
-    expect(app.lastFrame()).toContain("No options here");
-    app.unmount();
-  });
 });

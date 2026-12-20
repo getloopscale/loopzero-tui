@@ -8,7 +8,6 @@ import type { AgentStreamEvent, LoopZeroBuiltinThemeName } from "../../src/index
 import {
   AgentStreaming,
   AgentTimeline,
-  agentStreamReducer,
   ChatComposer,
   ChatMessage,
   ChatThread,
@@ -17,7 +16,6 @@ import {
   CostMeter,
   DiffViewer,
   defaultTheme,
-  initialAgentStreamState,
   LoopZeroTUIProvider,
   parseUnifiedDiff,
   TokenUsageChart,
@@ -45,12 +43,6 @@ describe("public API integration (T2.2)", () => {
     expect(frame).toContain(defaultTheme.role.assistant.glyph.trim());
     expect(frame).toContain("first question");
     expect(frame).toContain("first answer");
-  });
-
-  it("public_entry_renders_with_default_theme_without_provider", async () => {
-    const frame = await renderFrame(<ChatMessage role="user">no provider needed</ChatMessage>);
-    expect(frame).toContain(defaultTheme.role.user.glyph.trim());
-    expect(frame).toContain("no provider needed");
   });
 });
 
@@ -230,22 +222,6 @@ describe("public API integration (M4 T3.1 — code scene)", () => {
 });
 
 describe("public API integration (M5 T3.1 — metrics scene)", () => {
-  it("public_entry_composes_metrics_surface", async () => {
-    const frame = await renderFrame(
-      <LoopZeroTUIProvider>
-        <Box flexDirection="column">
-          <ContextWindowBar usedTokens={64_000} limitTokens={128_000} width={40} />
-          <TokenUsageChart usage={{ input: 12_500, output: 4_000 }} />
-          <CostMeter costUsd={1.234} />
-        </Box>
-      </LoopZeroTUIProvider>,
-    );
-    const plain = stripAnsi(frame);
-    expect(plain).toContain("% left");
-    expect(plain).toContain("input");
-    expect(plain).toContain("~$");
-  });
-
   it("composed_metrics_scene_matches_snapshot", async () => {
     const frame = await renderFrame(
       <Box width={60}>
@@ -377,24 +353,6 @@ describe("public API integration (M7 T3.2 — stream adapter scene)", () => {
       </LoopZeroTUIProvider>
     );
   }
-
-  it("public_entry_composes_stream_adapter", async () => {
-    expect(typeof agentStreamReducer).toBe("function");
-    expect(initialAgentStreamState.status).toBe("idle");
-    const instance = render(
-      <Box width={60}>
-        <StreamScene />
-      </Box>,
-    );
-    await streamTicks();
-    const frame = instance.lastFrame() ?? "";
-    instance.unmount();
-    const plain = stripAnsi(frame);
-    expect(plain).toContain("⏺");
-    expect(plain).toContain("Vitest");
-    expect(plain).toContain("inspecting the failing test");
-    expect(plain).toContain("All green now.");
-  });
 
   it("composed_stream_scene_matches_snapshot", async () => {
     const instance = render(

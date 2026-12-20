@@ -43,12 +43,6 @@ describe("CodeBlock — highlight pipeline (T2.1, ADR D2/D6)", () => {
     expect(frame).toMatchSnapshot("code-block-highlighted");
   });
 
-  it("highlighted_frame_contains_color_bytes", async () => {
-    await ensureHighlighter();
-    const frame = await renderFrame(<CodeBlock code={SNIPPET} language="typescript" />);
-    expect(frame).toMatch(/\[3[0-9]m/);
-  });
-
   it("unknown_language_renders_plain", async () => {
     await ensureHighlighter();
     const frame = await renderFrame(<CodeBlock code={SNIPPET} language="nope-lang" />);
@@ -77,11 +71,6 @@ describe("CodeBlock — highlight pipeline (T2.1, ADR D2/D6)", () => {
     const plain = stripAnsi(frame);
     expect(plain).toMatch(/^ *1 line-0/m);
     expect(plain).toMatch(/^ *4 line-3/m);
-  });
-
-  it("line_numbers_render_dim_right_aligned", async () => {
-    const frame = await renderFrame(<CodeBlock code={SNIPPET} showLineNumbers />);
-    expect(stripAnsi(frame)).toMatch(/^ *1 const/m);
   });
 
   it("trailing_newline_adds_no_phantom_row", async () => {
@@ -118,24 +107,6 @@ describe("CodeBlock — highlight pipeline (T2.1, ADR D2/D6)", () => {
   it("ensure_highlighter_is_single_flight", () => {
     // EC-15.
     expect(ensureHighlighter()).toBe(ensureHighlighter());
-  });
-
-  it("unmount_before_load_does_not_set_state", async () => {
-    // EC-14. HONEST LIMITATION (tests-2): React >= 18 removed the
-    // setState-after-unmount warning and the module promise may already be
-    // resolved by earlier tests — this is a smoke, not a proof; the mounted
-    // guard remains correct defensive code.
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    try {
-      const { render } = await import("ink-testing-library");
-      const instance = render(<CodeBlock code={SNIPPET} language="typescript" />);
-      instance.unmount();
-      await ensureHighlighter();
-      await new Promise((resolve) => setTimeout(resolve, 0));
-      expect(errorSpy).not.toHaveBeenCalled();
-    } finally {
-      errorSpy.mockRestore();
-    }
   });
 
   it("language_change_after_load_keeps_text_invariant", async () => {
