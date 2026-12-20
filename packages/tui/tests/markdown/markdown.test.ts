@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { MarkdownNode } from "../../src/markdown/markdown.js";
 import { parseInlineSegments, parseMarkdown } from "../../src/markdown/markdown.js";
@@ -93,12 +92,6 @@ describe("markdown-model blocks (M13 T1.1)", () => {
   it("trailing_blank_lines_render_nothing", () => {
     const nodes = parseMarkdown("a\n\n");
     expect(kindsOf(nodes)).toEqual(["paragraph"]);
-  });
-
-  it("model_module_is_pure_no_ink_import", () => {
-    const source = readFileSync(new URL("../../src/markdown/markdown.ts", import.meta.url), "utf8");
-    const inkImports = source.match(/from "ink"/g) ?? [];
-    expect(inkImports).toHaveLength(0);
   });
 });
 

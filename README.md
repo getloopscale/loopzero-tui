@@ -89,7 +89,7 @@ The package README covers themes, every component and the examples. Read it at [
 ## Repository layout
 
 ```
-packages/tui/     the published package: src, tests, examples, benchmarks
+packages/tui/     the published package: src, tests, examples
 assets/           brand artwork
 CHANGELOG.md      the single changelog, and the source of the next version
 ```
@@ -101,10 +101,10 @@ The workspace has the same shape as `loopzero-sdk`, so the tree, the `biome.json
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
-pnpm gates    # format check, naming, lint, typecheck, depcruise, build and test
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test
 ```
 
-`pnpm gates` is what CI runs. The contribution rules, the branch model and the test conventions are in [CONTRIBUTING.md](./CONTRIBUTING.md). Security reports go through the [security policy](https://github.com/getloopscale/loopzero-tui/security/policy).
+These are the checks CI runs. The contribution rules, the branch model and the test conventions are in [CONTRIBUTING.md](./CONTRIBUTING.md). Security reports go through the [security policy](https://github.com/getloopscale/loopzero-tui/security/policy).
 
 ## License
 

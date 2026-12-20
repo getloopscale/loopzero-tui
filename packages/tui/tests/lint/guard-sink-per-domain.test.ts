@@ -1,10 +1,8 @@
 /**
  * B-028 — the guard sink is REACHED, per domain, not merely imported.
  *
- * `render-guards-report.test.ts` checks that each component file imports the sink. That is a real
- * gate and it has a real hole, stated rather than implied: a file can import the sink and still
- * leave one throw bare. These tests close the hole per domain by driving a guard and asserting a
- * record actually arrives.
+ * Importing the sink is not enough: a file can import it and still leave one throw bare. These
+ * tests drive a guard per domain and assert a record actually arrives.
  *
  * Per DOMAIN and not one global test, because the failure being prevented is per call-site: a
  * global test goes green as soon as ANY component reports, which is exactly the state B-025 left

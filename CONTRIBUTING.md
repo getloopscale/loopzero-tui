@@ -12,10 +12,10 @@ By taking part you agree to the [Code of Conduct](https://github.com/getloopscal
 nvm use                                   # Node 22+
 corepack enable && corepack prepare pnpm@10.34.1 --activate
 pnpm install --frozen-lockfile
-pnpm gates                                # format:check + lint + typecheck + depcruise + build + test
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test
 ```
 
-`pnpm gates` runs the same sequence CI runs.
+That is the same sequence CI runs.
 
 One caveat comes with the workspace: **turbo caches task results per package, and it keys that
 cache on declared inputs only.** A change outside them — a root file, a lockfile, a rebuilt native
@@ -58,10 +58,10 @@ The flow is `workspace → develop → main`.
 
 ## Before you open a PR
 
-- [ ] `pnpm gates` is green locally.
+- [ ] The checks from the quick start are green locally.
 - [ ] **TDD** — the failing test came first; a bug fix ships with its regression test.
 - [ ] **Public API changed?** Update the domain barrel that exports it — barrels are the surface, and
-      `src/index.ts` only re-exports them (ADR 0002).
+      `src/index.ts` only re-exports them.
 - [ ] `CHANGELOG.md` `[Unreleased]` updated when the change is user-visible. Entries are written in
       **English** and address the consumer, not the implementer.
 - [ ] File naming passes `pnpm validate:naming` — kebab-case, enforced by `.ls-lint.yml`.
@@ -80,28 +80,15 @@ the root: sixteen pass-through scripts would be sixteen things to keep in sync f
 ## Repository layout
 
 ```
-packages/tui/src/<domain>/   one product domain per folder, each owning its public barrel (ADR 0001, 0002)
+packages/tui/src/<domain>/   one product domain per folder, each owning its public barrel
 packages/tui/src/renderer/   the differential terminal engine — output, input and layout
 packages/tui/tests/          every test, mirroring src/ plus the cross-cutting suites
-packages/tui/scripts/        package gates invoked from its package.json
 assets/                      brand artwork
 CHANGELOG.md                 the single changelog, and the source of the next version
 ```
 
 The workspace holds one package today. Its shape matches `loopzero-sdk` so the tooling — `biome.json`,
-`.ls-lint.yml`, `.dependency-cruiser.cjs`, `turbo.json` — sits in the same place in both repos.
-
-**Cutting a release needs `--root packages/tui`.** The release scripts look for the published
-manifest at the repository root, and since the workspace migration the root `package.json` is
-private and carries no `version`. `bump_version.py` refuses outright rather than writing to the
-wrong file — pass `--root packages/tui` and it updates both sites (the manifest and the `VERSION`
-constant a consumer reads at runtime). This note lives here because those scripts are installed
-tooling and are not versioned with the project.
-
-**Releases do NOT use changesets, unlike `loopzero-sdk`.** `rules/cycle-release.md` derives the next
-version from this repository's single `CHANGELOG.md` `[Unreleased]` section; changesets would
-replace both the changelog and that derivation. Changing it is a release-process decision, not a
-layout one, and needs an ADR.
+`.ls-lint.yml`, `turbo.json` — sits in the same place in both repos.
 
 **The version is cut on `workspace`, and a tag does not release.** Commit the bump there and promote
 it. When `main` is fast-forwarded to that commit, `release.yml` calls the shared

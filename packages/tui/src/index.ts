@@ -1,11 +1,13 @@
 // Public entry point for loopzero-tui.
 //
-// ADR 0001 organises src/ by product domain; ADR 0002 makes each domain own its
-// public surface through a barrel. This file re-exports those barrels and does
-// nothing else — the same shape src/renderer/index.ts has always had. Export
-// policy (which symbols stay module-internal) lives in each domain's barrel,
-// next to the code it governs, rather than as prose here. See docs/adr/.
+// src/ is organised by product domain, and each domain owns its public surface
+// through a barrel. This file re-exports those barrels and does nothing else —
+// the same shape src/renderer/index.ts has always had. Export policy (which
+// symbols stay module-internal) lives in each domain's barrel, next to the code
+// it governs, rather than as prose here.
 
+// Rewritten by the package's `sync-version` script during `version-packages`, so it always matches
+// package.json. Reading the manifest at runtime would embed it in the published bundle.
 export const VERSION = "0.4.0";
 
 export * from "./agent/index.js";

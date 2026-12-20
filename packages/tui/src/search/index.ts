@@ -1,4 +1,4 @@
-// Internal barrel for the search domain (ADR 0001 / ADR 0002).
+// Internal barrel for the search domain.
 //
 // Nothing here is re-exported from src/index.ts — measured, all 8 names appear 0x in
 // dist/index.d.ts — so none of this reaches library consumers.
@@ -10,7 +10,7 @@
 //   fuzzyMatch   <- src/prompts/select-list-model.ts:9    (a DIFFERENT and PUBLIC domain)
 //
 // and both reach past this barrel with a deep import. So the boundary it declares is CONVENTIONAL,
-// not enforceable: nothing in .dependency-cruiser.cjs or tests/lint/structure.test.ts requires a
+// not enforceable: nothing requires a
 // sibling to come through here, and measured across the whole tree, no sibling domain imports
 // another domain's barrel at all. Deep imports are the house pattern.
 //

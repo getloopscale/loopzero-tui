@@ -332,7 +332,7 @@ export function ChatComposer({
   // updated on every render, so the next call always uses the most recent callback.
   //
   // The ref is updated in an EFFECT, not during render: writing to a ref in the component body is a
-  // render side effect and this repo has a strict-effects canary. Effects run in declaration order,
+  // render side effect, which StrictMode may run twice. Effects run in declaration order,
   // so this one has already stored the latest callback by the time the one below fires.
   const onChangeRef = useRef(onChange);
   useEffect(() => {

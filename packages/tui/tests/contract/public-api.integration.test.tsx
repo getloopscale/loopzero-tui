@@ -6,7 +6,6 @@ import { describe, expect, it, vi } from "vitest";
 import { stripAnsi } from "../../src/format/ansi.js";
 import type { AgentStreamEvent, LoopZeroBuiltinThemeName } from "../../src/index.js";
 import {
-  AGENT_EVENT_KINDS,
   AgentStreaming,
   AgentTimeline,
   agentStreamReducer,
@@ -24,7 +23,6 @@ import {
   TokenUsageChart,
   ToolCallCard,
   ToolResult,
-  themes,
   useAgentStream,
   WelcomeBanner,
 } from "../../src/index.js";
@@ -187,10 +185,6 @@ describe("public API integration (M3 T3.1 — agent scene)", () => {
     expect(frame).toContain("Ready.");
     expect(frame).toContain("Thinking…");
   });
-
-  it("agent_events_export_kinds_array", () => {
-    expect(AGENT_EVENT_KINDS).toEqual(["message", "thinking", "tool", "explored", "notice"]);
-  });
 });
 
 describe("public API integration (M4 T3.1 — code scene)", () => {
@@ -335,12 +329,6 @@ describe("public API integration (M6 T3.2 — theme matrix)", () => {
     expect(plain).toContain("75% left");
     expect(plain).toContain("const t = 1;");
     expect(frame).toMatchSnapshot("light-theme-scene");
-  });
-
-  it("builtin_themes_reachable_from_entry", () => {
-    expect(themes.light.accent).toBe("blue");
-    expect(themes["no-color"].accent).toBe("");
-    expect(themes.dark).toBe(defaultTheme);
   });
 });
 

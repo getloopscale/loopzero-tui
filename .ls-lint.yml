@@ -14,8 +14,6 @@ ls:
   packages/*/tests/**:
     .ts: regex:^[a-z][a-z0-9-]*$
     .tsx: regex:^[a-z][a-z0-9-]*$
-  packages/*/scripts:
-    .mjs: regex:^[a-z][a-z0-9-]*$
 
 ignore:
   - node_modules
@@ -24,10 +22,8 @@ ignore:
   - .git
   - .claude
   - .githooks
-  - .benchmarks
   - .hypothesis
   - .pytest_cache
   - examples
-  - benchmarks
   - wiki
   - docs

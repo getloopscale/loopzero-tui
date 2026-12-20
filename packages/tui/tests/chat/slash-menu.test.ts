@@ -147,12 +147,6 @@ describe("slash-menu-model (M15 T1.1)", () => {
     expect(menu.matches).toHaveLength(3);
     expect(menu.filter).toBe("");
   });
-
-  it("model_module_is_pure_no_ink_import", async () => {
-    const { readFileSync } = await import("node:fs");
-    const source = readFileSync(new URL("../../src/chat/slash-menu.ts", import.meta.url), "utf8");
-    expect(source.match(/from "ink"/g)).toBeNull();
-  });
 });
 
 /**

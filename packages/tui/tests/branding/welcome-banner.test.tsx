@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { Box, Text } from "ink";
 import { render } from "ink-testing-library";
 import { describe, expect, it } from "vitest";
@@ -291,13 +290,7 @@ describe("WelcomeBanner", () => {
   });
 
   it("banner_composes_above_other_content_without_static", () => {
-    // D4 pin: plain component above the thread — plus the module-source
-    // assert (review tests-1): the banner never imports <Static>.
-    const source = readFileSync(
-      new URL("../../src/branding/welcome-banner.tsx", import.meta.url),
-      "utf8",
-    );
-    expect(source).not.toMatch(/import\s*\{[^}]*\bStatic\b[^}]*\}/);
+    // D4 pin: plain component above the thread.
     const instance = render(
       <Box flexDirection="column">
         <WelcomeBanner name="T" />

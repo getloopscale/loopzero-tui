@@ -1,4 +1,4 @@
-// Public barrel for the format domain (ADR 0001 / ADR 0002).
+// Public barrel for the format domain.
 // src/index.ts re-exports this file; anything NOT listed here is
 // module-internal by construction rather than by comment.
 

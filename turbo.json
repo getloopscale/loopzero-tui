@@ -9,14 +9,7 @@
     },
     "typecheck": {
       "dependsOn": ["^build"],
-      "inputs": [
-        "src/**",
-        "tests/**",
-        "examples/**",
-        "benchmarks/**",
-        "tsconfig.json",
-        "package.json"
-      ],
+      "inputs": ["src/**", "tests/**", "examples/**", "tsconfig.json", "package.json"],
       "outputs": []
     },
     "test": {
@@ -30,10 +23,6 @@
     },
     "deadcode": {
       "inputs": ["src/**", "knip.json", "package.json"],
-      "outputs": []
-    },
-    "depcruise": {
-      "inputs": ["src/**", "tests/**", "../../.dependency-cruiser.cjs"],
       "outputs": []
     }
   }

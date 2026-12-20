@@ -1,4 +1,4 @@
-// Barrel for the composer's presentation parts (ADR 0002).
+// Barrel for the composer's presentation parts.
 //
 // ChatComposer itself stays in src/chat/chat-composer.tsx — it owns the input
 // state machine. Everything here is a rendering unit it composes, split out so

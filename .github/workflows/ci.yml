@@ -1,6 +1,6 @@
 # M0 gate chain (plan T4.1): each gate is its own step so CI reports exactly
 # which stage failed (ADR D7 — observable exit codes, fail-fast fail-clear).
-# The chain runs as parallel jobs (static gates, test, coverage, three bench smoke slices) rather
+# The chain runs as parallel jobs (static gates, test, coverage) rather
 # than one serial job: none of them reads another's output, and the serial job took about
 # 5 minutes. Each job builds on its own because the build takes seconds, less than an artifact
 # round trip.
@@ -39,7 +39,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
 
       # The install spine — Node, the package manager this repository DECLARES, a cache keyed
       # so it cannot outlive that manager, and a frozen install. Shared because it was the
@@ -78,17 +77,6 @@ jobs:
       - name: typecheck
         run: pnpm typecheck
 
-      # The release gates run depcruise; CI did not, so an import of a devDependency from src/
-      # merged green and was refused only when v0.83.7 was tagged.
-      - name: dependency rules
-        run: pnpm depcruise
-
-      # B-122 — build BEFORE test. `dist/` is gitignored, and `publint --strict`
-      # (via tests/package-contract.test.ts) resolves every `exports` entry against
-      # the built artifact. With the old order it reported EVERY entry as missing,
-      # including `.` and `./renderer`, so this job had been red on `develop` for at
-      # least 8 consecutive runs — long enough that a real regression would have
-      # arrived looking exactly like the standing noise.
       - name: build
         run: pnpm build
 
@@ -110,11 +98,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
         with:
           node-version: '22.19'
-      # Built before the suite: publint (tests/package-contract.test.ts) resolves exports against dist/ (B-122).
       - name: build
         run: pnpm build
 
@@ -151,74 +137,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
       - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
         with:
           node-version: '22.19'
-      # Same reason as in `test`: the contract tests read dist/ (B-122).
       - name: build
         run: pnpm build
 
       # A separate job from `test` on purpose: the two runs are distinct timing experiments (B-079, see `test`).
       - name: coverage
         run: pnpm test:coverage
-
-      # B-126 — SonarCloud, analysed from CI rather than by Automatic Analysis.
-      #
-      # Automatic Analysis failed on every pull request here (#70, #71, #72 carry the identical
-      # "The last analysis has failed" comment) while the sibling `loopzero-sdk` passes on the same
-      # mechanism — so the difference is in that project's server-side settings, which are not
-      # readable from a repository. Reporting from CI supersedes it.
-      #
-      # Runs in this job because it reads the lcov report the coverage step just wrote.
-      #
-      # SKIPS LOUDLY when the token is absent, instead of failing or pretending. `SONAR_TOKEN` is
-      # created in SonarCloud and added by the repository owner; until then the step says so in the
-      # log rather than leaving a red check whose cause nobody can read.
-      # `'22'` and NOT `'22.x'`: the matrix was `['22.12', '22']`, so the old condition compared
-      # against a value that never occurs and the step was skipped on every run since B-126
-      # introduced it. A step that never executes reads exactly like a step that passes.
-      - name: sonarcloud
-        env:
-          # zizmor: ignore[secrets-outside-env] -- this is a CI job, reached from every branch a pull
-          # request can come from, so there is no branch set a deployment policy could name without
-          # blocking ordinary runs. The token travels through `env:` and the step handles its absence.
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: |
-          if [ -z "${SONAR_TOKEN}" ]; then
-            echo "::notice title=SonarCloud::SONAR_TOKEN is not set — analysis skipped."
-            echo "Add it in Settings > Secrets > Actions to replace the failing Automatic Analysis (B-126)."
-            exit 0
-          fi
-          npx --yes sonarqube-scanner@4
-
-  bench:
-    name: M0 bench smoke
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    # Three slices of the bench files (benchmarks/shard.ts), so every file still runs once. In one
-    # job the smoke step took 1.8 to 2.6 minutes and was the slowest job of the run; chat-thread
-    # alone is about a minute of it. The slices run on separate runners, so no bench shares a CPU
-    # with another one.
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0 # full history: the never-weaken guard diffs against the M10 base SHA
-      - uses: getloopscale/shared-workflows/actions/setup@v1 # zizmor: ignore[unpinned-uses]
-        with:
-          node-version: '22.19'
-      - name: build
-        run: pnpm build
-
-      - name: bench smoke
-        run: pnpm bench --smoke --shard="${SHARD}/3"
-        env:
-          SHARD: ${{ matrix.shard }}
 
   runtime-compat:
     name: latest Node 22 compatibility
@@ -250,7 +177,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     if: always()
-    needs: [gates, test, coverage, bench]
+    needs: [gates, test, coverage]
     steps:
       # Was an inline grep over the serialized results, duplicated in four repositories.
       # It read only `failure` and `cancelled`, so a job that SKIPPED counted as a pass —

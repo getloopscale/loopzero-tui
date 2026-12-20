@@ -201,8 +201,7 @@ refused call is never folded into a collapsed `Ran N …` line when `verbose` is
 - **Theming as data:** one `LoopZeroTheme` object; `NO_COLOR` resolves a
   no-color theme at the provider — components branch on theme data, never
   on env.
-- **Evidence-driven:** 450+ tests, per-component render benchmarks with
-  committed baselines, snapshot budget discipline.
+- **Evidence-driven:** 450+ tests and snapshot budget discipline.
 
 ### Scrollback vs the live region
 
@@ -487,7 +486,7 @@ Node ≥ 22, pnpm 10 (pinned via `packageManager` — use corepack).
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm gates   # format:check + lint + typecheck + test + build — what CI runs
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm build && pnpm test   # what CI runs
 ```
 
 **`auto-install-peers=false` in `.npmrc` is deliberate — do not flip it.** `figlet` and

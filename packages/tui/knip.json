@@ -7,12 +7,7 @@
     "src/keys/index.ts",
     "examples/**/*.tsx",
     "examples/**/*.ts",
-    "benchmarks/**/*.ts",
-    "benchmarks/**/*.tsx",
-    "src/**/index.ts",
-    "scripts/sync-version.mjs",
-    "scripts/gate-scope.mjs",
-    "scripts/*.test.mjs"
+    "src/**/index.ts"
   ],
   "ignore": ["tests/**"],
   "include": ["files"]

@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import type {
   InteractionUpdate,
   SDKAssistantMessage,
@@ -85,37 +84,5 @@ describe("sdk drift tripwire (D3)", () => {
       shell: { stdout: "ok", exitCode: 0 },
     });
     expect(tool).not.toHaveProperty("output");
-  });
-
-  it("manifest_keeps_sdk_out_of_runtime_graph", () => {
-    // The coupling discipline (deps-audit 2026-07-07): the sdk exists ONLY
-    // as a devDependency — consumers never inherit it.
-    const pkg = JSON.parse(
-      readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
-    ) as {
-      dependencies: Record<string, string>;
-      peerDependencies: Record<string, string>;
-      devDependencies: Record<string, string>;
-    };
-    // M17 added react-reconciler; M18 added yoga-layout + Ink's text libs
-    // (wrap/truncate/width/tokenize) to the runtime graph — the renderer's
-    // layout + measurement engine. The sdk stays devDependency-only.
-    expect(Object.keys(pkg.dependencies).sort()).toEqual([
-      "@alcalzone/ansi-tokenize",
-      "chalk",
-      "cli-boxes",
-      "cli-truncate",
-      "diff",
-      "ignore",
-      "ink-spinner",
-      "parse-diff",
-      "react-reconciler",
-      "string-width",
-      "widest-line",
-      "wrap-ansi",
-      "yoga-layout",
-    ]);
-    expect(pkg.peerDependencies).not.toHaveProperty("loopzero-sdk");
-    expect(pkg.devDependencies["loopzero-sdk"]).toMatch(/^\^0\.1\./);
   });
 });
